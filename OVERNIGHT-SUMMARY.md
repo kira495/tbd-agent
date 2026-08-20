@@ -14,9 +14,9 @@ Safety result: no account was created, no real email was used, no payment data w
 
 ## Passing evidence
 
-- Ordinary Python suite: run `PYTHONPATH=src:. python3 -m unittest discover -s tests -v`.
-- Web/extension build and unit suite: run `cd web && npm test`.
-- Direct intercepted armed flow: run `WINDOW_BROWSER_CHANNEL=chrome WINDOW_PLAYWRIGHT_PACKAGE=/Users/lydia/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright node extension/tests/armed-reservation-fixture-e2e.mjs`.
+- Ordinary Python suite: `50` ordinary tests pass with the opt-in emulator test skipped; run `PYTHONPATH=src:. python3 -m unittest discover -s tests -v`.
+- Web/extension build and unit suite: build plus `59/59` tests and lint pass; run `cd web && npm test && npm run lint`.
+- Direct intercepted armed flow: run `WINDOW_BROWSER_EXECUTABLE='/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' WINDOW_PLAYWRIGHT_PACKAGE=/Users/lydia/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright node extension/tests/armed-reservation-fixture-e2e.mjs`.
 - Full unpacked-extension armed flow: start the local UI on port 3001, then run `WINDOW_PRODUCT_URL=http://localhost:3001 WINDOW_BROWSER_EXECUTABLE='/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' WINDOW_PLAYWRIGHT_PACKAGE=/Users/lydia/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright node extension/tests/checkout-fixture-e2e.mjs`.
 - Official Google emulator proof: run the command in `MORNING-SETUP.md` with Pub/Sub on port 8085 and Firestore on port 8080.
 
@@ -60,4 +60,4 @@ An earlier live-access check also stopped before hold navigation when a property
 - The real Gmail OAuth client, mailbox, GCP project, billing, secrets, and cloud resources were unavailable overnight, so no cloud deployment or real mail was attempted.
 - The local disclosure broker is intentionally placeholder-only. Real profile release requires the attended change described in `MORNING-SETUP.md`.
 - Final reservation submission and payment resolution remain disabled.
-- The repository root arrived without Git metadata, so no prior root history could be recovered. The zero-blocker handoff initializes a fresh root history containing the audited source and links `web/` as a submodule. The isolated, goal-specific web patch was build/lint/test verified and committed on its `main` branch as `47dfd87` (`Complete armed Booking preparation safeguards`); older soft-preference edits remain deliberately uncommitted in that nested working tree. Generated research databases, exports, caches, local environment files, and secrets are excluded from the root commit.
+- The repository root arrived without Git metadata, so no prior root history could be recovered. The zero-blocker handoff initialized fresh root history at `ace0ffb` (`Initialize tbd-agent with armed Booking and email broker`) and links `web/` as a submodule. The isolated, goal-specific web patch was build/lint/test verified and committed on its `main` branch as `47dfd87` (`Complete armed Booking preparation safeguards`); older soft-preference edits remain deliberately uncommitted in that nested working tree. Generated research databases, exports, caches, local environment files, and secrets are excluded from the root commit.
