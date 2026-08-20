@@ -1,0 +1,47 @@
+{
+  "observation_version": "1.0",
+  "target_id": "klook",
+  "observed_at": "2026-08-17T13:30:00Z",
+  "requested_url": "https://www.klook.com/",
+  "final_url": "https://www.klook.com/en-IN/activity/122979-delhi-city-tour/",
+  "page_title": "South Delhi Monuments Tour - Klook India",
+  "access_status": "partial",
+  "depth": "documented",
+  "intent": "Book a local activity or attraction",
+  "region": "new_delhi_india",
+  "visible_text": [
+    "The live Klook root rendered no readable DOM in the observed browser.",
+    "The official activity surface requires package type and quantity before Add to Cart or Book Now.",
+    "A current Delhi activity offers language, hotel pickup, duration, package variants, and a displayed USD total.",
+    "Another current activity requires date, timeslot, guide language, and hotel name/address at checkout; the operator reconfirms pickup time.",
+    "Product pages distinguish instant confirmation and product-specific free-cancellation cutoffs.",
+    "Klook's official Pay Later FAQ limits that feature to selected hotel bookings rather than all activity products."
+  ],
+  "visible_controls": [
+    {"label": "Package type", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Quantity", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Add to cart", "kind": "button", "href": null, "observed_effect": "possible_hold"},
+    {"label": "Book now", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Select date and timeslot", "kind": "button", "href": null, "observed_effect": "reversible_configuration"}
+  ],
+  "visible_fields": ["package type", "date", "timeslot", "quantity", "guide language", "hotel name", "pickup address"],
+  "facts": [
+    {"kind": "channel", "claim": "The live root was unreadable, while first-party public activity pages remained discoverable through official web indexing.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Activity availability depends on package, date, timeslot, language, and quantity.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Add to Cart and Book Now are distinct controls; exact checkout submission was not observed.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "The local operator may reconfirm pickup after booking and requires destination-specific pickup details.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "servicing", "claim": "Cancellation is product-specific and produces a cancellation email and payment-method refund when eligible.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "payment", "claim": "Pay Later is not a general activity assumption; the official FAQ currently limits it to selected hotel bookings.", "confidence": "documented", "evidence_index": 4},
+    {"kind": "proof", "claim": "Booking confirmation and voucher are separate public post-purchase artifacts.", "confidence": "documented", "evidence_index": 5}
+  ],
+  "unknowns": ["account or guest checkout", "activity payment methods", "inventory hold", "final taxes and fees", "operator acceptance versus instant confirmation by product", "voucher activation and identity checks"],
+  "evidence": [
+    {"stage": "live_entry", "method": "live_browser", "source_url": "https://www.klook.com/", "claim": "The current root exposed no readable transactional DOM in the observed browser."},
+    {"stage": "package", "method": "official_web", "source_url": "https://www.klook.com/en-IN/activity/122979-delhi-city-tour/", "claim": "A current activity exposes package type, quantity, price, Add to Cart, and Book Now."},
+    {"stage": "pickup_and_policy", "method": "official_web", "source_url": "https://www.klook.com/en-IN/activity/180666-delhi-half-day-private-night-city-tour/", "claim": "A current activity exposes date, timeslot, language, hotel pickup fields, operator reconfirmation, and a local-time cancellation cutoff."},
+    {"stage": "cancellation", "method": "official_web", "source_url": "https://www.klook.com/en-US/faq/category-59-question-916/", "claim": "Klook documents cancellation email confirmation and refund to the booking payment method."},
+    {"stage": "pay_later", "method": "official_web", "source_url": "https://www.klook.com/en-US/faq/category-56-question-16346/", "claim": "Pay Later is currently documented for selected hotel bookings and must not be generalized to activities."},
+    {"stage": "voucher", "method": "official_web", "source_url": "https://res.klook.com/image/upload/redemption_en_xnfwve.pdf", "claim": "Klook documents Booking confirmed, Total paid, payment details, voucher, participation date, quantity, and cancellation policy as post-purchase artifacts."}
+  ],
+  "notes": "No live activity control was activated. The official pages were used to recover semantics from the empty live root without treating search snippets as an executed flow."
+}

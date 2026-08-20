@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:7394e633d25d1748de3af2853ef28d890c4f88fd8c7b071485a07345b1ff693c",
+  "input_observation_hash": "sha256:af1cbbedb36b03cccdff402f060808b30618316814965520338fe31568131bf9",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "unknown_correct",
+    "lifecycle_family": "acceptable_composition",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "material_omissions",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "overconfident"
+  },
+  "material_misses": [
+    "A quote is non-binding but policy bind requires carrier-specific underwriting, declarations and consent; tip is a false exposure, and effective-date, installment, renewal, cancellation, and lapse semantics remain incomplete."
+  ],
+  "new_primitives": [
+    "risk_underwriting_quote_to_bind"
+  ],
+  "review_notes": "Unsupported promotion is correct after Cloudflare, and the detected custom effect is architecturally important. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Separate reversible quote computation from bindable offer, applicant acceptance, premium collection, policy issuance, renewal, and regulated servicing."
+  ],
+  "target_id": "lemonade"
+}

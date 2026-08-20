@@ -1,0 +1,386 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "doctolib.instant_reservation.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.practitioner_or_specialty",
+        "provider_field": "practitioner or specialty",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "facility and location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.consultation_mode",
+        "provider_field": "consultation mode",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.reason",
+        "provider_field": "reason",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.self_or_relative",
+        "provider_field": "self or relative",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "health.patient_context",
+        "provider_field": "new or existing patient",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "date and time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.instructions",
+        "provider_field": "instructions",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "health.patient_context",
+        "provider_field": "patient identity",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.social_security",
+        "provider_field": "social security",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment_details",
+        "provider_field": "payment details",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.questionnaires",
+        "provider_field": "questionnaires",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.documents",
+        "provider_field": "documents",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect",
+      "user_presence_required"
+    ],
+    "intent_binding": {
+      "operation": "instant_reservation",
+      "required_constraints": [],
+      "subject_type": "health"
+    },
+    "ir_digest": "sha256:3f7785b89b6241f76c7de4d23e417842ae907fa6c51e10379050882ee36cf266",
+    "promotion": {
+      "maximum_level": "unsupported",
+      "reason": "Public capability surface was inaccessible in the observed session.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof must distinguish slot hold, request pending, confirmed appointment, preparation status, reminder delivery, and cancellation state."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.doctolib.fr"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.doctolib.fr/",
+        "https://www.doctolib.fr/"
+      ],
+      "region": "france"
+    },
+    "servicing": [
+      "cancel",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.41,
+        "signals": [
+          "title:Just a moment...",
+          "url:https://www.doctolib.fr/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "account creation and verification",
+      "cancellation consequence",
+      "exact patient fields",
+      "insurance handling",
+      "live search surface",
+      "medical suitability",
+      "new-patient policy",
+      "request acceptance latency",
+      "required documents",
+      "selected practitioner",
+      "video payment amount"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:5e9869811b11e7226b36f9d9e2182e0bb6d97fba98bc4395e80e12c4056dbe02",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "doctolib.instant_reservation.web.v1",
+      "observed_at": "2026-08-17T14:45:00Z",
+      "operation": "instant_reservation",
+      "provider": "Doctolib",
+      "region": "france",
+      "source_url": "https://www.doctolib.fr/"
+    },
+    "commitment": {
+      "binding_event": "unknown",
+      "can_bind_offline": null,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "unknown"
+    },
+    "confidence": {
+      "boundary": 0.36,
+      "financial": 0.14,
+      "intent": 0.41,
+      "overall": 0.31,
+      "proof": 0.34
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "insurance",
+        "tax"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a doctor appointment"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "instant_reservation",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "unknown",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "confirm_reservation",
+          "reversibility": "unknown",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [
+      "in_person"
+    ],
+    "proof": {
+      "artifacts": [
+        "Proof must distinguish slot hold, request pending, confirmed appointment, preparation status, reminder delivery, and cancellation state."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "health.patient_context",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "profile_vault",
+        "verification": "clinical"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a doctor appointment",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "health"
+    },
+    "unknowns": [
+      "account creation and verification",
+      "cancellation consequence",
+      "exact patient fields",
+      "insurance handling",
+      "live search surface",
+      "medical suitability",
+      "new-patient policy",
+      "request acceptance latency",
+      "required documents",
+      "selected practitioner",
+      "video payment amount"
+    ]
+  },
+  "target_id": "doctolib"
+}

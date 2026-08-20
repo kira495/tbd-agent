@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:f4ba7ff05d30144600e10c03fc5ab10f0e9e20aa0b12b5242be6726ae9dfb54e",
+  "input_observation_hash": "sha256:e9835496a46dd1e041b8f6ecc33ab8c0dec85bce69fca30a151d8840d9cb488f",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Instant versus merchant-confirmed inventory, voucher issuance, pay-later timing, and product-specific cancellation are not explicit branches."
+  ],
+  "new_primitives": [],
+  "review_notes": "The adapter is safely prepared but needs offer-instance semantics for execution. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Resolve confirmation mode and payment timing from the selected activity offer before authorization."
+  ],
+  "target_id": "klook"
+}

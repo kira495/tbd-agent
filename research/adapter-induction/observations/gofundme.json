@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "gofundme",
+  "observed_at": "2026-08-17T15:28:00Z",
+  "requested_url": "https://www.gofundme.com/",
+  "final_url": "https://www.gofundme.com/",
+  "page_title": "GoFundMe | The #1 Crowdfunding and Fundraising Platform",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Make a one-time or recurring donation",
+  "region": "global_platform_us_reference",
+  "visible_text": [
+    "The live root exposes Search, Donate, Fundraise, Sign in, categories, pricing, Trust & Safety, and the Giving Guarantee.",
+    "A donor chooses the exact fundraiser, one-time or monthly recurrence, donation amount, optional platform tip, payment method, and public-name visibility.",
+    "An account is not required for a one-time donation, but payment must use the donor's real name and own payment method even if public display is anonymous.",
+    "Organizer, co-organizer, beneficiary, GoFundMe, payment provider, and donor are separate roles; public anonymity does not hide identity from all of them.",
+    "Single-donation transaction fees are deducted from beneficiary proceeds while the donor tip is separate and can be set to zero; recurring donations add a donor fee.",
+    "Currency, supported country, payment methods, bank conversion, fraud controls, and fundraiser acceptance can gate payment.",
+    "The Giving Guarantee and ordinary refund request are remedial processes, not proof that funds were used as intended."
+  ],
+  "visible_controls": [
+    {"label": "Search", "kind": "link", "href": "/s", "observed_effect": "navigation"},
+    {"label": "Donate", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign in", "kind": "link", "href": "/sign-in", "observed_effect": "navigation"},
+    {"label": "Giving Guarantee", "kind": "link", "href": "https://www.gofundme.com/c/safety/gofundme-guarantee", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["fundraiser", "organizer and beneficiary", "one-time or monthly", "amount and currency", "optional tip", "public anonymity", "real payment identity", "payment method", "message of support"],
+  "facts": [
+    {"kind": "party", "claim": "Organizer, beneficiary, platform, payment provider, and donor have separate identities, visibility, and fund-transfer roles.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "One-time Donate Now is immediate, while monthly selection creates a recurring authorization with future charges and cancellation timing.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "privacy", "claim": "Public anonymity is only a display preference; real payment identity remains required and can be visible to fundraiser parties.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "Donation, platform tip, organizer-side transaction fee, recurring donor fee, and currency conversion are distinct monetary components.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "principal_gate", "claim": "Fundraiser state, supported country, own-card identity, amount limits, payment method, currency, and anti-fraud timing can block donation.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Recurring change/cancel, receipt, public-name edit, tip refund, donation refund, fundraiser closure, transfer, and guarantee claim are separate operations.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "proof", "claim": "A donation receipt proves payment but not beneficiary transfer or stated-purpose use; those require later transfer and guarantee evidence.", "confidence": "inferred", "evidence_index": 4}
+  ],
+  "unknowns": ["selected fundraiser legitimacy", "organizer-beneficiary relationship", "one-time or recurring", "currency", "tip default", "payment method", "identity checks", "fundraiser acceptance", "transfer verification", "tax deductibility", "refund or guarantee eligibility"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.gofundme.com/", "claim": "The live root exposed donor and fundraiser entry points, search, categories, pricing, safety, beneficiary bank-transfer framing, and account controls."},
+    {"stage": "donation", "method": "official_documentation", "source_url": "https://support.gofundme.com/hc/en-us/articles/360001992827-How-to-make-a-donation", "claim": "Official help defines recurrence, amount, tip, payment, public anonymity, identity, receipt, currencies, methods, limits, and anti-fraud controls."},
+    {"stage": "fees", "method": "official_documentation", "source_url": "https://support.gofundme.com/hc/en-us/articles/203604424-Learn-about-GoFundMe-fees", "claim": "Official help distinguishes transaction fee, beneficiary proceeds, optional tip, and recurring fee."},
+    {"stage": "recurrence", "method": "official_documentation", "source_url": "https://support.gofundme.com/hc/en-us/articles/26707416172059-Provide-ongoing-support-with-recurring-monthly-donations", "claim": "Official help defines monthly schedule, cancellation timing, receipts, closure behavior, and recurring refunds."},
+    {"stage": "guarantee", "method": "official_documentation", "source_url": "https://www.gofundme.com/c/safety/gofundme-guarantee", "claim": "The official guarantee defines conditional donor and beneficiary claim remedies."}
+  ],
+  "notes": "No fundraiser or donation flow was opened. The approval card must show optional tip separately and never infer recurring support from a one-time donation intent."
+}

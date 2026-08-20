@@ -1,0 +1,43 @@
+{
+  "observation_version": "1.0",
+  "target_id": "fever",
+  "observed_at": "2026-08-17T13:14:00Z",
+  "requested_url": "https://feverup.com/",
+  "final_url": "https://liveyourcity.com/m/563527",
+  "page_title": "Candlelight: A Night of Ghazals at Le Méridien - New Delhi | Live Your City",
+  "access_status": "redirected",
+  "depth": "flow",
+  "intent": "Book a timed local experience",
+  "region": "new_delhi",
+  "visible_text": [
+    "Fever redirected New Delhi discovery to the Live Your City domain.",
+    "The experience requires selection of date, session, seating zone, and quantity.",
+    "Zone prices range from INR 1,499 to INR 5,990 and the page states no booking fees.",
+    "The displayed session currently shows one VIP ticket and a Continue total of INR 5,990 even though the researcher did not choose that quantity.",
+    "VIP includes meet and greet, photo, and priority entry/exit; an additional photo product is separately offered for INR 340.",
+    "Attendees must be eight or older; under-16s require an accompanying adult; doors close to entry after start."
+  ],
+  "visible_controls": [
+    {"label": "Select date and session", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Zone C INR 1499", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "VIP INR 5990", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Increment selection", "kind": "button", "href": null, "observed_effect": "possible_hold"},
+    {"label": "INR 5990 Continue", "kind": "button", "href": null, "observed_effect": "possible_hold"},
+    {"label": "My account", "kind": "button", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["date", "session time", "seating zone", "ticket quantity", "optional add-on"],
+  "facts": [
+    {"kind": "channel", "claim": "The regional consumer flow moved from feverup.com to liveyourcity.com.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Seats are first-come-first-served within a purchased zone rather than exact seat selection.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "The page exposes zone-dependent prices, no booking fee, and a separately priced optional photo add-on.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "eligibility", "claim": "Age and accompanying-adult requirements apply to admission.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Continue advances from configuration; the final account, payment, and confirmation boundary was not crossed.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "terms", "claim": "A displayed default of one high-priced VIP ticket must not be treated as the user's requested quantity or zone.", "confidence": "observed", "evidence_index": 1}
+  ],
+  "unknowns": ["why one VIP ticket was preselected", "account or guest checkout requirement", "inventory hold after Continue", "payment methods", "cancellation/refund policy", "confirmation proof and servicing"],
+  "evidence": [
+    {"stage": "regional_discovery", "method": "live_browser", "source_url": "https://feverup.com/en/new-delhi", "claim": "The New Delhi route redirected to a Live Your City catalog with dated experience inventory and INR prices."},
+    {"stage": "experience_configuration", "method": "live_browser", "source_url": "https://liveyourcity.com/m/563527", "claim": "The event page exposed date/session, zone, quantity, optional add-on, age/access rules, prices, and Continue without entering personal data."}
+  ],
+  "notes": "No control was pressed on the experience page. The preselected VIP ticket is a direct test of the provider-default safety rule."
+}

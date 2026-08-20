@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "recreation_gov",
+  "observed_at": "2026-08-17T13:18:00Z",
+  "requested_url": "https://www.recreation.gov/",
+  "final_url": "https://www.recreation.gov/permits/274309",
+  "page_title": "Coyote Buttes North Advanced Lottery (The Wave) - Recreation.gov",
+  "access_status": "partial",
+  "depth": "surface",
+  "intent": "Reserve a campsite or obtain a limited permit",
+  "region": "united_states",
+  "visible_text": [
+    "Recreation.gov is a centralized planning and reservation platform for fourteen federal agencies.",
+    "The platform covers camping, timed tours/tickets, annual or lifetime passes, permits, gear/RV rentals, and lotteries.",
+    "The Wave gateway distinguishes an Advanced Lottery, Daily Lottery, and other advanced/daily permit products.",
+    "The gateway says special permits must be reserved in advance and individual pages define booking windows and availability.",
+    "The selected lottery detail route loaded its title but exposed no readable transactional DOM in the observed session."
+  ],
+  "visible_controls": [
+    {"label": "Coyote Buttes North Advanced Lottery", "kind": "link", "href": "https://www.recreation.gov/permits/274309", "observed_effect": "navigation"},
+    {"label": "Coyote Buttes North Daily Lottery", "kind": "link", "href": "https://www.recreation.gov/permits/4251909", "observed_effect": "navigation"},
+    {"label": "Sign Up / Log In", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Enter a Lottery", "kind": "link", "href": "https://www.recreation.gov/lottery/available", "observed_effect": "navigation"},
+    {"label": "Buy a Pass", "kind": "link", "href": "https://www.recreation.gov/pass/", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["permit product", "booking window", "availability"],
+  "facts": [
+    {"kind": "party", "claim": "Recreation.gov intermediates reservation products for multiple federal agencies.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "The same destination exposes distinct advanced and daily lottery allocation capabilities.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "account", "claim": "Sign Up / Log In is a prominent platform entry; lottery-specific account requirements were hidden by the unreadable detail flow.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "Lottery entry, lottery award acceptance, permit issuance, and ordinary reservation are potentially separate boundaries and were not collapsed.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "proof", "claim": "The intended fulfillment artifact is a government recreation permit or reservation record.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["lottery application fee", "award acceptance deadline", "whether application is refundable", "party and vehicle fields", "account verification", "payment timing", "permit transferability", "cancellation", "detail-page access failure cause"],
+  "evidence": [
+    {"stage": "platform", "method": "live_browser", "source_url": "https://www.recreation.gov/", "claim": "The public platform exposed several different reservation, pass, permit, lottery, and rental product families."},
+    {"stage": "permit_gateway", "method": "live_browser", "source_url": "https://www.recreation.gov/gateways/16221", "claim": "The Wave gateway exposed separate advanced and daily lotteries and stated that product pages define windows and availability."}
+  ],
+  "notes": "The specific advanced-lottery route rendered an empty transactional body after navigation. No sign-in, application, date, or lottery control was activated."
+}

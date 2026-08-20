@@ -1,0 +1,32 @@
+{
+  "site_id": "dubai_sports_world",
+  "final_url": "https://booking.dubaisportsworld.ae/",
+  "page_title": "Dubai's Ultimate Indoor Summer Sports Arena | Dubai Sports World",
+  "live_status": "marketing_surface_live_booking_subdomain_blank_in_observed_session",
+  "depth": "surface",
+  "account_requirement": "unknown; booking subdomain did not expose DOM content in the observed session",
+  "account_entrypoint": "not observed",
+  "auth_methods": ["unknown"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown",
+  "payment_methods": ["unknown"],
+  "pricing_behavior": "not exposed before booking-domain handoff",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "unknown",
+  "human_gates": ["separate_booking_channel", "possible_account", "payment_authorization"],
+  "automation_signals": ["first-party marketing domain links to separate booking subdomain", "booking subdomain rendered no inspectable text or controls", "mobile app also promoted"],
+  "terms_signals": ["Terms and Conditions linked on marketing site"],
+  "post_purchase": ["mobile app for booking and events"],
+  "underlying_stack": ["Dubai Sports World marketing site", "separate booking.dubaisportsworld.ae execution surface"],
+  "autonomy_ceiling": "discovery_and_channel_handoff_only_in_observed_session",
+  "preflight_opportunities": ["sport", "facility_type", "date", "duration", "player_count", "app_or_web_channel_readiness"],
+  "required_brokers": ["channel_router", "site_health_monitor", "account_broker_if_required", "payment_broker", "mandate_engine"],
+  "observed_facts": ["The public site lists badminton, football, basketball, cricket, volleyball, pickleball, padel, tennis and other activities.", "Book Now routes to a distinct booking subdomain.", "The booking subdomain returned no inspectable content in the research browser while the marketing site remained live.", "The site promotes a mobile app for pitch and court booking."],
+  "inferences": ["An adapter needs per-subsystem health and cannot infer execution availability from the marketing domain alone."],
+  "unknowns": ["booking catalog", "account requirement", "guest checkout", "prices", "holds", "payments", "cancellation", "whether app succeeds when web subdomain does not"],
+  "notes": "Surface and booking-domain handoff inspection only.",
+  "evidence": [
+    {"stage": "public_entry", "method": "live_browser", "source_url": "https://www.dubaisportsworld.ae/", "claim": "Marketing site lists activities and routes Book Now to a separate booking domain while promoting an app."},
+    {"stage": "booking_entry", "method": "live_browser", "source_url": "https://booking.dubaisportsworld.ae/", "claim": "Booking entry exposed no inspectable content in the observed browser session."}
+  ]
+}

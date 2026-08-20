@@ -1,0 +1,44 @@
+{
+  "observation_version": "1.0",
+  "target_id": "patreon",
+  "observed_at": "2026-08-17T15:31:00Z",
+  "requested_url": "https://www.patreon.com/",
+  "final_url": "https://www.patreon.com/",
+  "page_title": "Where Creator Communities Thrive — Patreon",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Join a creator membership",
+  "region": "india_usd_locale",
+  "visible_text": [
+    "The live India/USD root exposes creator search, login, membership, shop, paid and community features.",
+    "Membership, one-time shop purchase, free membership, gifting, and creator follow are separate capabilities.",
+    "Paid membership terms are creator-specific and can use subscription-date monthly, first-of-month upfront, non-upfront, per-creation with monthly maximum, or annual billing.",
+    "Signup, renewal, upgrade, downgrade, cancellation, failed-payment retry, access loss, and benefit fulfillment have model-specific timing.",
+    "Per-creation memberships can accrue future bills after posts are published, bounded by a user-set monthly maximum.",
+    "Cancellation can leave paid access until term end or terminate access immediately, and pending bills may still be collected under some legacy models.",
+    "Tier price and benefits can change with notice, while external benefits such as merchandise or community access have separate fulfillment states."
+  ],
+  "visible_controls": [
+    {"label": "Find a Creator", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Log in", "kind": "link", "href": "https://www.patreon.com/login", "observed_effect": "navigation"},
+    {"label": "Start a membership", "kind": "link", "href": "https://www.patreon.com/product/paid-membership", "observed_effect": "navigation"},
+    {"label": "Starting a Patreon is free", "kind": "link", "href": "https://www.patreon.com/pricing", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["creator", "free or paid", "tier and benefits", "billing model", "monthly or annual", "per-creation maximum", "currency and tax", "payment", "renewal date"],
+  "facts": [
+    {"kind": "allocation", "claim": "Creator, tier, benefits, billing model, cadence, currency, platform, and tax determine the membership capability.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "Joining can create immediate and recurring charges or future per-creation bills; the exact recurring effect must be derived from the creator's billing model.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "preference", "claim": "Per-creation support requires a user-chosen monthly maximum and should not be represented as a fixed monthly subscription.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Upgrade, downgrade, cancel, failed-payment retry, access termination, and pending-bill handling vary by billing model.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "Tier amount is not necessarily the whole charge because sales tax, upgrade proration, cadence, and post count can change the billed amount.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "Content access, community access, merchandise eligibility, and other tier benefits are separate fulfillment streams after payment.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "proof", "claim": "Proof must include creator, tier, billing model, amount or maximum, next bill, access state, benefits, and cancellation behavior.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["selected creator", "tier", "billing model", "price and tax", "monthly or annual", "per-creation maximum", "trial or discount", "payment method", "external benefit linking", "refund policy", "creator changes", "renewal timing"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.patreon.com/", "claim": "The live India/USD surface exposed creator search, account, membership, shop, community, and creator types."},
+    {"stage": "billing", "method": "official_documentation", "source_url": "https://support.patreon.com/hc/en-us/articles/360002355991-How-membership-billing-works", "claim": "Current official help defines five billing models and model-specific signup, renewal, cancellation, upgrade, downgrade, retry, and access behavior."},
+    {"stage": "benefits", "method": "official_documentation", "source_url": "https://support.patreon.com/hc/en-us/articles/8779192853261-Subscription-Billing-FAQ", "claim": "Official help defines renewal, tier changes, refunds, merchandise payment progress, and access behavior."}
+  ],
+  "notes": "No creator or tier was selected. The adapter must inspect the creator's actual billing model; a generic recurring-subscription archetype is unsafe for legacy or per-creation memberships."
+}

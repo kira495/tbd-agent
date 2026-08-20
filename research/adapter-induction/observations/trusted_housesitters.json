@@ -1,0 +1,47 @@
+{
+  "observation_version": "1.0",
+  "target_id": "trusted_housesitters",
+  "observed_at": "2026-08-17T16:12:00Z",
+  "requested_url": "https://www.trustedhousesitters.com/",
+  "final_url": "https://www.trustedhousesitters.com/",
+  "page_title": "Find Pet Sitters & House Sits Worldwide | TrustedHousesitters.com",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Join and apply for a house or pet sit",
+  "region": "community_marketplace",
+  "visible_text": [
+    "The live root separates Find a pet sitter from Find a house sit and exposes login, join, location, pet types, reviews, trust and safety, and membership messaging.",
+    "The exchange is membership-based: a sitter supplies care and time in exchange for accommodation rather than a service payment.",
+    "A sitter selects an annual plan, creates a profile, completes verifications, searches by location and dates, and sends an application message.",
+    "The pet parent reviews applicants and sends a confirmation offer; the sit is secured only after the sitter separately agrees.",
+    "Sitter verification can include email, phone, identity document, references, and a US-only background check through a third party.",
+    "Both memberships must remain active for the confirmed sit to be covered by platform terms and plan protections."
+  ],
+  "visible_controls": [
+    {"label": "Find a pet sitter", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Find a house sit", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Location search", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Join", "kind": "link", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Log in", "kind": "link", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["role", "membership plan", "profile", "location", "dates", "pet types", "application message", "phone", "identity document", "references", "background check", "confirmation"],
+  "facts": [
+    {"kind": "allocation", "claim": "A sitter application identifies listing dates, location, pets, sitter profile, verification state, and an application message but does not allocate the sit.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "commitment", "claim": "The parent confirms an offer and the sitter must then agree; only that second acceptance secures the sit.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "eligibility", "claim": "Applying requires an active paid membership, a live profile, and platform-required verification; some checks vary by country.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Identity-document verification crosses to Evident ID, requires a phone and camera, and cannot be safely completed without the named person participating.", "confidence": "documented", "evidence_index": 4},
+    {"kind": "liability", "claim": "Coverage and membership-plan protections may depend on both parties keeping membership active during the sit.", "confidence": "documented", "evidence_index": 5},
+    {"kind": "party", "claim": "Pet parent, sitter, TrustedHousesitters, and third-party identity verifier have distinct decisions and responsibilities.", "confidence": "inferred", "evidence_index": 3},
+    {"kind": "proof", "claim": "Proof must separately record application sent, parent offer, sitter acceptance, confirmed dates, active membership, and verification state.", "confidence": "inferred", "evidence_index": 3}
+  ],
+  "unknowns": ["owner or sitter role", "membership plan and price", "listing", "dates", "pet care needs", "application text", "required verification", "video call outcome", "travel eligibility", "confirmation status", "cancellation terms"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.trustedhousesitters.com/", "claim": "The live public root exposed the two marketplace roles, search, membership, trust, reviews, pet categories, login, and join."},
+    {"stage": "membership", "method": "official_web", "source_url": "https://support.trustedhousesitters.com/hc/en-gb/articles/360000324469-How-do-I-become-a-TrustedHousesitter", "claim": "Official help defines annual membership, profile creation, verification, and application prerequisites."},
+    {"stage": "application", "method": "official_web", "source_url": "https://support.trustedhousesitters.com/hc/en-gb/articles/19015752062109-How-do-I-apply-for-a-sit", "claim": "Official help defines filters, listing selection, message-based application, and waiting for the parent's response."},
+    {"stage": "confirmation", "method": "official_web", "source_url": "https://support.trustedhousesitters.com/hc/en-gb/articles/19008059223709-How-do-I-confirm-a-sitter", "claim": "Official help defines the parent's offer and the sitter's separate acceptance as the secured state."},
+    {"stage": "identity", "method": "official_web", "source_url": "https://support.trustedhousesitters.com/hc/en-gb/articles/115004262525-Applying-for-your-ID-document-check", "claim": "Official help defines third-party ID checks, phone, SMS link, camera, passport or ID images, and asynchronous processing."},
+    {"stage": "coverage", "method": "official_web", "source_url": "https://support.trustedhousesitters.com/hc/en-gb/articles/19085332886429-What-do-I-do-if-my-confirmed-sitter-is-showing-as-inactive", "claim": "Official help states that a sit outside active membership is not covered and can be unconfirmed."}
+  ],
+  "notes": "No membership, profile, verification, application, or sit was created. The adapter must model application, offer, and reciprocal acceptance as three separate states."
+}

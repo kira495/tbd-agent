@@ -1,0 +1,31 @@
+{
+  "site_id": "ticket_pia",
+  "final_url": "https://t.pia.jp/",
+  "page_title": "チケットぴあ［チケット情報・販売・購入・予約］",
+  "live_status": "live",
+  "depth": "surface",
+  "account_requirement": "likely for online purchase but not yet verified; retail purchase path also linked",
+  "account_entrypoint": "Dedicated member login and registration domains are linked from the header.",
+  "auth_methods": ["PIA_member_account", "premium_membership_variant"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown; store purchase guide may provide a non-web alternative",
+  "payment_methods": ["PIA_card_signals", "specific_checkout_methods_unknown"],
+  "pricing_behavior": "event-specific; premium membership and lottery access may affect allocation rather than only price",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "ticket application or purchase completion",
+  "human_gates": ["account_login_or_creation", "possible_lottery_entry_terms", "payment_confirmation"],
+  "automation_signals": ["separate account domain", "search is structured GET form", "lottery history is a first-class account feature", "no CAPTCHA observed on landing page"],
+  "terms_signals": ["PIA member terms linked", "security/environment guidance linked", "alerts warn about phishing"],
+  "post_purchase": ["My Ticket", "lottery history", "member information management"],
+  "underlying_stack": ["t.pia.jp catalog", "ticket-account.pia.jp identity system"],
+  "autonomy_ceiling": "discover_and_prepare; application_not_yet_traced",
+  "preflight_opportunities": ["create_account", "membership_tier", "lottery_strategy", "event_constraints", "payment_method"],
+  "required_brokers": ["account_broker", "verification_broker_unknown", "lottery_state_manager", "payment_broker", "mandate_engine", "receipt_reconciler"],
+  "observed_facts": ["Login, member registration, My Ticket and lottery history are first-class surfaces.", "Premium membership is promoted.", "A store-purchase guide exists alongside online purchase."],
+  "inferences": ["Lottery entry and immediate purchase require different execution templates.", "Membership tier may be an allocation constraint and should be modelled explicitly."],
+  "unknowns": ["online account requirement", "registration fields", "verification", "payment methods", "fees", "refunds", "hold and timeout behavior"],
+  "notes": "Live landing and account surfaces inspected; a specific event application was not entered in this pass.",
+  "evidence": [
+    {"stage": "surface", "method": "live_browser", "source_url": "https://t.pia.jp/", "claim": "Live site exposes login, registration, My Ticket, lottery history, premium membership and retail-purchase paths."}
+  ]
+}

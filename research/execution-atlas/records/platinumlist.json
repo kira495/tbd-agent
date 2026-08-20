@@ -1,0 +1,31 @@
+{
+  "site_id": "platinumlist",
+  "final_url": "https://platinumlist.net/",
+  "page_title": "Discover and buy event tickets in your city - Platinumlist.net",
+  "live_status": "live_region_variant",
+  "depth": "surface",
+  "account_requirement": "unknown",
+  "account_entrypoint": "Two Log in entry points were present on the live surface.",
+  "auth_methods": ["login_entry_observed", "specific_methods_unknown"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown",
+  "payment_methods": ["card_visual_observed", "multiple_pay_methods_claimed", "specific_methods_unknown"],
+  "pricing_behavior": "unknown at event checkout",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "payment confirmation",
+  "human_gates": ["possible_account_or_contact_verification", "payment_confirmation", "possible_issuer_authentication"],
+  "automation_signals": ["city-based inventory surface", "login is JavaScript controlled", "Cloudflare telemetry observed", "no CAPTCHA observed on landing surface"],
+  "terms_signals": ["customer Terms and Conditions linked", "refund guarantee presented as an option rather than universal policy"],
+  "post_purchase": ["instant confirmation claimed", "24/7 customer service claimed", "support center", "ticket hotline"],
+  "underlying_stack": ["Platinumlist first-party ticketing platform", "city-specific catalog"],
+  "autonomy_ceiling": "discover_and_prepare; checkout_not_yet_verified",
+  "preflight_opportunities": ["city", "event", "ticket_type", "refund_guarantee_preference", "payment_rail"],
+  "required_brokers": ["profile_and_location", "account_broker_unknown", "payment_broker", "mandate_engine", "receipt_reconciler"],
+  "observed_facts": ["The live page selected Muscat rather than the intended UAE market.", "The site advertises secure checkout, instant confirmation, refund guarantee options and official ticket seller status.", "Login and customer terms are present."],
+  "inferences": ["Provider routing must bind city/market explicitly instead of trusting geolocation.", "Refund protection is likely a priced checkout option and must not be interpreted as baseline refundability."],
+  "unknowns": ["account requirement", "login methods", "verification", "actual UAE routing", "fees", "checkout fields", "payment methods", "hold behavior"],
+  "notes": "Landing and execution claims inspected live. The market resolved to Muscat, which is itself a routing finding; no checkout candidate was selected.",
+  "evidence": [
+    {"stage": "surface", "method": "live_browser", "source_url": "https://platinumlist.net/", "claim": "Live site exposes login, city discovery and secure-checkout/confirmation/refund-support claims."}
+  ]
+}

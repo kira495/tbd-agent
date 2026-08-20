@@ -1,0 +1,494 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "hertz.rental_usage_service.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "pickup location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "return location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "pickup date and time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "drop-off date and time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.discount_code",
+        "provider_field": "discount code",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.vehicle_class",
+        "provider_field": "vehicle class",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.rate",
+        "provider_field": "rate",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.driver",
+        "provider_field": "driver",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment_guarantee",
+        "provider_field": "payment guarantee",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.deposit",
+        "provider_field": "deposit",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.extras",
+        "provider_field": "extras",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_payment",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "rental_usage_service",
+      "required_constraints": [],
+      "subject_type": "mobility"
+    },
+    "ir_digest": "sha256:733006773922434dcde2fe98c0865d5a1c141916b50a6fd5930965c0372950c0",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "A reservation number is not proof that pickup requirements were satisfied or that the vehicle was handed over."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.hertz.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.hertz.com/",
+        "https://www.hertz.com/rentacar/reservation/"
+      ],
+      "region": "india_english"
+    },
+    "servicing": [
+      "cancel",
+      "return"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Car Rental: Save More on Rental Cars, Vans & Trucks | Hertz",
+          "url:https://www.hertz.com/rentacar/reservation/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Same Drop-off Location / Different Drop-off Location",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Pick-up Location",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Pick-up Date",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Pick-up Time",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Drop-off Date",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Drop-off Time",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_6"
+      },
+      {
+        "control_signal": "Add a Discount Code",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_7"
+      },
+      {
+        "control_signal": "View Vehicles",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_8"
+      },
+      {
+        "control_signal": "View / Modify / Cancel",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_9"
+      },
+      {
+        "control_signal": "Login/Sign-Up",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_10"
+      }
+    ],
+    "unknowns": [
+      "accepted cards",
+      "cancellation terms",
+      "cross-border rules",
+      "deposit or preauthorization",
+      "driver age surcharge",
+      "fuel policy",
+      "insurance and waiver options",
+      "license and ID requirements",
+      "mileage",
+      "prepay versus pay-later",
+      "rate inclusions",
+      "selected country and station",
+      "vehicle availability"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:24df345978450a4a6199ed648f65cdf1da174e19213c49fafe05d05b60d4ec46",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "hertz.rental_usage_service.web.v1",
+      "observed_at": "2026-08-17T14:17:00Z",
+      "operation": "rental_usage_service",
+      "provider": "Hertz",
+      "region": "india_english",
+      "source_url": "https://www.hertz.com/rentacar/reservation/"
+    },
+    "commitment": {
+      "binding_event": "unknown",
+      "can_bind_offline": null,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "unknown"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "authorization_hold",
+        "base_price",
+        "damage",
+        "deposit",
+        "insurance",
+        "tax"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Rent a car"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "rental_usage_service",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        },
+        {
+          "id": "servicing",
+          "kind": "servicing",
+          "terminal": false
+        },
+        {
+          "id": "completed",
+          "kind": "completed",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "unknown",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "confirm_rental",
+          "reversibility": "unknown",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "provider",
+          "binding": "conditional",
+          "conditions": [],
+          "evidence": [],
+          "from": "success",
+          "id": "begin_service",
+          "operation": "begin_usage",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "servicing",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "conditional",
+          "conditions": [],
+          "evidence": [],
+          "from": "servicing",
+          "id": "close_service",
+          "operation": "return_and_reconcile",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "completed",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "A reservation number is not proof that pickup requirements were satisfied or that the vehicle was handed over."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "return"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Rent a car",
+      "fulfillment": "pickup",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "mobility"
+    },
+    "unknowns": [
+      "accepted cards",
+      "cancellation terms",
+      "cross-border rules",
+      "deposit or preauthorization",
+      "driver age surcharge",
+      "fuel policy",
+      "insurance and waiver options",
+      "license and ID requirements",
+      "mileage",
+      "prepay versus pay-later",
+      "rate inclusions",
+      "selected country and station",
+      "vehicle availability"
+    ]
+  },
+  "target_id": "hertz"
+}

@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "volunteermatch",
+  "observed_at": "2026-08-17T16:24:00Z",
+  "requested_url": "https://www.volunteermatch.org/",
+  "final_url": "https://www.idealist.org/volunteermatch",
+  "page_title": "VolunteerMatch is now part of Idealist",
+  "access_status": "redirected",
+  "depth": "safe_boundary",
+  "intent": "Express interest in a volunteer opportunity",
+  "region": "community",
+  "visible_text": [
+    "VolunteerMatch redirected to a current Idealist surface after the services combined.",
+    "The live surface defaults to Volunteer Opportunities and exposes keyword, skill, interest, location, radius, virtual or onsite, and cause-area discovery.",
+    "Search does not require signup, while account state enables applications, saved history, profiles, and email alerts.",
+    "The organization chooses whether interest is submitted inside Idealist, by email, or on an external website.",
+    "An internal application always requires first name, last name, and email and may add phone, resume, cover letter, portfolio URL, or custom questions.",
+    "Submission expresses interest or applies; the organization remains the decision maker and no participation is guaranteed."
+  ],
+  "visible_controls": [
+    {"label": "Volunteer Opportunities", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Keyword, skill, or interest", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Location", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Radius", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Log In", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign Up", "kind": "link", "href": null, "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["listing type", "keyword", "skill", "interest", "location", "radius", "virtual or onsite", "cause", "name", "email", "resume", "cover letter", "portfolio", "screening answers"],
+  "facts": [
+    {"kind": "channel", "claim": "VolunteerMatch now redirects to Idealist, so the canonical execution channel has changed without changing the original user intent.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Discovery filters by listing type, skills, interests, location, radius, cause, and virtual or onsite participation.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "Submit Application or express-interest sends candidate data but does not confirm or allocate a volunteer role.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "channel", "claim": "The listing owner selects internal submission, email, or an external application website, so the adapter must branch at runtime.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "principal_gate", "claim": "Internal applications require the candidate's name and email and may require personal documents or custom attestations that cannot be inferred.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "party", "claim": "Idealist transports the application, but the posting organization evaluates and accepts or rejects it.", "confidence": "inferred", "evidence_index": 2},
+    {"kind": "proof", "claim": "Application submission, manual mark-as-applied state, and organization acceptance are separate evidence states.", "confidence": "documented", "evidence_index": 2}
+  ],
+  "unknowns": ["opportunity", "skills and interests", "location and radius", "virtual or onsite", "application channel", "candidate identity", "resume", "cover letter", "screening answers", "eligibility", "organization decision"],
+  "evidence": [
+    {"stage": "migration_and_discovery", "method": "live_browser", "source_url": "https://www.idealist.org/volunteermatch", "claim": "The requested domain redirected to Idealist and exposed volunteer discovery, location, radius, account, and opportunity controls."},
+    {"stage": "search", "method": "official_web", "source_url": "https://www.idealist.org/en/help/how-do-i-search-for-volunteer-opportunities-on-idealist", "claim": "Official help says search does not require signup and defines filters plus internal, email, and external application routes."},
+    {"stage": "application", "method": "official_web", "source_url": "https://www.idealist.org/en/help/how-do-i-apply-for-opportunities-on-idealist", "claim": "Official help defines application submission, required documents or questions, external routes, and manual application-history state."},
+    {"stage": "requirements", "method": "official_web", "source_url": "https://www.idealist.org/en/help/how-do-i-post-a-volunteer-opportunity", "claim": "Official help defines mandatory name and email plus configurable phone, files, links, choices, and screening questions."}
+  ],
+  "notes": "No application or account was created. The redirect is a first-class adapter event: old-site identity maps to a new executor, while organization-controlled application routing remains dynamic."
+}

@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:d986afa44034b017d53a444ecdfab0a3dbb8870885544331b182f3e43ff9b8bd",
+  "input_observation_hash": "sha256:eafcf16dc50318b1da8473f3198711b48b79655dd4ba71f7e282bfe5a45939e5",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "complete",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Free, paid, gift, founding, donation, trial, pause, cancel-to-free, and full unsubscribe states are not all represented in the lifecycle."
+  ],
+  "new_primitives": [
+    "residual_entitlement_after_cancel"
+  ],
+  "review_notes": "Custom novelty is real at servicing level even though subscription is the correct base. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Add residual free entitlement after paid cancellation and distinguish pause from cancellation and unsubscribe."
+  ],
+  "target_id": "substack"
+}

@@ -1,0 +1,39 @@
+{
+  "observation_version": "1.0",
+  "target_id": "trusted_traveler",
+  "observed_at": "2026-08-17T17:10:00Z",
+  "requested_url": "https://ttp.cbp.dhs.gov/",
+  "final_url": "https://ttp.cbp.dhs.gov/",
+  "page_title": "Trusted Traveler Programs",
+  "access_status": "partial",
+  "depth": "documented",
+  "intent": "Apply for Global Entry or another trusted traveler program",
+  "region": "government",
+  "visible_text": [
+    "The live TTP single-page application remained on Loading and exposed no safe public transaction controls to the observer.",
+    "Every Global Entry applicant, regardless of age, needs an individual TTP account, with Login.gov as an upstream account dependency.",
+    "An applicant checks eligibility, completes personal and history data, certifies the final review, and pays a $120 non-refundable fee.",
+    "CBP then performs asynchronous vetting and can deny or issue conditional approval; processing time is variable.",
+    "Conditionally approved applicants complete a separate in-person interview by appointment or Enrollment on Arrival.",
+    "The interview requires passports and residency evidence, can require a permanent resident card, and produces a later final decision."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["Login.gov account", "TTP profile", "program", "citizenship", "identity", "addresses", "employment and travel history", "background answers", "certification", "fee", "conditional approval", "interview location and time", "passport", "residency evidence"],
+  "facts": [
+    {"kind": "account", "claim": "A unique Login.gov-backed TTP account is required for every applicant, including minors, and cannot be shared as a family transaction principal.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "eligibility", "claim": "Program and citizenship determine eligibility and may add a foreign partner-program prerequisite.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "terms", "claim": "The applicant must certify the final review; the agent must not invent or silently accept personal background declarations.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "payment", "claim": "The $120 Global Entry processing fee is paid on submission and remains non-refundable even if denied.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Paid submission starts vetting but only conditional approval unlocks interview scheduling; only CBP's later decision grants membership.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "The in-person interview and document presentation are non-delegable physical-world steps, with guardian presence required for a minor.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "proof", "claim": "Submitted, pending review, conditionally approved, interview scheduled, interviewed, approved or denied, PASSID, and card delivery are separate artifacts and states.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["program", "citizenship and eligibility", "Login.gov identity", "personal and history answers", "partner-program prerequisite", "certification", "fee exemption for minor", "vetting outcome", "interview channel", "appointment availability", "travel documents", "guardian participation", "final decision"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://ttp.cbp.dhs.gov/", "claim": "The live application stayed in a Loading state and was recorded as partial rather than bypassed or inferred from private UI."},
+    {"stage": "application", "method": "official_web", "source_url": "https://www.cbp.gov/travel/trusted-traveler-programs/global-entry/how-apply", "claim": "Official CBP guidance defines individual accounts, eligibility, $120 non-refundable submission, conditional approval, appointment, identity documents, and interview."},
+    {"stage": "renewal_and_interview", "method": "official_web", "source_url": "https://www.cbp.gov/travel/trusted-traveler-programs/global-entry/frequently-asked-questions", "claim": "Official CBP FAQ defines Login.gov dependency, certification, payment, country prerequisites, minor rules, conditional approval, appointment, and Enrollment on Arrival documents."},
+    {"stage": "physical_handoff", "method": "official_web", "source_url": "https://www.cbp.gov/travel/trusted-traveler-programs/global-entry/enrollment-arrival", "claim": "Official CBP guidance defines Enrollment on Arrival as an alternate physical interview channel with passports and residency proof."}
+  ],
+  "notes": "No Login.gov or TTP account was accessed, no application was started, and no fee or appointment was attempted. This is a long-running case with upstream identity, asynchronous government review, conditional branching, and a physical interview."
+}

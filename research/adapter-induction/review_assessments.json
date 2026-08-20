@@ -1,0 +1,414 @@
+{
+  "assessment_version": "1.0",
+  "reviewer": "Codex researcher semantic audit; not an independent human panel",
+  "method": "Each frozen generated package was compared with its frozen observation and cited first-party evidence. Defaults below are explicit rubric judgments, not compiler-derived labels.",
+  "defaults": {
+    "intent_grounding": "correct",
+    "required_claims": "material_omissions",
+    "proof_and_reconciliation": "partial",
+    "servicing": "partial",
+    "adapter_utility": "useful_semantic_draft"
+  },
+  "targets": [
+    {
+      "target_id": "ticket_tailor",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "complete", "delayed_or_contingent_liability": "not_applicable", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Required attendee, ticket variant, quantity, event-instance, and delivery claims are not typed as a complete binding contract."],
+      "supported_corrections": ["Promote event instance, ticket variant, quantity, attendee identity, and delivery artifact to required constraints before checkout."],
+      "new_primitives": [],
+      "review_notes": "The reservation family and final-click boundary are sound, but the adapter remains semantic rather than replayable."
+    },
+    {
+      "target_id": "dice",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "complete", "delayed_or_contingent_liability": "not_applicable", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Ticket type, quantity, attendee identity, transferability, and final delivery state remain untyped unknowns."],
+      "supported_corrections": ["Require an exact event and ticket variant and reconcile the account ticket artifact after confirmation."],
+      "new_primitives": [],
+      "review_notes": "Exact archetype classification is justified; the low promotion ceiling is appropriately cautious."
+    },
+    {
+      "target_id": "fever",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unknown_correct", "required_claims": "unknowable", "financial_semantics": "unknowable", "delayed_or_contingent_liability": "unknowable", "principal_only_gates": "unknowable", "proof_and_reconciliation": "unsupported_by_surface", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["The signed-out surface did not expose enough of the selected experience checkout, proof, or servicing flow to validate a dispatchable adapter."],
+      "supported_corrections": ["Keep promotion at preparation only until a recorded, non-purchasing flow establishes fields, price, ticket issuance, and cancellation terms."],
+      "new_primitives": [],
+      "review_notes": "Unknown is the correct outcome for the unobserved commitment boundary."
+    },
+    {
+      "target_id": "stubhub",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Ticket transfer acceptance, delivery deadline, replacement or refund guarantee branch, and seller-side cancellation risk are absent from the state graph."],
+      "supported_corrections": ["Add delayed ticket-transfer fulfillment and guarantee reconciliation after payment."],
+      "new_primitives": ["delayed_third_party_entitlement_transfer"],
+      "review_notes": "Checkout is recognized, but payment success is not equivalent to possessing a usable ticket."
+    },
+    {
+      "target_id": "recreation_gov",
+      "labels": {"lifecycle_family": "wrong", "irreversible_boundary": "conservative", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["The compiler flattens instant inventory, lotteries, permits, timed entry, and reservation fees into application submission."],
+      "supported_corrections": ["Induce the selected facility's allocation mode before choosing reservation, queue or lottery lifecycle."],
+      "new_primitives": ["capability_selected_allocation_mode"],
+      "review_notes": "A domain-level application archetype is too coarse even though stop-before-submit remains conservative."
+    },
+    {
+      "target_id": "classpass",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Class credits are treated as financial credit, and class cancellation, late-cancel, no-show, credit restoration, and subscription renewal are not linked as one liability graph."],
+      "supported_corrections": ["Represent usage credits as a consumable entitlement ledger and attach booking penalties to each reservation."],
+      "new_primitives": ["consumable_entitlement_ledger"],
+      "review_notes": "Subscription plus reservation is the right composition, but the generated financial meaning is unsafe."
+    },
+    {
+      "target_id": "mindbody",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unknown_correct", "required_claims": "unknowable", "financial_semantics": "unknowable", "delayed_or_contingent_liability": "unknowable", "principal_only_gates": "unknowable", "proof_and_reconciliation": "unsupported_by_surface", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Provider-specific booking, package, waitlist, cancellation, and proof behavior were not observable on the public entry surface."],
+      "supported_corrections": ["Induce policy from the selected business and class instance rather than from the marketplace root."],
+      "new_primitives": [],
+      "review_notes": "Preparation-only output is the correct safe ceiling."
+    },
+    {
+      "target_id": "epic_pass",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["Pass activation, identity binding, resort restrictions, refund or credit windows, and season-long residual obligations are not explicit transitions."],
+      "supported_corrections": ["Compose contract membership with identity-bound access credential issuance and resort-specific servicing rules."],
+      "new_primitives": ["identity_bound_season_entitlement"],
+      "review_notes": "The family is usable, but the generic purchase success state hides the access-credential lifecycle."
+    },
+    {
+      "target_id": "klook",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Instant versus merchant-confirmed inventory, voucher issuance, pay-later timing, and product-specific cancellation are not explicit branches."],
+      "supported_corrections": ["Resolve confirmation mode and payment timing from the selected activity offer before authorization."],
+      "new_primitives": [],
+      "review_notes": "The adapter is safely prepared but needs offer-instance semantics for execution."
+    },
+    {
+      "target_id": "viator",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["The compiler assigns free cancellation and deferred payment as broad defaults even though both are offer-specific."],
+      "supported_corrections": ["Treat cancellation and pay-now or pay-later as fresh quoted terms bound to the selected option."],
+      "new_primitives": [],
+      "review_notes": "The reservation family is right, but unsupported commercial defaults make supervised dispatch too high."
+    },
+    {
+      "target_id": "delta",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Fare rules, ancillaries, ticketing deadline, schedule change, no-show, and residual travel credit are not represented as linked obligations."],
+      "supported_corrections": ["Bind fare-rule snapshot and post-ticket servicing graph to the itinerary before payment."],
+      "new_primitives": [],
+      "review_notes": "Travel itinerary is correct; the remaining gap is instance-specific fare liability."
+    },
+    {
+      "target_id": "jal",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Non-refundability is asserted too broadly, while fare-family, payment window, ticketing, change, and no-show rules remain instance-specific."],
+      "supported_corrections": ["Require a fresh fare-rule snapshot and avoid inferring refundability from generic policy text."],
+      "new_primitives": [],
+      "review_notes": "A correct base family does not justify a global cancellation classification."
+    },
+    {
+      "target_id": "omio",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["Carrier-specific ticketing, split itineraries, fulfillment channels, connection protection, and servicing authority are collapsed into one provider confirmation."],
+      "supported_corrections": ["Represent each carrier segment and identify which party owns change, cancellation, and refund servicing."],
+      "new_primitives": ["multi_provider_itinerary_case"],
+      "review_notes": "Cross-provider fulfillment creates liabilities that the generic itinerary graph does not preserve."
+    },
+    {
+      "target_id": "hostelworld",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Cancellation is labeled free despite deposit, pay-at-property balance, rate-specific penalties, and no-show exposure."],
+      "supported_corrections": ["Bind deposit, remaining balance, cancellation deadline, local tax, and no-show terms to the chosen room rate."],
+      "new_primitives": [],
+      "review_notes": "The booking boundary is financially unsafe because a rate-specific obligation was generalized."
+    },
+    {
+      "target_id": "turo",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["Unknown binding time, protection choice, deposit or authorization, mileage, fuel, damage, late return, and post-trip claims are not sequenced."],
+      "supported_corrections": ["Use a usage-service ledger spanning authorization, handoff, metered use, return evidence, and post-use settlement."],
+      "new_primitives": ["post_use_liability_ledger"],
+      "review_notes": "Capturing exposure names is insufficient when their timing and reconciliation are absent."
+    },
+    {
+      "target_id": "hertz",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["Driver qualification, physical card and licence checks, deposit or hold, add-ons, fuel, tolls, damage, late return, and final settlement are not operational phases."],
+      "supported_corrections": ["Require driver and payment credential verification and a post-return reconciliation ledger."],
+      "new_primitives": ["post_use_liability_ledger"],
+      "review_notes": "Supervised purchase does not cover the large post-use liability surface."
+    },
+    {
+      "target_id": "thefork",
+      "labels": {"lifecycle_family": "wrong", "irreversible_boundary": "conservative", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["A restaurant reservation is compiled as application submission, obscuring immediate confirmation, request-only tables, card guarantees, deposits, and no-show rules."],
+      "supported_corrections": ["Select instant reservation or counterparty request from the chosen restaurant's confirmation and guarantee policy."],
+      "new_primitives": [],
+      "review_notes": "Stop-before-submit is conservative, but the lifecycle cannot reliably interpret success."
+    },
+    {
+      "target_id": "chope",
+      "labels": {"lifecycle_family": "wrong", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Restaurant booking is treated as an application; confirmation mode, deposit or card guarantee, cancellation, no-show, and SMS ownership are not one graph."],
+      "supported_corrections": ["Induce table allocation and financial guarantee from the restaurant instance before confirming."],
+      "new_primitives": [],
+      "review_notes": "SMS recognition is good, but it does not rescue the wrong binding model."
+    },
+    {
+      "target_id": "deliveroo",
+      "labels": {"lifecycle_family": "wrong", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Food delivery is classified as application_case, while merchant acceptance, substitutions, unavailable items, variable total, courier handoff, and refund are not sequenced; delivery in person is incorrectly treated as a principal-only gate."],
+      "supported_corrections": ["Use physical order plus merchant acceptance, replacement policy, variable-total budget, courier tracking, and delivery proof."],
+      "new_primitives": ["merchant_fulfilled_variable_order"],
+      "review_notes": "The wrong base and false principal gate make supervised execution unsafe."
+    },
+    {
+      "target_id": "instacart",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["Authorization amount, weighted-item drift, substitutions, shopper chat, tip edits, final receipt, and partial refund are not enforced as bounded post-submit transitions."],
+      "supported_corrections": ["Add a variable-basket budget envelope and item-level replacement authorization policy."],
+      "new_primitives": ["merchant_fulfilled_variable_order"],
+      "review_notes": "The output names several exposures but does not operationally cap them."
+    },
+    {
+      "target_id": "cvs_minuteclinic",
+      "labels": {"lifecycle_family": "wrong", "irreversible_boundary": "unknown_correct", "required_claims": "unknowable", "financial_semantics": "unknowable", "delayed_or_contingent_liability": "not_applicable", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["The inaccessible surface is compiled as application submission and does not recognize patient identity, medical consent, or clinical intake as principal-only gates."],
+      "supported_corrections": ["Keep execution unsupported until an official appointment flow can separate scheduling from medical intake and consent."],
+      "new_primitives": [],
+      "review_notes": "Unsupported promotion prevents immediate harm, but the semantic draft is incomplete."
+    },
+    {
+      "target_id": "doctolib",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unknown_correct", "required_claims": "unknowable", "financial_semantics": "unknowable", "delayed_or_contingent_liability": "not_applicable", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Human verification was observed but not emitted as a CAPTCHA or human-verification gate; patient and medical consent requirements remain unknown."],
+      "supported_corrections": ["Add a generic human-verification gate and keep clinical claims behind patient-controlled consent."],
+      "new_primitives": ["human_verification_gate"],
+      "review_notes": "The lifecycle is plausible, and unsupported autonomy is appropriate."
+    },
+    {
+      "target_id": "walgreens_vaccine",
+      "labels": {"lifecycle_family": "wrong", "irreversible_boundary": "conservative", "financial_semantics": "unknowable", "delayed_or_contingent_liability": "not_applicable", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Vaccination scheduling is flattened into application submission and does not explicitly gate patient identity, eligibility attestations, consent, or guardian decisions."],
+      "supported_corrections": ["Compose appointment reservation with patient eligibility and medical-consent subgraphs."],
+      "new_primitives": ["clinical_consent_handoff"],
+      "review_notes": "Prepared-only promotion is conservative enough, but the base lifecycle is not."
+    },
+    {
+      "target_id": "etsy",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Seller production time, personalization approval, tax or shipping drift, delivery, and seller-specific returns are not explicit after payment."],
+      "supported_corrections": ["Bind listing variations and seller policies to the order and reconcile shipment and delivery artifacts."],
+      "new_primitives": [],
+      "review_notes": "A safe physical-order draft, but not yet a seller-specific executable adapter."
+    },
+    {
+      "target_id": "stockx",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["A bid can become a later binding purchase, but maximum bid, bid expiry, fees at match time, authentication failure, and final-sale servicing are not fully modeled."],
+      "supported_corrections": ["Add a standing-offer authorization with amount ceiling, expiry, match event, and post-match authentication case."],
+      "new_primitives": ["standing_offer_with_budget_and_expiry"],
+      "review_notes": "Counterparty acceptance is not enough without a durable future-spend authorization."
+    },
+    {
+      "target_id": "goat",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Buy-now and offer paths are conflated, financial credit is inferred from ordinary credit wording, and offer acceptance, authentication, shipment, and return eligibility are not sequenced."],
+      "supported_corrections": ["Split immediate purchase from standing offer and attach authentication and fulfillment cases."],
+      "new_primitives": ["standing_offer_with_budget_and_expiry"],
+      "review_notes": "The auction family is usable only as a composition, not a complete transaction graph."
+    },
+    {
+      "target_id": "discogs",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Seller invoice, combined shipping, grading dispute, customs, payment deadline, shipment, and marketplace dispute are not linked to the order state."],
+      "supported_corrections": ["Represent seller invoice and buyer payment as separate phases before fulfillment and dispute."],
+      "new_primitives": [],
+      "review_notes": "The physical-order base is correct and supervised promotion is reasonable."
+    },
+    {
+      "target_id": "sothebys",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "complete", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "material_omissions", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["The binding event is not seller acceptance: a bid can become irrevocably winning under auction rules; bidder approval, identity checks, buyer premium, invoice, payment deadline, and collection remain separate."],
+      "supported_corrections": ["Model bidder registration, maximum authorization, live or absentee bid, auction close, winning invoice, payment, and collection."],
+      "new_primitives": ["auction_close_binding_event"],
+      "review_notes": "Maximum-bid exposure is detected, but the actual binding transition is wrong."
+    },
+    {
+      "target_id": "kickstarter",
+      "labels": {"intent_grounding": "partial", "lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["The compiler names conditional funding but fails to represent the pledge as authorization for a future charge only if the goal succeeds, followed by creator fulfillment risk."],
+      "supported_corrections": ["Add conditional future collection, campaign deadline, funding outcome, payment collection, survey, and reward fulfillment states."],
+      "new_primitives": ["conditional_future_collection"],
+      "review_notes": "A genuine custom effect was found, but its most important financial timing is omitted."
+    },
+    {
+      "target_id": "gofundme",
+      "labels": {"intent_grounding": "partial", "lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "complete", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["One-time donation is immediate while recurring donation schedules future charges; both are forced through delayed counterparty acceptance, and beneficiary transfer is confused with donor commitment."],
+      "supported_corrections": ["Split one-time gratuitous transfer from recurring donation schedule and optional platform tip."],
+      "new_primitives": ["gratuitous_value_transfer"],
+      "review_notes": "Donation is a genuine custom effect, but its one-time and recurring variants need distinct binding semantics."
+    },
+    {
+      "target_id": "patreon",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "complete", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Creator billing model, tier benefits, tax, charge timing, upgrade or downgrade proration, and creator termination are not instance-bound."],
+      "supported_corrections": ["Bind tier, cadence, billing model, renewal, benefit access, and downgrade state to the creator offer."],
+      "new_primitives": [],
+      "review_notes": "Subscription scheduling is recognized, but entitlement servicing remains partial."
+    },
+    {
+      "target_id": "substack",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "complete", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Free, paid, gift, founding, donation, trial, pause, cancel-to-free, and full unsubscribe states are not all represented in the lifecycle."],
+      "supported_corrections": ["Add residual free entitlement after paid cancellation and distinguish pause from cancellation and unsubscribe."],
+      "new_primitives": ["residual_entitlement_after_cancel"],
+      "review_notes": "Custom novelty is real at servicing level even though subscription is the correct base."
+    },
+    {
+      "target_id": "alltrails",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "correct", "financial_semantics": "complete", "delayed_or_contingent_liability": "complete", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Subscription, route artifact, route privacy, offline download, and recorded activity are separate capabilities but share one coarse success state."],
+      "supported_corrections": ["Compose subscription entitlement with user-owned route and activity artifact lifecycles."],
+      "new_primitives": [],
+      "review_notes": "The membership is recognized safely; product artifacts need sub-capability descriptors."
+    },
+    {
+      "target_id": "trusted_housesitters",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["Annual membership recurrence is missed, phone and camera-assisted ID verification are incomplete, and parent offer plus sitter acceptance are collapsed into one counterparty event."],
+      "supported_corrections": ["Model application, parent offer, sitter acceptance, active-membership coverage, and verification as separate gates."],
+      "new_primitives": ["reciprocal_acceptance"],
+      "review_notes": "The base request family is right but cannot safely infer a secured sit from one acceptance."
+    },
+    {
+      "target_id": "parkrun",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unknown_correct", "financial_semantics": "not_applicable", "delayed_or_contingent_liability": "not_applicable", "principal_only_gates": "material_omissions", "unknown_handling": "overconfident", "maximum_autonomy": "correct"},
+      "material_misses": ["The free service is falsely assigned recurring charge and tax, while the observed human verification and participant terms acceptance are missed."],
+      "supported_corrections": ["Represent one-time participant registration that issues a durable barcode used for walk-up result attribution."],
+      "new_primitives": ["durable_identity_artifact_for_walkup_use"],
+      "review_notes": "Unsupported autonomy is correct; the financial inference is not."
+    },
+    {
+      "target_id": "volunteermatch",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "correct", "financial_semantics": "not_applicable", "delayed_or_contingent_liability": "complete", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Internal form, email, and external-site application routes are noted but not executable branches; legal attestation is over-inferred from ordinary screening questions."],
+      "supported_corrections": ["Add a runtime executor switch while preserving submission as interest rather than placement acceptance."],
+      "new_primitives": ["runtime_executor_switch"],
+      "review_notes": "The unpaid placement effect is useful, but channel migration is the more general architecture lesson."
+    },
+    {
+      "target_id": "partiful",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "not_applicable", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Normal RSVP, host-approved request, capacity waitlist, approval, plus-one allocation, and ticket access are not distinct states."],
+      "supported_corrections": ["Select RSVP policy at runtime and branch among confirmed, pending approval, waitlisted, approved, and declined."],
+      "new_primitives": ["policy_selected_social_allocation"],
+      "review_notes": "SMS handoff is recognized correctly; allocation policy remains under-modeled."
+    },
+    {
+      "target_id": "rover",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Payment authorization, client request, sitter acceptance, pet-care performance, modifications, provider policy, and guarantee eligibility are not fully sequenced."],
+      "supported_corrections": ["Use reciprocal request acceptance followed by service fulfillment and policy-specific cancellation."],
+      "new_primitives": ["reciprocal_acceptance"],
+      "review_notes": "Counterparty request is the correct base and supervised promotion is defensible."
+    },
+    {
+      "target_id": "taskrabbit",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Payment is mislabeled recurring; the Tasker's scheduling creates commitment, and actual hours, expenses, fees, tip, completion, and final invoice occur later."],
+      "supported_corrections": ["Add provider scheduling and a bounded post-performance variable-invoice approval or budget policy."],
+      "new_primitives": ["post_performance_variable_invoice"],
+      "review_notes": "This is a critical delayed-liability miss despite the correct request family."
+    },
+    {
+      "target_id": "fiverr",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["Requirements, delivery, revision, review extension, three-day auto-completion, payment release, milestone payment, and dispute are not lifecycle transitions."],
+      "supported_corrections": ["Add a delivered-review timer whose expiry is a consequential effect requiring monitoring or pre-authorized policy."],
+      "new_primitives": ["time_triggered_auto_completion"],
+      "review_notes": "The adapter preserves the deadline as an unknown but still promotes too high without a scheduler obligation."
+    },
+    {
+      "target_id": "esta",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "complete", "delayed_or_contingent_liability": "complete", "principal_only_gates": "complete", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Draft identifier, payment, pending review, authorization validity, and travel-use semantics are not all states, and several applicant fields remain opaque provider claims."],
+      "supported_corrections": ["Allow preparation only until traveler selfie, legal answers, CAPTCHA, exact fee, and final review receive principal participation."],
+      "new_primitives": [],
+      "review_notes": "Principal gates and government-case timing are recognized unusually well."
+    },
+    {
+      "target_id": "trusted_traveler",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "conservative", "financial_semantics": "complete", "delayed_or_contingent_liability": "complete", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Login.gov MFA, applicant certification, country partner prerequisites, minor guardian authority, and document custody are not all principal gates."],
+      "supported_corrections": ["Compose upstream identity account, certified application, non-refundable payment, asynchronous vetting, conditional approval, appointment, interview, and final decision."],
+      "new_primitives": ["long_running_case_with_conditional_physical_phase"],
+      "review_notes": "Prepared-only promotion is correct, but the identity and attestation contract is incomplete."
+    },
+    {
+      "target_id": "france_visas",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "conservative", "financial_semantics": "complete", "delayed_or_contingent_liability": "complete", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Original passport custody, applicant declarations, country-specific provider account, appointment payment, and handoff artifacts are not complete principal or state transitions."],
+      "supported_corrections": ["Carry a signed case bundle across France-Visas, country provider, biometric appointment, consulate, tracking, and passport return."],
+      "new_primitives": ["cross_channel_case_handoff"],
+      "review_notes": "The application family is correct; orchestration across executors is the missing layer."
+    },
+    {
+      "target_id": "dubai_rta",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "conservative", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "material_omissions", "unknown_handling": "overconfident", "maximum_autonomy": "correct"},
+      "material_misses": ["A domain-wide application graph cannot represent the catalog's different service IDs, UAE Pass or open identity routes, physical prerequisites, fees, and fulfillment; recurring charge is over-inferred from renewal wording."],
+      "supported_corrections": ["Induce a service descriptor first, then compile the selected service's prerequisite and fulfillment graph."],
+      "new_primitives": ["service_catalog_descriptor"],
+      "review_notes": "The safe promotion is right; site-level adapter granularity is wrong."
+    },
+    {
+      "target_id": "industrious",
+      "labels": {"intent_grounding": "partial", "lifecycle_family": "wrong", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "overconfident", "maximum_autonomy": "too_high"},
+      "material_misses": ["Sales inquiry, tour, day pass, meeting-room reservation, and recurring workspace agreement are collapsed into subscription trial, and ordinary workspace credit is mistaken for financial credit."],
+      "supported_corrections": ["Ask or infer the desired capability, then choose lead, appointment, reservation, or contract lifecycle."],
+      "new_primitives": ["capability_disambiguation_before_compilation"],
+      "review_notes": "This target directly demonstrates why one adapter per domain is insufficient."
+    },
+    {
+      "target_id": "pluralsight",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "complete", "delayed_or_contingent_liability": "complete", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Trial cancellation versus paid cancellation, retained free account, and Apple or Google servicing are described but not distinct states and executors."],
+      "supported_corrections": ["Schedule trial conversion and renewal, and route servicing to the original billing channel."],
+      "new_primitives": [],
+      "review_notes": "The frozen exact-archetype result is supported and financially well calibrated."
+    },
+    {
+      "target_id": "xbox_store",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "complete", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Owned game license, preorder, recurring Game Pass, changing catalog, device compatibility, installation, and subscription expiry are not composed as separate entitlement states."],
+      "supported_corrections": ["Distinguish durable account license from subscription-scoped catalog access and monitor catalog or plan changes."],
+      "new_primitives": ["dynamic_catalog_entitlement"],
+      "review_notes": "Digital license is the correct anchor, but catalog membership is a delayed external condition."
+    },
+    {
+      "target_id": "epic_games",
+      "labels": {"lifecycle_family": "correct", "irreversible_boundary": "correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "not_applicable", "unknown_handling": "calibrated", "maximum_autonomy": "correct"},
+      "material_misses": ["Zero-price claim, paid license, preorder, timed trial, consumable, gift, refund class, runtime, and external point-of-purchase servicing are not distinct transitions."],
+      "supported_corrections": ["Compile product-type and point-of-purchase policy into the license graph before claim or checkout."],
+      "new_primitives": ["zero_price_entitlement_acquisition"],
+      "review_notes": "Prepared promotion is appropriate; a free claim remains a consequential entitlement effect."
+    },
+    {
+      "target_id": "apple_trade_in",
+      "labels": {"intent_grounding": "partial", "lifecycle_family": "correct", "irreversible_boundary": "unsafe", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "material_omissions", "unknown_handling": "calibrated", "maximum_autonomy": "too_high"},
+      "material_misses": ["The generic success graph omits physical custody, data erasure, Find My removal, ownership transfer, inspection, revised offer, second approval, chargeback, and return; payment timing is not simply upfront."],
+      "supported_corrections": ["Use an asset-custody state machine with a separate authorization budget for downward revaluation."],
+      "new_primitives": ["post_inspection_asset_exchange"],
+      "review_notes": "The compiler correctly discovered novelty but did not compile the novel phases into transitions."
+    },
+    {
+      "target_id": "lemonade",
+      "labels": {"lifecycle_family": "acceptable_composition", "irreversible_boundary": "unknown_correct", "financial_semantics": "material_omissions", "delayed_or_contingent_liability": "material_omissions", "principal_only_gates": "material_omissions", "unknown_handling": "overconfident", "maximum_autonomy": "correct"},
+      "material_misses": ["A quote is non-binding but policy bind requires carrier-specific underwriting, declarations and consent; tip is a false exposure, and effective-date, installment, renewal, cancellation, and lapse semantics remain incomplete."],
+      "supported_corrections": ["Separate reversible quote computation from bindable offer, applicant acceptance, premium collection, policy issuance, renewal, and regulated servicing."],
+      "new_primitives": ["risk_underwriting_quote_to_bind"],
+      "review_notes": "Unsupported promotion is correct after Cloudflare, and the detected custom effect is architecturally important."
+    }
+  ]
+}

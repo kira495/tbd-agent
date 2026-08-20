@@ -1,0 +1,32 @@
+{
+  "site_id": "royal_parks_tennis",
+  "final_url": "https://sportsandleisureroyalparks.bookings.flow.onl/register",
+  "page_title": "Bookings | Register",
+  "live_status": "live",
+  "depth": "commit_ready",
+  "account_requirement": "required by the customer portal for booking and management",
+  "account_entrypoint": "The external Flow booking portal instructs the user to log in or create an account before managing activities, camps or courses.",
+  "auth_methods": ["email_and_password_account"],
+  "verification_methods": ["email_or_phone_verification_not_observed"],
+  "guest_checkout": "no guest path observed",
+  "payment_methods": ["unknown"],
+  "pricing_behavior": "not reached before account creation",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "account creation and later payment confirmation; neither crossed",
+  "human_gates": ["account_creation", "date_of_birth_and_gender_fields", "possible_email_or_phone_verification", "payment_authorization"],
+  "automation_signals": ["marketing site routes to separate Flow booking tenant", "semantic registration form", "password requires at least twelve characters with upper lower number and special character", "cookie-consent dialog includes device-characteristic scanning disclosure"],
+  "terms_signals": ["booking terms", "cancellation policies", "privacy policy", "marketing consent is separate and optional"],
+  "post_purchase": ["online account management", "basket", "help and support"],
+  "underlying_stack": ["Royal Parks marketing site", "Flow bookings tenant"],
+  "autonomy_ceiling": "account_creation_form_ready; booking_inventory_requires_account",
+  "preflight_opportunities": ["first_name", "last_name", "date_of_birth", "email", "phone", "gender", "preferred_home_venue", "password_vault", "marketing_consent_explicitly_false_by_default"],
+  "required_brokers": ["profile_vault", "account_broker", "email_and_phone_verification_handoff", "credential_vault", "payment_broker", "consent_ledger", "mandate_engine"],
+  "observed_facts": ["Court, camp and course execution routes to a separate Flow booking domain.", "The portal offers login or account creation rather than guest booking.", "Registration requires first and last name, date of birth, email, phone, gender, preferred home venue and a complex password.", "Marketing email consent is presented separately.", "The registration form could be inspected without submitting any data."],
+  "inferences": ["The reusable profile schema needs sensitive demographic fields with purpose-limited disclosure, not a single generic contact object.", "Account creation can be prefilled autonomously but should treat marketing consent as a separate nonessential mandate."],
+  "unknowns": ["verification mechanics", "inventory", "prices", "payment methods", "hold duration", "cancellation cutoff", "whether account email must equal payment email"],
+  "notes": "Registration form was inspected only; no account was created.",
+  "evidence": [
+    {"stage": "channel_handoff", "method": "live_browser", "source_url": "https://sportsandleisure.royalparks.org.uk/", "claim": "Marketing site routes bookings to a separate Flow tenant and links booking and cancellation policies."},
+    {"stage": "account_creation", "method": "live_browser", "source_url": "https://sportsandleisureroyalparks.bookings.flow.onl/register", "claim": "Registration requires demographic, contact, venue and password fields and separates marketing consent."}
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "epic_games.digital_license.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.epic_account",
+        "provider_field": "Epic account",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.region",
+        "provider_field": "region",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.product",
+        "provider_field": "product",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.edition_or_bundle",
+        "provider_field": "edition or bundle",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.free_or_paid",
+        "provider_field": "free or paid",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.platform_compatibility",
+        "provider_field": "platform compatibility",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.price_and_tax",
+        "provider_field": "price and tax",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.refund_class",
+        "provider_field": "refund class",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "runtime",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "release date",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.external_point_of_purchase",
+        "provider_field": "external point of purchase",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "digital_license",
+      "required_constraints": [],
+      "subject_type": "digital_goods"
+    },
+    "ir_digest": "sha256:c2e5d429247630b6560d26f28766582f6e164a02f29331acb6f136212d5806cc",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Order or zero-price claim, account entitlement, library presence, installed state, runtime, refund classification, and refund receipt are separate proofs."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://store.epicgames.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://store.epicgames.com/en-US/",
+        "https://store.epicgames.com/"
+      ],
+      "region": "digital_goods"
+    },
+    "servicing": [
+      "claim",
+      "refund"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Epic Games Store | Official Site",
+          "url:https://store.epicgames.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Discover",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Browse",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Add to Wishlist",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Sign in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Download",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Save Now",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "Epic account and login method",
+      "binding event not established by observation",
+      "device compatibility",
+      "payment channel",
+      "platform",
+      "point of purchase",
+      "price or free claim",
+      "product and edition",
+      "publisher terms",
+      "refund label",
+      "region",
+      "release state",
+      "runtime"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:2e8fc754b9910f096b34c388baf6750c9def6ca9d7b8caef3dea4b01c5099df4",
+  "ir": {
+    "allocation": {
+      "hold": "possible",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "epic_games.digital_license.web.v1",
+      "observed_at": "2026-08-17T17:57:00Z",
+      "operation": "digital_license",
+      "provider": "Epic Games Store",
+      "region": "digital_goods",
+      "source_url": "https://store.epicgames.com/"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "nonrefundable",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.35,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.7,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "INR",
+      "exposures": [
+        "base_price",
+        "refund_penalty",
+        "tax",
+        "tip"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Acquire a paid or free digital game license"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "digital_license",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "purchase_license",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Order or zero-price claim, account entitlement, library presence, installed state, runtime, refund classification, and refund receipt are separate proofs."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "claim",
+        "refund"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Acquire a paid or free digital game license",
+      "fulfillment": "digital_entitlement",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "digital_goods"
+    },
+    "unknowns": [
+      "Epic account and login method",
+      "binding event not established by observation",
+      "device compatibility",
+      "payment channel",
+      "platform",
+      "point of purchase",
+      "price or free claim",
+      "product and edition",
+      "publisher terms",
+      "refund label",
+      "region",
+      "release state",
+      "runtime"
+    ]
+  },
+  "target_id": "epic_games"
+}

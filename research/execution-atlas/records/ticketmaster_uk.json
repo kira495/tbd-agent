@@ -1,0 +1,41 @@
+{
+  "site_id": "ticketmaster_uk",
+  "final_url": "https://www.ticketmaster.co.uk/rock-n-roll-circus-norwich-4-norwich-20-08-2026/event/1F006464BDFB3EF4",
+  "page_title": "Rock N Roll Circus Norwich 4 Day Ticket Tickets | 20/08/2026 | Ticketmaster UK",
+  "live_status": "live",
+  "depth": "flow",
+  "account_requirement": "sign-in and registration are prominent; requirement after Find Tickets is unknown",
+  "account_entrypoint": "Global Sign In/Register and My Account links are exposed before event selection.",
+  "auth_methods": ["Ticketmaster_account", "specific_login_methods_not_traced"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown",
+  "payment_methods": ["pay_in_three_signal", "other_checkout_methods_unknown"],
+  "pricing_behavior": "Ticket-type prices are shown per ticket before inventory search; final fees and availability-dependent repricing were not exposed at the safe boundary.",
+  "inventory_hold": "unknown; Find Tickets may allocate or hold inventory and was deliberately not activated",
+  "irreversible_boundary": "purchase submission after inventory allocation; exact button and payment sequence not crossed",
+  "human_gates": ["possible_account_login", "enterprise_reCAPTCHA", "age_or_carer_eligibility", "payment_authorization"],
+  "automation_signals": ["semantic quantity controls", "structured ticket-type cards", "Google enterprise reCAPTCHA script", "quantity pre-populated to two without a user action"],
+  "terms_signals": ["event-wide ticket limit of ten", "ticket-type-specific limits", "adult child under-five and carer eligibility distinctions", "Terms of Use linked globally"],
+  "post_purchase": ["My Tickets/account surface", "help and accessibility surfaces", "sell surface"],
+  "underlying_stack": ["Ticketmaster UK event and inventory platform", "Google enterprise reCAPTCHA"],
+  "autonomy_ceiling": "prepare_ticket_type_and_quantity_before_inventory_allocation",
+  "preflight_opportunities": ["event", "date", "ticket_type", "adult_child_under_five_status", "carer_eligibility", "quantity", "ticket_limit", "vip_or_bundle_preference", "maximum_displayed_price", "installment_preference"],
+  "required_brokers": ["profile_and_eligibility", "account_broker", "inventory_coordinator", "payment_broker", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": [
+    "A live four-day event exposed adult, child, under-five, carer, VIP and bundle ticket types.",
+    "Displayed examples included adult general admission at GBP 260, child at GBP 120.50 and adult VIP at GBP 422.",
+    "The page advertised payment in three interest-free payments.",
+    "The event limit was ten, with narrower limits on some ticket types.",
+    "The live page arrived with two adult tickets already selected in its UI state even though the research agent had not chosen a quantity."
+  ],
+  "inferences": [
+    "An adapter must distinguish provider defaults from user-authored choices before constructing a mandate.",
+    "Eligibility-bearing ticket types require explicit profile facts or approval and cannot be inferred from price."
+  ],
+  "unknowns": ["login requirement after inventory search", "guest checkout", "inventory hold duration", "final fees", "payment methods beyond installment signal", "3DS behavior", "refundability"],
+  "notes": "Live trace stopped at Find Tickets because proceeding could allocate scarce inventory. No inventory was held and no personal data was supplied.",
+  "evidence": [
+    {"stage": "account_entry", "method": "live_browser", "source_url": "https://www.ticketmaster.co.uk/", "claim": "The public surface exposes Sign In/Register and search, and loads Google enterprise reCAPTCHA."},
+    {"stage": "configuration", "method": "live_browser", "source_url": "https://www.ticketmaster.co.uk/rock-n-roll-circus-norwich-4-norwich-20-08-2026/event/1F006464BDFB3EF4", "claim": "Live event exposes eligibility-specific ticket types, prices, quantity limits and a pre-populated quantity before inventory allocation."}
+  ]
+}

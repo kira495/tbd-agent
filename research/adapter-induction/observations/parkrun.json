@@ -1,0 +1,37 @@
+{
+  "observation_version": "1.0",
+  "target_id": "parkrun",
+  "observed_at": "2026-08-17T16:18:00Z",
+  "requested_url": "https://www.parkrun.com/",
+  "final_url": "https://www.parkrun.com/",
+  "page_title": "Human Verification",
+  "access_status": "blocked",
+  "depth": "documented",
+  "intent": "Register once and participate in recurring free runs",
+  "region": "community_fitness",
+  "visible_text": [
+    "The live browser reached a human-verification interstitial and exposed no event or registration controls.",
+    "Official support says participants aged four and above register once, receive a personal barcode by email, and remain registered for life.",
+    "Participants are expected to register themselves because registration includes personal data and acceptance of terms.",
+    "The same registration works at parkrun events worldwide; attendance does not require a per-event reservation.",
+    "A scannable personal barcode is required to associate a finish with a recorded result, and includes emergency-contact data.",
+    "Someone may participate without a barcode, but no result is recorded under their profile."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["country", "full name", "date of birth", "email", "terms acceptance", "emergency contact", "personal barcode", "event", "participation result"],
+  "facts": [
+    {"kind": "authentication", "claim": "The public web entry was blocked by a human-verification interstitial; the observer did not attempt to bypass it.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "account", "claim": "One-time registration creates a durable participant profile and personal barcode usable at parkrun events worldwide.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "eligibility", "claim": "Recorded participation registration is available from age four, and personal registration is expected except for limited assistance cases.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "terms", "claim": "Terms acceptance belongs to the participant and is a reason the site discourages registering another capable person.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "Event attendance is walk-up, while result attribution is fulfilled by scanning the participant barcode after finishing.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "proof", "claim": "The confirmation email and barcode prove registration; a published result is a separate post-event proof of participation.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["participant country", "event type", "participant identity", "date of birth", "email", "emergency contact", "terms acceptance", "selected event", "volunteer role", "barcode availability"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.parkrun.com/", "claim": "The live browser showed only a Human Verification interstitial, which was treated as a hard handoff boundary."},
+    {"stage": "registration", "method": "official_web", "source_url": "https://support.parkrun.com/hc/en-us/articles/205595392-1-1-How-do-I-register-for-parkrun", "claim": "Official support defines one-time registration, age, email confirmation, personal barcode, lifetime validity, worldwide use, and personal terms acceptance."},
+    {"stage": "participation", "method": "official_web", "source_url": "https://support.parkrun.com/hc/en-us/articles/200566883-1-4-Barcodes", "claim": "Official support defines barcode scanning, emergency data, recorded-result policy, and participation without result attribution."}
+  ],
+  "notes": "Human verification was not solved or bypassed. This target demonstrates that recurring participation is not a reservation graph: the generated artifact is an identity barcode used at future walk-up events."
+}

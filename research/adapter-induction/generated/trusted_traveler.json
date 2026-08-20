@@ -1,0 +1,420 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "credential",
+      "document",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "trusted_traveler.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.login_gov_account",
+        "provider_field": "Login.gov account",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.ttp_profile",
+        "provider_field": "TTP profile",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.program",
+        "provider_field": "program",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.citizenship",
+        "provider_field": "citizenship",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.identity",
+        "provider_field": "identity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "addresses",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.employment_and_travel_history",
+        "provider_field": "employment and travel history",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.background_answers",
+        "provider_field": "background answers",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.certification",
+        "provider_field": "certification",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fee",
+        "provider_field": "fee",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.conditional_approval",
+        "provider_field": "conditional approval",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "interview location and time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.passport",
+        "provider_field": "passport",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.residency_evidence",
+        "provider_field": "residency evidence",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect",
+      "user_presence_required"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "government"
+    },
+    "ir_digest": "sha256:c71617a38e4607cad9e49d09f8d640e7c4c4c8a7ef10ea214bb87ca7da8e6f09",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Submitted, pending review, conditionally approved, interview scheduled, interviewed, approved or denied, PASSID, and card delivery are separate artifacts and states."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://ttp.cbp.dhs.gov"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://ttp.cbp.dhs.gov/",
+        "https://ttp.cbp.dhs.gov/"
+      ],
+      "region": "government"
+    },
+    "servicing": [
+      "refund",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:Trusted Traveler Programs",
+          "url:https://ttp.cbp.dhs.gov/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "Login.gov identity",
+      "appointment availability",
+      "certification",
+      "citizenship and eligibility",
+      "fee exemption for minor",
+      "final decision",
+      "guardian participation",
+      "interview channel",
+      "partner-program prerequisite",
+      "personal and history answers",
+      "program",
+      "travel documents",
+      "vetting outcome"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:4d920bf0904d7689cd26696180afb2ad534238b37d3e258bedb5122a72d43d86",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "trusted_traveler.application_case.web.v1",
+      "observed_at": "2026-08-17T17:10:00Z",
+      "operation": "application_case",
+      "provider": "Trusted Traveler Programs",
+      "region": "government",
+      "source_url": "https://ttp.cbp.dhs.gov/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "nonrefundable",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.48,
+      "financial": 0.48,
+      "intent": 0.63,
+      "overall": 0.51,
+      "proof": 0.45
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "fee",
+        "refund_penalty"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Apply for Global Entry or another trusted traveler program"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [
+      "identity_document",
+      "in_person",
+      "interview"
+    ],
+    "proof": {
+      "artifacts": [
+        "Submitted, pending review, conditionally approved, interview scheduled, interviewed, approved or denied, PASSID, and card delivery are separate artifacts and states."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "identity.passport",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "refund",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Apply for Global Entry or another trusted traveler program",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "government"
+    },
+    "unknowns": [
+      "Login.gov identity",
+      "appointment availability",
+      "certification",
+      "citizenship and eligibility",
+      "fee exemption for minor",
+      "final decision",
+      "guardian participation",
+      "interview channel",
+      "partner-program prerequisite",
+      "personal and history answers",
+      "program",
+      "travel documents",
+      "vetting outcome"
+    ]
+  },
+  "target_id": "trusted_traveler"
+}

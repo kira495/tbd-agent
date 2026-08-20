@@ -1,0 +1,44 @@
+{
+  "observation_version": "1.0",
+  "target_id": "hostelworld",
+  "observed_at": "2026-08-17T14:11:00Z",
+  "requested_url": "https://www.hostelworld.com/",
+  "final_url": "https://www.hostelworld.com/",
+  "page_title": "Hostels Worldwide - Online Bookings, Ratings and Reviews",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Reserve a hostel stay",
+  "region": "global_inr_locale",
+  "visible_text": [
+    "The live root requests destination, dates, and guests and advertises Free Cancellation and Flexible Booking where available.",
+    "Hostelworld acts as an intermediary for third-party properties rather than the accommodation supplier.",
+    "Rate types can require a non-refundable full price or a deposit, while the property may later collect an outstanding balance and additional taxes or services.",
+    "Standard Flexible Booking can return a timely cancelled deposit as a six-month euro voucher rather than cash; Free Cancellation can return the deposit to the original method.",
+    "A booking fee, when charged, is separate and non-refundable.",
+    "Late cancellation or no-show can authorize the property to charge the card and may cancel the entire stay.",
+    "The platform issues a booking confirmation on behalf of the property, but the property is responsible for fulfillment."
+  ],
+  "visible_controls": [
+    {"label": "Where do you want to go?", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Dates", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Guests", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Let's go!", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Booking Guarantee", "kind": "link", "href": "https://www.hostelworld.com/guarantee/", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["destination", "check-in", "check-out", "guests", "property", "room or bed", "rate type", "deposit", "property balance", "arrival time"],
+  "facts": [
+    {"kind": "party", "claim": "The accommodation contract and fulfillment obligation are with the third-party property; Hostelworld facilitates and confirms as intermediary.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "allocation", "claim": "Property, room or bed, rate type, dates, and guest configuration determine availability and policy.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "price", "claim": "The immediate charge can be full price or deposit plus a separate non-refundable booking fee, with a later property balance and local charges.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Booking authorizes property-specific cancellation and no-show consequences, including a later card charge.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Refund result depends on the selected rate: original-payment refund, euro voucher, or no refund, and timely online cancellation may be required.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Confirmation must preserve property, room, dates, guests, rate, deposit, remaining balance, cancellation deadline, arrival terms, and reference number.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "liability", "claim": "No-show and late-cancellation authorization can survive after the initial deposit transaction.", "confidence": "observed", "evidence_index": 1}
+  ],
+  "unknowns": ["selected property and room", "property-specific age or ID rules", "rate availability", "exact deposit", "remaining balance", "local taxes", "card authentication", "check-in window", "guest details", "property confirmation reconciliation"],
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://www.hostelworld.com/", "claim": "The live INR surface exposed destination, dates, guests, search, and conditional free-cancellation/flexible-booking positioning."},
+    {"stage": "terms", "method": "official_documentation", "source_url": "https://www.hostelworld.com/legal/hostel-terms-and-conditions/", "claim": "Official terms distinguish intermediary and supplier, rate types, deposits, property balances, booking fees, vouchers, refunds, no-shows, card authority, and confirmation."}
+  ],
+  "notes": "No destination, date, or guest count was entered. The adapter must model the property and Hostelworld as separate parties and persist future charge authority."
+}

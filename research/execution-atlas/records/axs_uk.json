@@ -1,0 +1,37 @@
+{
+  "site_id": "axs_uk",
+  "final_url": "https://www.axs.com/uk",
+  "page_title": "Just a moment...",
+  "live_status": "blocked_cloudflare_turnstile",
+  "depth": "blocked",
+  "account_requirement": "unknown; public catalog was not reachable in the observed browser session",
+  "account_entrypoint": "not reached",
+  "auth_methods": ["unknown"],
+  "verification_methods": ["Cloudflare_Turnstile_before_catalog"],
+  "guest_checkout": "unknown",
+  "payment_methods": ["unknown"],
+  "pricing_behavior": "unknown",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "unknown",
+  "human_gates": ["Cloudflare_Turnstile_before_catalog"],
+  "automation_signals": ["Cloudflare challenge page", "Turnstile challenge script"],
+  "terms_signals": [],
+  "post_purchase": [],
+  "underlying_stack": ["Cloudflare Turnstile", "AXS platform behind challenge"],
+  "autonomy_ceiling": "none_in_observed_session_public_catalog_blocked",
+  "preflight_opportunities": ["use_preexisting_trusted_user_browser_session", "handoff_challenge_to_user_if_permitted"],
+  "required_brokers": ["trusted_session_broker", "human_handoff", "site_policy_registry"],
+  "observed_facts": [
+    "The UK entry URL returned only a Just a moment challenge page.",
+    "A Cloudflare Turnstile script was present and no catalog content was exposed."
+  ],
+  "inferences": [
+    "A server-side browser worker cannot assume public discovery access even before authentication.",
+    "The product needs an explicit blocked outcome rather than repeated challenge-solving attempts."
+  ],
+  "unknowns": ["all account checkout payment inventory and post-purchase mechanics behind the challenge"],
+  "notes": "The challenge was not bypassed or solved. This is a valid execution-coverage result, not a transient failure to be silently retried.",
+  "evidence": [
+    {"stage": "public_entry", "method": "live_browser", "source_url": "https://www.axs.com/uk", "claim": "Observed browser session was stopped by a Cloudflare Turnstile challenge before catalog access."}
+  ]
+}

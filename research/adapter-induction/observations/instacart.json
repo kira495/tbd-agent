@@ -1,0 +1,48 @@
+{
+  "observation_version": "1.0",
+  "target_id": "instacart",
+  "observed_at": "2026-08-17T14:33:00Z",
+  "requested_url": "https://www.instacart.com/",
+  "final_url": "https://www.instacart.com/",
+  "page_title": "Instacart | Grocery Delivery or Pickup from Local Stores Near You",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Order groceries with substitutions and delivery",
+  "region": "san_francisco_bay_area_default",
+  "visible_text": [
+    "The live root defaulted to the San Francisco Bay Area and distinguishes delivery and pickup, store, category, offer, EBT, alcohol, and membership contexts.",
+    "Users select retailer and items, then personal shoppers pick them while the user can chat and manage item changes in real time.",
+    "Inventory, price, and availability vary by address and store; out-of-stock items can be refunded or replaced according to instructions or later approval.",
+    "The checkout total is estimated and can change for replacements, weighted items, additions, refunds, taxes, fees, and post-delivery tip.",
+    "Instacart places a temporary authorization hold that may exceed the estimate and can place additional holds after changes.",
+    "Delivery fee, service fee, long-distance, priority, pickup, bag, bottle-deposit, local tax, and tip are separate components.",
+    "The final digital receipt and delivered item state, not the initial estimate or hold, are the reconciliation artifacts."
+  ],
+  "visible_controls": [
+    {"label": "Search", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Search", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "All stores in San Francisco Bay Area", "kind": "filter", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Pickup", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Sign up", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Log in", "kind": "button", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["delivery address", "store", "delivery or pickup", "items", "quantity or weight", "replacement choice", "item instructions", "delivery window", "fees", "tip", "payment", "EBT allocation"],
+  "facts": [
+    {"kind": "allocation", "claim": "Address, retailer, delivery mode, window, and membership resolve catalog, availability, and fees.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "party", "claim": "Retailer inventory, personal shopper actions, Instacart platform rules, and delivery fulfillment are separate operational actors.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "price", "claim": "Checkout is an estimate; final cost changes with actual weight, replacements, additions, refunds, fees, tax, and tip.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Order placement creates one or more temporary authorization holds and authorizes later finalization after shopping.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "preference", "claim": "Replacement, refund, item-instruction, and approval policy must be explicit per item rather than inferred globally.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Active shopping supports chat and item approval; completed orders support issue reports, refunds, and receipt review.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "proof", "claim": "A safe result reconciles ordered, replaced, refunded, delivered, and charged items against the final receipt and released holds.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "liability", "claim": "Payment authorization can expand after checkout within the replacement, addition, weight, and tip rules.", "confidence": "observed", "evidence_index": 2}
+  ],
+  "unknowns": ["actual address", "selected retailer", "account requirement at checkout", "inventory", "replacement preferences", "age-restricted items", "delivery access", "payment methods", "authorization amount", "shopper acceptance", "final weight", "final total"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.instacart.com/", "claim": "The live root exposed location/store context, delivery and pickup, shopper fulfillment, real-time updates, account controls, categories, EBT, alcohol, and membership."},
+    {"stage": "reconciliation", "method": "official_documentation", "source_url": "https://www.instacart.com/help/section/pricing", "claim": "Official help defines estimates, final receipts, additions, replacements, weighted adjustments, refunds, tips, and temporary holds."},
+    {"stage": "authorization", "method": "official_documentation", "source_url": "https://www.instacart.com/help/section/360007797992/360039572571", "claim": "Official help defines higher and multiple authorization holds and the reasons final totals change."},
+    {"stage": "servicing", "method": "official_documentation", "source_url": "https://www.instacart.com/help/section/2114054412", "claim": "Official help defines in-flight item changes, replacement choices, approvals, refunds, and shopper chat."}
+  ],
+  "notes": "No item, account, store, address, or checkout was used. Grocery ordering is a long-running transaction with bounded delegated spend, not a single click-to-buy."
+}

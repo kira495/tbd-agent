@@ -1,0 +1,424 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "taskrabbit.counterparty_request.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.category",
+        "provider_field": "category",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "task address",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.provider",
+        "provider_field": "provider",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "date",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.hourly_rate",
+        "provider_field": "hourly rate",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.task_details",
+        "provider_field": "task details",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.supplies",
+        "provider_field": "supplies",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.budget_limits",
+        "provider_field": "budget limits",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "payment.instrument",
+        "provider_field": "payment method",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.recurrence",
+        "provider_field": "recurrence",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.actual_hours",
+        "provider_field": "actual hours",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.expenses",
+        "provider_field": "expenses",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fees",
+        "provider_field": "fees",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.tip",
+        "provider_field": "tip",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_payment",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "counterparty_request",
+      "required_constraints": [],
+      "subject_type": "services_marketplace"
+    },
+    "ir_digest": "sha256:5028de8cb1cc0e2c3a50018ad41dbeec94a5c71206a7c25ce09581142fbf16ca",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Requested slot, provider-scheduled state, chat agreement, completed hours and expenses, final invoice, charge, and dispute are distinct evidence stages."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.taskrabbit.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.taskrabbit.com/",
+        "https://www.taskrabbit.com/"
+      ],
+      "region": "services_marketplace"
+    },
+    "servicing": [
+      "cancel",
+      "dispute"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:Taskrabbit: Same Day Handyman, Moving & Mounting Services",
+          "url:https://www.taskrabbit.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "actual hours",
+      "address",
+      "cancellation terms",
+      "expenses",
+      "fees",
+      "hourly minimum",
+      "payment validity",
+      "provider",
+      "provider scheduling",
+      "requested time",
+      "scope",
+      "supplies",
+      "task category",
+      "tip"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:12d77f78d0656a1bea0805c0aa967ac747f554f12cf6c12d051d12d90f75a620",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "counterparty"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "taskrabbit.counterparty_request.web.v1",
+      "observed_at": "2026-08-17T16:45:00Z",
+      "operation": "counterparty_request",
+      "provider": "TaskRabbit",
+      "region": "services_marketplace",
+      "source_url": "https://www.taskrabbit.com/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.48,
+      "financial": 0.48,
+      "intent": 0.63,
+      "overall": 0.51,
+      "proof": 0.45
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "fee",
+        "recurring_charge",
+        "tip"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a local tasker for an hourly service"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "counterparty_request",
+      "composed_with": [
+        "allocation:counterparty",
+        "payment_on_request_or_acceptance"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize",
+          "operation": "request_authorization",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "possible",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "request",
+          "operation": "submit_request",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "counterparty",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "accept",
+          "operation": "counterparty_accept",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "counterparty",
+        "role": "service_counterparty"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Requested slot, provider-scheduled state, chat agreement, completed hours and expenses, final invoice, charge, and dispute are distinct evidence stages."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "dispute"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a local tasker for an hourly service",
+      "fulfillment": "counterparty_service",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "services_marketplace"
+    },
+    "unknowns": [
+      "actual hours",
+      "address",
+      "cancellation terms",
+      "expenses",
+      "fees",
+      "hourly minimum",
+      "payment validity",
+      "provider",
+      "provider scheduling",
+      "requested time",
+      "scope",
+      "supplies",
+      "task category",
+      "tip"
+    ]
+  },
+  "target_id": "taskrabbit"
+}

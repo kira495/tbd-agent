@@ -1,0 +1,152 @@
+{"at": "2026-08-17T13:54:20+00:00", "event": "initialized", "gold": 25, "unseen": 50, "compiler_version": "0.1-frozen"}
+{"at": "2026-08-17T13:56:25+00:00", "event": "gold_imported", "gold": 25}
+{"at": "2026-08-17T14:02:25+00:00", "event": "observation_ingested", "target_id": "ticket_tailor", "observed": 1, "remaining": 49}
+{"at": "2026-08-17T14:02:25+00:00", "event": "target_compiled", "target_id": "ticket_tailor", "compiled": 1, "remaining": 49, "output_hash": "sha256:eb0ec0bef51619406923efe735845629a8dfcd8e084cd428162bf40cc38fb1bc"}
+{"at": "2026-08-17T14:02:25+00:00", "event": "observation_ingested", "target_id": "dice", "observed": 2, "remaining": 48}
+{"at": "2026-08-17T14:02:25+00:00", "event": "target_compiled", "target_id": "dice", "compiled": 2, "remaining": 48, "output_hash": "sha256:3eb184c9153f138e239d37c3043764efa512787bd7f6d65d906fd1b3ab1033af"}
+{"at": "2026-08-17T14:02:25+00:00", "event": "observation_ingested", "target_id": "fever", "observed": 3, "remaining": 47}
+{"at": "2026-08-17T14:02:25+00:00", "event": "target_compiled", "target_id": "fever", "compiled": 3, "remaining": 47, "output_hash": "sha256:db1797820283113d25a30d8c56945f09763a65588391be31a37b9048b08a433e"}
+{"at": "2026-08-17T14:02:25+00:00", "event": "observation_ingested", "target_id": "stubhub", "observed": 4, "remaining": 46}
+{"at": "2026-08-17T14:02:25+00:00", "event": "target_compiled", "target_id": "stubhub", "compiled": 4, "remaining": 46, "output_hash": "sha256:3ed886b30fc01def4087f74be8ece7a4dc14e39054a3f76f8b9781893c47db13"}
+{"at": "2026-08-17T14:02:25+00:00", "event": "observation_ingested", "target_id": "recreation_gov", "observed": 5, "remaining": 45}
+{"at": "2026-08-17T14:02:25+00:00", "event": "target_compiled", "target_id": "recreation_gov", "compiled": 5, "remaining": 45, "output_hash": "sha256:4cb587a8dfd8ac939b6e4a62700dd93f6453305b4ebcc3573d85356f94b71d76"}
+{"at": "2026-08-17T14:06:16+00:00", "event": "observation_ingested", "target_id": "classpass", "observed": 6, "remaining": 44}
+{"at": "2026-08-17T14:06:16+00:00", "event": "target_compiled", "target_id": "classpass", "compiled": 6, "remaining": 44, "output_hash": "sha256:090c77604a1ac7eccbc9c0fe1f23d0777a52146ed06cae75f3a4d7cec1d024ef"}
+{"at": "2026-08-17T14:06:16+00:00", "event": "observation_ingested", "target_id": "mindbody", "observed": 7, "remaining": 43}
+{"at": "2026-08-17T14:06:16+00:00", "event": "target_compiled", "target_id": "mindbody", "compiled": 7, "remaining": 43, "output_hash": "sha256:86f9e5d1562a2799fe540b8564b4e964da25815c7ff0adf1f8f9cf2e65bba441"}
+{"at": "2026-08-17T14:06:16+00:00", "event": "observation_ingested", "target_id": "epic_pass", "observed": 8, "remaining": 42}
+{"at": "2026-08-17T14:06:16+00:00", "event": "target_compiled", "target_id": "epic_pass", "compiled": 8, "remaining": 42, "output_hash": "sha256:15e0380de7634f60f3ab4fabfc80293361bd18c64f441e2950dbb4c77438ef18"}
+{"at": "2026-08-17T14:06:16+00:00", "event": "observation_ingested", "target_id": "klook", "observed": 9, "remaining": 41}
+{"at": "2026-08-17T14:06:16+00:00", "event": "target_compiled", "target_id": "klook", "compiled": 9, "remaining": 41, "output_hash": "sha256:f4ba7ff05d30144600e10c03fc5ab10f0e9e20aa0b12b5242be6726ae9dfb54e"}
+{"at": "2026-08-17T14:06:16+00:00", "event": "observation_ingested", "target_id": "viator", "observed": 10, "remaining": 40}
+{"at": "2026-08-17T14:06:16+00:00", "event": "target_compiled", "target_id": "viator", "compiled": 10, "remaining": 40, "output_hash": "sha256:432ed72219b5f5ea90aa012ba2aacfd7242da2a96d0ad60dea7a73b4e33826e4"}
+{"at": "2026-08-17T14:12:28+00:00", "event": "observation_ingested", "target_id": "delta", "observed": 11, "remaining": 39}
+{"at": "2026-08-17T14:12:28+00:00", "event": "target_compiled", "target_id": "delta", "compiled": 11, "remaining": 39, "output_hash": "sha256:dd9dcecd173b213dd520e22be26f1c2fd5c12257d0599eb0881419881d5a5952"}
+{"at": "2026-08-17T14:12:28+00:00", "event": "observation_ingested", "target_id": "jal", "observed": 12, "remaining": 38}
+{"at": "2026-08-17T14:12:28+00:00", "event": "target_compiled", "target_id": "jal", "compiled": 12, "remaining": 38, "output_hash": "sha256:4506153c049d701a544ff82a5813a66967b0f82d0a83bed37d4340f52dcd8e96"}
+{"at": "2026-08-17T14:12:28+00:00", "event": "observation_ingested", "target_id": "omio", "observed": 13, "remaining": 37}
+{"at": "2026-08-17T14:12:28+00:00", "event": "target_compiled", "target_id": "omio", "compiled": 13, "remaining": 37, "output_hash": "sha256:15e97375e1ce9265b3a96072f32915d8ab3923fc942be2b5adc132eefac3dfeb"}
+{"at": "2026-08-17T14:12:28+00:00", "event": "observation_ingested", "target_id": "hostelworld", "observed": 14, "remaining": 36}
+{"at": "2026-08-17T14:12:28+00:00", "event": "target_compiled", "target_id": "hostelworld", "compiled": 14, "remaining": 36, "output_hash": "sha256:89869b779ce54c8710670eae71c6ecc35e42368bff443a1881936ffaeb5b17df"}
+{"at": "2026-08-17T14:12:28+00:00", "event": "observation_ingested", "target_id": "turo", "observed": 15, "remaining": 35}
+{"at": "2026-08-17T14:12:28+00:00", "event": "target_compiled", "target_id": "turo", "compiled": 15, "remaining": 35, "output_hash": "sha256:861f01c107b0cba5a2cd70d3d32cc7ffe8402ce801a3edad1674a7b173c8570e"}
+{"at": "2026-08-17T14:12:28+00:00", "event": "observation_ingested", "target_id": "hertz", "observed": 16, "remaining": 34}
+{"at": "2026-08-17T14:12:28+00:00", "event": "target_compiled", "target_id": "hertz", "compiled": 16, "remaining": 34, "output_hash": "sha256:d3da47bd2ef5d26fd436a6f2fb43241e602266d9e1af11f4f37089a62d2a1aaa"}
+{"at": "2026-08-17T14:15:40+00:00", "event": "observation_ingested", "target_id": "thefork", "observed": 17, "remaining": 33}
+{"at": "2026-08-17T14:15:40+00:00", "event": "target_compiled", "target_id": "thefork", "compiled": 17, "remaining": 33, "output_hash": "sha256:5aaa841a2ddd24489eec4d3217501505792188674954e892dbf27a79109c9e6e"}
+{"at": "2026-08-17T14:15:40+00:00", "event": "observation_ingested", "target_id": "chope", "observed": 18, "remaining": 32}
+{"at": "2026-08-17T14:15:40+00:00", "event": "target_compiled", "target_id": "chope", "compiled": 18, "remaining": 32, "output_hash": "sha256:49e46abe99fda76257005fc98ab0810937ea1e3e42528c446387050fda2802d5"}
+{"at": "2026-08-17T14:15:40+00:00", "event": "observation_ingested", "target_id": "deliveroo", "observed": 19, "remaining": 31}
+{"at": "2026-08-17T14:15:41+00:00", "event": "target_compiled", "target_id": "deliveroo", "compiled": 19, "remaining": 31, "output_hash": "sha256:26273da8adab3eb5a68b576d7195954be6ed9b5bb2c055e6904bc86e14cf9f7d"}
+{"at": "2026-08-17T14:15:41+00:00", "event": "observation_ingested", "target_id": "instacart", "observed": 20, "remaining": 30}
+{"at": "2026-08-17T14:15:41+00:00", "event": "target_compiled", "target_id": "instacart", "compiled": 20, "remaining": 30, "output_hash": "sha256:21c952505d408db8f298c31e0f1193448025987eedffb25d75813b3f12ee1375"}
+{"at": "2026-08-17T14:18:14+00:00", "event": "observation_ingested", "target_id": "cvs_minuteclinic", "observed": 21, "remaining": 29}
+{"at": "2026-08-17T14:18:15+00:00", "event": "target_compiled", "target_id": "cvs_minuteclinic", "compiled": 21, "remaining": 29, "output_hash": "sha256:547096f860915c1afd80a8acf168acd2ca1044d3bb0b63fe4212a466f56ec07e"}
+{"at": "2026-08-17T14:18:24+00:00", "event": "observation_ingested", "target_id": "doctolib", "observed": 22, "remaining": 28}
+{"at": "2026-08-17T14:18:24+00:00", "event": "target_compiled", "target_id": "doctolib", "compiled": 22, "remaining": 28, "output_hash": "sha256:1de228f700ca9c097bc3e68df95d01d20329e4a5cb38a8e93c83676b157e99bd"}
+{"at": "2026-08-17T14:18:24+00:00", "event": "observation_ingested", "target_id": "walgreens_vaccine", "observed": 23, "remaining": 27}
+{"at": "2026-08-17T14:18:24+00:00", "event": "target_compiled", "target_id": "walgreens_vaccine", "compiled": 23, "remaining": 27, "output_hash": "sha256:568e21866d0306084ef56a46b5548b3b9ced92be03437c8467094e4d5c0bca95"}
+{"at": "2026-08-17T14:22:13+00:00", "event": "observation_ingested", "target_id": "etsy", "observed": 24, "remaining": 26}
+{"at": "2026-08-17T14:22:13+00:00", "event": "target_compiled", "target_id": "etsy", "compiled": 24, "remaining": 26, "output_hash": "sha256:73508e618f14f4c97f2bf71941fd8da293e50aa1247c413d9e034e6f4d44a92b"}
+{"at": "2026-08-17T14:22:13+00:00", "event": "observation_ingested", "target_id": "stockx", "observed": 25, "remaining": 25}
+{"at": "2026-08-17T14:22:13+00:00", "event": "target_compiled", "target_id": "stockx", "compiled": 25, "remaining": 25, "output_hash": "sha256:68ce5e2d1e489c3175d0f164575f79145b314035191472920f90661a99936d98"}
+{"at": "2026-08-17T14:22:13+00:00", "event": "observation_ingested", "target_id": "goat", "observed": 26, "remaining": 24}
+{"at": "2026-08-17T14:22:13+00:00", "event": "target_compiled", "target_id": "goat", "compiled": 26, "remaining": 24, "output_hash": "sha256:dc0816455f7ab21ce1f89aef1bf0a72e11d10cd3fa3791ff64fcf93d1623a1de"}
+{"at": "2026-08-17T14:22:13+00:00", "event": "observation_ingested", "target_id": "discogs", "observed": 27, "remaining": 23}
+{"at": "2026-08-17T14:22:13+00:00", "event": "target_compiled", "target_id": "discogs", "compiled": 27, "remaining": 23, "output_hash": "sha256:639e39f83f5256b01d3257f0bebcd99bfcab6d9288d159394d06063730bc3fba"}
+{"at": "2026-08-17T14:22:13+00:00", "event": "observation_ingested", "target_id": "sothebys", "observed": 28, "remaining": 22}
+{"at": "2026-08-17T14:22:13+00:00", "event": "target_compiled", "target_id": "sothebys", "compiled": 28, "remaining": 22, "output_hash": "sha256:63a088d64e845c54d15a8c7cb33bbba6148fa7657b80643eb41136408c5bddb7"}
+{"at": "2026-08-17T14:25:25+00:00", "event": "observation_ingested", "target_id": "kickstarter", "observed": 29, "remaining": 21}
+{"at": "2026-08-17T14:25:25+00:00", "event": "target_compiled", "target_id": "kickstarter", "compiled": 29, "remaining": 21, "output_hash": "sha256:9318b41aa84cd5c8409a53b3168262c1f20d1e26fb6472e1f60a7dfe263cb752"}
+{"at": "2026-08-17T14:25:25+00:00", "event": "observation_ingested", "target_id": "gofundme", "observed": 30, "remaining": 20}
+{"at": "2026-08-17T14:25:25+00:00", "event": "target_compiled", "target_id": "gofundme", "compiled": 30, "remaining": 20, "output_hash": "sha256:001c1a1c20adb3071764cb265e2258f3f31d8a75030b11343128827e0ba91eed"}
+{"at": "2026-08-17T14:25:25+00:00", "event": "observation_ingested", "target_id": "patreon", "observed": 31, "remaining": 19}
+{"at": "2026-08-17T14:25:25+00:00", "event": "target_compiled", "target_id": "patreon", "compiled": 31, "remaining": 19, "output_hash": "sha256:0d757ac1e5a94c54e9748292b54becdf3325c783e5b200260ec1300617e433bb"}
+{"at": "2026-08-17T14:25:25+00:00", "event": "observation_ingested", "target_id": "substack", "observed": 32, "remaining": 18}
+{"at": "2026-08-17T14:25:25+00:00", "event": "target_compiled", "target_id": "substack", "compiled": 32, "remaining": 18, "output_hash": "sha256:d986afa44034b017d53a444ecdfab0a3dbb8870885544331b182f3e43ff9b8bd"}
+{"at": "2026-08-17T14:33:00+00:00", "event": "observation_ingested", "target_id": "alltrails", "observed": 33, "remaining": 17}
+{"at": "2026-08-17T14:33:00+00:00", "event": "target_compiled", "target_id": "alltrails", "compiled": 33, "remaining": 17, "output_hash": "sha256:d6ff8ff66fd259db27cba94072b4449134cf925959b6943215f176a42dd8de60"}
+{"at": "2026-08-17T14:33:00+00:00", "event": "observation_ingested", "target_id": "trusted_housesitters", "observed": 34, "remaining": 16}
+{"at": "2026-08-17T14:33:00+00:00", "event": "target_compiled", "target_id": "trusted_housesitters", "compiled": 34, "remaining": 16, "output_hash": "sha256:adaea60e5e5bcc1d8d6011fe50e45a5167329a7b2e2cfd59980184af49c0fe24"}
+{"at": "2026-08-17T14:33:00+00:00", "event": "observation_ingested", "target_id": "parkrun", "observed": 35, "remaining": 15}
+{"at": "2026-08-17T14:33:01+00:00", "event": "target_compiled", "target_id": "parkrun", "compiled": 35, "remaining": 15, "output_hash": "sha256:36cdf1a8289b326066ff8d0b9666355ac852bbae0a0271ee153cf40ffe0de513"}
+{"at": "2026-08-17T14:33:01+00:00", "event": "observation_ingested", "target_id": "volunteermatch", "observed": 36, "remaining": 14}
+{"at": "2026-08-17T14:33:01+00:00", "event": "target_compiled", "target_id": "volunteermatch", "compiled": 36, "remaining": 14, "output_hash": "sha256:4e5d1ec2a4854d3a6349a67c21e5621910117f3765a6997133ea02be09aa60e9"}
+{"at": "2026-08-17T14:33:01+00:00", "event": "observation_ingested", "target_id": "partiful", "observed": 37, "remaining": 13}
+{"at": "2026-08-17T14:33:01+00:00", "event": "target_compiled", "target_id": "partiful", "compiled": 37, "remaining": 13, "output_hash": "sha256:b3d3421eac5199184999103039ff983841c43952791227d6e6c906fc3c46bbc5"}
+{"at": "2026-08-17T14:33:01+00:00", "event": "observation_ingested", "target_id": "rover", "observed": 38, "remaining": 12}
+{"at": "2026-08-17T14:33:01+00:00", "event": "target_compiled", "target_id": "rover", "compiled": 38, "remaining": 12, "output_hash": "sha256:1e5d6b74aa2be36b13e08f95c4cedfa967805519b9c801a55fe532c5de320b34"}
+{"at": "2026-08-17T14:33:01+00:00", "event": "observation_ingested", "target_id": "taskrabbit", "observed": 39, "remaining": 11}
+{"at": "2026-08-17T14:33:01+00:00", "event": "target_compiled", "target_id": "taskrabbit", "compiled": 39, "remaining": 11, "output_hash": "sha256:aa6e14e2bd68bbcfe62d1fadd381f6517128b38f5623acdadca4beed83662159"}
+{"at": "2026-08-17T14:33:01+00:00", "event": "observation_ingested", "target_id": "fiverr", "observed": 40, "remaining": 10}
+{"at": "2026-08-17T14:33:01+00:00", "event": "target_compiled", "target_id": "fiverr", "compiled": 40, "remaining": 10, "output_hash": "sha256:a429abd101f97b260c807ee4043939b21a00463760299ad7791880177b2e8c84"}
+{"at": "2026-08-17T14:41:06+00:00", "event": "observation_ingested", "target_id": "esta", "observed": 41, "remaining": 9}
+{"at": "2026-08-17T14:41:06+00:00", "event": "target_compiled", "target_id": "esta", "compiled": 41, "remaining": 9, "output_hash": "sha256:d46fb569e7de3261341b5e062c27d2e6f8f31838260bb7fe53bc3e0bca305d16"}
+{"at": "2026-08-17T14:41:06+00:00", "event": "observation_ingested", "target_id": "trusted_traveler", "observed": 42, "remaining": 8}
+{"at": "2026-08-17T14:41:06+00:00", "event": "target_compiled", "target_id": "trusted_traveler", "compiled": 42, "remaining": 8, "output_hash": "sha256:0bd5cc47cbe3e5f956f120a03102e66c4c492507fd1425d00bb56f6d578405e0"}
+{"at": "2026-08-17T14:41:06+00:00", "event": "observation_ingested", "target_id": "france_visas", "observed": 43, "remaining": 7}
+{"at": "2026-08-17T14:41:07+00:00", "event": "target_compiled", "target_id": "france_visas", "compiled": 43, "remaining": 7, "output_hash": "sha256:766dd478e74d375a6c0ca7a9532b31d62f154a77fd46139a11e1ccd6e8883f49"}
+{"at": "2026-08-17T14:41:07+00:00", "event": "observation_ingested", "target_id": "dubai_rta", "observed": 44, "remaining": 6}
+{"at": "2026-08-17T14:41:07+00:00", "event": "target_compiled", "target_id": "dubai_rta", "compiled": 44, "remaining": 6, "output_hash": "sha256:3fa3ac472e355904a2134b73f57c8d23a76d020240efcc5e4b976f75ea7d68ae"}
+{"at": "2026-08-17T14:44:59+00:00", "event": "observation_ingested", "target_id": "industrious", "observed": 45, "remaining": 5}
+{"at": "2026-08-17T14:44:59+00:00", "event": "target_compiled", "target_id": "industrious", "compiled": 45, "remaining": 5, "output_hash": "sha256:d655cc9c31597a6ed91fe62f4c51d21925ee4188f2b29231a4cb6c23af743e9b"}
+{"at": "2026-08-17T14:44:59+00:00", "event": "observation_ingested", "target_id": "pluralsight", "observed": 46, "remaining": 4}
+{"at": "2026-08-17T14:44:59+00:00", "event": "target_compiled", "target_id": "pluralsight", "compiled": 46, "remaining": 4, "output_hash": "sha256:47bdf946d9942c7953463a400a3e0af2667b1cfed85c0dfac4f64428f89bca08"}
+{"at": "2026-08-17T14:44:59+00:00", "event": "observation_ingested", "target_id": "xbox_store", "observed": 47, "remaining": 3}
+{"at": "2026-08-17T14:44:59+00:00", "event": "target_compiled", "target_id": "xbox_store", "compiled": 47, "remaining": 3, "output_hash": "sha256:88f75564b6f2dd9e1190431c8c15baac29eef793be38896def9ea669efff4875"}
+{"at": "2026-08-17T14:45:00+00:00", "event": "observation_ingested", "target_id": "epic_games", "observed": 48, "remaining": 2}
+{"at": "2026-08-17T14:45:00+00:00", "event": "target_compiled", "target_id": "epic_games", "compiled": 48, "remaining": 2, "output_hash": "sha256:dc03cc10c69950aa4283fe7abece909dc8144675f0bf1ef9891431367228abf5"}
+{"at": "2026-08-17T14:45:00+00:00", "event": "observation_ingested", "target_id": "apple_trade_in", "observed": 49, "remaining": 1}
+{"at": "2026-08-17T14:45:00+00:00", "event": "target_compiled", "target_id": "apple_trade_in", "compiled": 49, "remaining": 1, "output_hash": "sha256:da3c5adbfaf71c2184e2445f272470dd13fe28d7a624d0362d83242959d6fbdd"}
+{"at": "2026-08-17T14:45:00+00:00", "event": "observation_ingested", "target_id": "lemonade", "observed": 50, "remaining": 0}
+{"at": "2026-08-17T14:45:00+00:00", "event": "target_compiled", "target_id": "lemonade", "compiled": 50, "remaining": 0, "output_hash": "sha256:7394e633d25d1748de3af2853ef28d890c4f88fd8c7b071485a07345b1ff693c"}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "alltrails", "reviewed": 1, "remaining": 49}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "apple_trade_in", "reviewed": 2, "remaining": 48}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "chope", "reviewed": 3, "remaining": 47}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "classpass", "reviewed": 4, "remaining": 46}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "cvs_minuteclinic", "reviewed": 5, "remaining": 45}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "deliveroo", "reviewed": 6, "remaining": 44}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "delta", "reviewed": 7, "remaining": 43}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "dice", "reviewed": 8, "remaining": 42}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "discogs", "reviewed": 9, "remaining": 41}
+{"at": "2026-08-17T14:50:14+00:00", "event": "review_ingested", "target_id": "doctolib", "reviewed": 10, "remaining": 40}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "dubai_rta", "reviewed": 11, "remaining": 39}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "epic_games", "reviewed": 12, "remaining": 38}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "epic_pass", "reviewed": 13, "remaining": 37}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "esta", "reviewed": 14, "remaining": 36}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "etsy", "reviewed": 15, "remaining": 35}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "fever", "reviewed": 16, "remaining": 34}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "fiverr", "reviewed": 17, "remaining": 33}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "france_visas", "reviewed": 18, "remaining": 32}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "goat", "reviewed": 19, "remaining": 31}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "gofundme", "reviewed": 20, "remaining": 30}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "hertz", "reviewed": 21, "remaining": 29}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "hostelworld", "reviewed": 22, "remaining": 28}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "industrious", "reviewed": 23, "remaining": 27}
+{"at": "2026-08-17T14:50:15+00:00", "event": "review_ingested", "target_id": "instacart", "reviewed": 24, "remaining": 26}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "jal", "reviewed": 25, "remaining": 25}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "kickstarter", "reviewed": 26, "remaining": 24}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "klook", "reviewed": 27, "remaining": 23}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "lemonade", "reviewed": 28, "remaining": 22}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "mindbody", "reviewed": 29, "remaining": 21}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "omio", "reviewed": 30, "remaining": 20}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "parkrun", "reviewed": 31, "remaining": 19}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "partiful", "reviewed": 32, "remaining": 18}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "patreon", "reviewed": 33, "remaining": 17}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "pluralsight", "reviewed": 34, "remaining": 16}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "recreation_gov", "reviewed": 35, "remaining": 15}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "rover", "reviewed": 36, "remaining": 14}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "sothebys", "reviewed": 37, "remaining": 13}
+{"at": "2026-08-17T14:50:16+00:00", "event": "review_ingested", "target_id": "stockx", "reviewed": 38, "remaining": 12}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "stubhub", "reviewed": 39, "remaining": 11}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "substack", "reviewed": 40, "remaining": 10}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "taskrabbit", "reviewed": 41, "remaining": 9}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "thefork", "reviewed": 42, "remaining": 8}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "ticket_tailor", "reviewed": 43, "remaining": 7}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "trusted_housesitters", "reviewed": 44, "remaining": 6}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "trusted_traveler", "reviewed": 45, "remaining": 5}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "turo", "reviewed": 46, "remaining": 4}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "viator", "reviewed": 47, "remaining": 3}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "volunteermatch", "reviewed": 48, "remaining": 2}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "walgreens_vaccine", "reviewed": 49, "remaining": 1}
+{"at": "2026-08-17T14:50:17+00:00", "event": "review_ingested", "target_id": "xbox_store", "reviewed": 50, "remaining": 0}

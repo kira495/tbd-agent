@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "stubhub",
+  "observed_at": "2026-08-17T13:16:00Z",
+  "requested_url": "https://www.stubhub.com/",
+  "final_url": "https://www.stubhub.com/the-weeknd-tickets/performer/714235",
+  "page_title": "The Weeknd Tickets & 2026 Tour Dates | StubHub",
+  "access_status": "live",
+  "depth": "surface",
+  "intent": "Buy a resale event ticket",
+  "region": "global_storefront_displaying_inr",
+  "visible_text": [
+    "StubHub states that the buyer purchases from a third party and StubHub is not the ticket seller.",
+    "Seller-set prices may be above or below face value.",
+    "The storefront displayed United States locale, INR currency, and an approximate Sūjāngarh location while listing events across countries.",
+    "FanProtect advertises on-time, valid, protected tickets and a 100% order guarantee.",
+    "The sample performer surface exposed event-level See Tickets links but not listing-level price, seat, delivery, or fee details."
+  ],
+  "visible_controls": [
+    {"label": "See tickets for London event", "kind": "link", "href": "https://www.stubhub.com/the-weeknd-london-tickets-8-18-2026/event/159361292/", "observed_effect": "navigation"},
+    {"label": "Sign In", "kind": "link", "href": "https://www.stubhub.com/secure/login", "observed_effect": "navigation"},
+    {"label": "Sell", "kind": "link", "href": "https://www.stubhub.com/SellTickets/FindEvent/26202", "observed_effect": "navigation"},
+    {"label": "United States English INR", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "FanProtect Guarantee", "kind": "button", "href": null, "observed_effect": "none"}
+  ],
+  "visible_fields": ["event", "event location", "event date", "display currency"],
+  "facts": [
+    {"kind": "party", "claim": "The seller is a third party and the marketplace is not the ticket seller.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "price", "claim": "Resale prices are seller-set and can differ from face value; listing fees and exact total were not yet shown.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "FanProtect promises valid, on-time ticket fulfillment for orders.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "My Tickets and the order guarantee imply account order/ticket state, but it was not authenticated.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "commitment", "claim": "The final listing selection and order-placement boundary were not observed.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["guest checkout", "listing identity and exact seat", "quantity", "all-in fees and taxes", "delivery method and transfer timing", "inventory hold", "refund/cancellation rules", "order placement and reconciliation"],
+  "evidence": [
+    {"stage": "marketplace_entry", "method": "live_browser", "source_url": "https://www.stubhub.com/", "claim": "The signed-out marketplace disclosed third-party sellers, variable resale pricing, locale/currency controls, buyer and seller paths, and guarantee language."},
+    {"stage": "performer_inventory", "method": "live_browser", "source_url": "https://www.stubhub.com/the-weeknd-tickets/performer/714235", "claim": "The performer page exposed cross-border event inventory and FanProtect but required a further listing flow for exact seat, total, and delivery semantics."}
+  ],
+  "notes": "No event listing was opened beyond the performer inventory page, because seller-specific inventory is the next semantic unit and may create a hold when configured."
+}

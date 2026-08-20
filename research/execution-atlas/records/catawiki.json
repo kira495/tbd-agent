@@ -1,0 +1,32 @@
+{
+  "site_id": "catawiki",
+  "final_url": "https://www.catawiki.com/en/l/105725298-the-walking-dead-signed-by-norman-reedus-daryl-dixon",
+  "page_title": "The Walking Dead - Signed by Norman Reedus (Daryl Dixon) - auction online Catawiki",
+  "live_status": "live_curated_auction_but_current_country_ineligible",
+  "depth": "commit_ready",
+  "account_requirement": "free account is required to bid",
+  "account_entrypoint": "Create account or Sign in",
+  "auth_methods": ["Catawiki_account"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "no for bidding",
+  "payment_methods": ["payment_options_link_not_expanded", "Catawiki_escrow_like_buyer_protection"],
+  "pricing_behavior": "current bid, reserve status, maximum bid, optional Buy Now cutoff, buyer-protection fee and shipping combine into the commitment; visible test lot charged 9% plus EUR 3 buyer fee",
+  "inventory_hold": "a bid is a live auction commitment; Buy Now disappears when bids reach its price or its earlier cutoff",
+  "irreversible_boundary": "Place bid, Set max bid or Buy now; each has different future price exposure",
+  "human_gates": ["account_creation", "country_bidding_eligibility", "identity_or_risk_checks", "authenticity_judgment", "maximum_bid", "shipping", "payment_authorization"],
+  "automation_signals": ["curated_expert_selection", "reserve_price", "current_bid", "max_bid", "buy_now_with_expiry", "buyer_protection_fee", "seller_verification", "country_level_bid_block"],
+  "terms_signals": ["Buyer_terms", "Buyer_Protection", "bid_and_buy_country_restrictions", "seller_description_and_AI_summary_are_distinct"],
+  "post_purchase": ["platform_holds_payment_until_receipt", "shipping", "buyer_protection", "seller_review_or_dispute"],
+  "underlying_stack": ["Catawiki_identity", "auction_engine", "expert_curation", "buyer_protection_payment_hold", "independent_sellers"],
+  "autonomy_ceiling": "monitor_and_value_lots_but_never_bid_without_country_eligibility_and_explicit_max_landed_bid_mandate",
+  "preflight_opportunities": ["eligible_destination", "authenticity_evidence_threshold", "condition", "reserve_status", "maximum_hammer_price", "buyer_fee", "shipping", "max_landed_total", "buy_now_policy", "auction_end_time"],
+  "required_brokers": ["auction_eligibility_resolver", "collector_account_broker", "authenticity_evidence_ledger", "bid_mandate_engine", "fee_and_landed_cost_calculator", "payment_broker", "auction_reconciler"],
+  "observed_facts": ["Search required an account to bid and exposed reserve, closing date, budget and location filters.", "The inspected lot allowed a direct bid, standing max bid, or Buy Now at EUR 80 until a separate cutoff.", "Buyer Protection fee was 9% plus EUR 3.", "Shipping and bidding were unavailable to India despite visible controls.", "The lot separated expert selection, AI-assisted summary, seller description, COA claim and seller verification."],
+  "inferences": ["Execution eligibility must be checked before asking for approval; a visible button is not evidence the user can transact.", "A max bid is a durable conditional authorization that needs its own revocation and audit semantics.", "Authenticity evaluation must retain source provenance for expert, platform, seller and certificate claims."],
+  "unknowns": ["account fields", "identity verification", "payment methods", "country eligibility for UAE or other user locations", "shipping price for an eligible destination"],
+  "notes": "Inspected live search and a specific Walking Dead lot through the bid boundary. No bid, account or purchase was created.",
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://www.catawiki.com/en/s?q=walking%20dead", "claim": "Auction search exposed reserve, closing date, budget and location while requiring an account to bid."},
+    {"stage": "lot", "method": "live_browser", "source_url": "https://www.catawiki.com/en/l/105725298-the-walking-dead-signed-by-norman-reedus-daryl-dixon", "claim": "Lot offered bid, max bid and expiring Buy Now, added a 9% plus EUR 3 fee, and blocked bidding/shipping to India."}
+  ]
+}

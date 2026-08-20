@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "goat",
+  "observed_at": "2026-08-17T15:06:00Z",
+  "requested_url": "https://www.goat.com/",
+  "final_url": "https://www.goat.com/",
+  "page_title": "GOAT: Sneakers, Apparel, Accessories",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Buy authenticated sneakers or collectibles",
+  "region": "global_marketplace",
+  "visible_text": [
+    "The live root exposed only a title and no stable transaction DOM.",
+    "GOAT aggregates retailer, boutique, trusted-partner, and resale-seller listings across new, used, defect, custom, vintage, and other condition classes.",
+    "Resale Ship-to-Verify items route through GOAT for authenticity and description verification; selected partners or sellers can ship directly with post-delivery protection instead.",
+    "Verification failure can lead to replacement from another seller or a refund.",
+    "Return eligibility is condition- and category-specific; used, auction, final sale, special, storage, freight-forwarder, and some destinations are excluded.",
+    "Buyer Protection covers specified authenticity, wrong-item, and not-as-described cases with deadlines and return-condition requirements.",
+    "An approved buyer-protection result may default to GOAT Credit unless original-payment refund is requested."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["product", "size", "condition", "listing or seller", "price or offer", "shipping path", "destination", "payment", "return eligibility"],
+  "facts": [
+    {"kind": "access", "claim": "The root did not expose a stable live transaction surface.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Product, size, condition, listing source, verification route, destination, and return class determine the capability instance.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "party", "claim": "Seller or retailer, GOAT verification, partner direct ship, carrier, and buyer can occupy separate roles.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Purchase commitment can precede verification; failed verification may trigger replacement or refund rather than fulfillment.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Ordinary return and Buyer Protection are distinct routes with different condition, category, deadline, and remedy rules.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "preference", "claim": "Replacement by another seller and refund destination should be explicit user policies because they are not equivalent outcomes.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "proof", "claim": "Completion requires exact condition, verification or trusted-source state, shipment, delivery, inspection window, and remedy eligibility.", "confidence": "inferred", "evidence_index": 3}
+  ],
+  "unknowns": ["live product controls", "selected product and size", "condition", "seller or partner", "offer mechanics", "price and fees", "verification route", "payment method", "shipping", "return class", "refund preference", "claim evidence"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.goat.com/", "claim": "The browser reached GOAT but no stable root transaction DOM rendered."},
+    {"stage": "verification", "method": "official_documentation", "source_url": "https://support.goat.com/hc/en-us/articles/115004608127-What-is-the-Assurance-of-Authenticity", "claim": "Official help defines in-hand, digital, partner, direct-ship, replacement, and refund verification paths."},
+    {"stage": "returns", "method": "official_documentation", "source_url": "https://www.goat.com/returns", "claim": "Official return terms distinguish eligible and final-sale condition or category classes."},
+    {"stage": "protection", "method": "official_documentation", "source_url": "https://www.goat.com/buyer-protection-guarantee", "claim": "Buyer Protection defines covered defects, deadlines, return inspection, and credit or original-method remedy."}
+  ],
+  "notes": "No product or purchase control was used. Authenticity is a post-purchase verification state, not a property the agent can assume from listing presence."
+}

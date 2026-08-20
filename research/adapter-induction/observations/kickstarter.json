@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "kickstarter",
+  "observed_at": "2026-08-17T15:25:00Z",
+  "requested_url": "https://www.kickstarter.com/",
+  "final_url": "https://www.kickstarter.com/",
+  "page_title": "Kickstarter",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Pledge to a conditionally funded project for a reward",
+  "region": "global_marketplace",
+  "visible_text": [
+    "The live root exposes project search, creator identity, category, location, days remaining, percent funded, Save, account login, and project pages.",
+    "Kickstarter is all-or-nothing: a live pledge is a conditional authorization collected only if the project meets its goal at the deadline.",
+    "Pledging requires a Kickstarter account and can be reward-based or without a reward, with add-ons, bonus support, shipping country, and one payment method.",
+    "A pledge confirmation does not mean a charge; collection later can be collected, errored, authentication-required, dropped, or disputed.",
+    "Backers can usually change or cancel before the deadline, with a last-24-hour restriction if reducing the pledge would drop the campaign below goal.",
+    "Backing is not a retail purchase and reward fulfillment is not guaranteed; delivery dates are estimates and the creator, not Kickstarter, undertakes the project.",
+    "Pledge-over-time and late pledges are separate payment schedules with different collection effects."
+  ],
+  "visible_controls": [
+    {"label": "Search projects, creators, and categories", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Log in", "kind": "link", "href": "/login?ref=nav", "observed_effect": "navigation"},
+    {"label": "Featured project", "kind": "link", "href": "https://www.kickstarter.com/projects/sordane-publishing/aldarra-new-empire", "observed_effect": "navigation"},
+    {"label": "Save this project", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Discover live recommended projects", "kind": "link", "href": "/discover/advanced?state=live&backed=-1&created=-1&recommended=1", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["project", "funding goal and deadline", "pledge amount", "reward tier", "add-ons", "bonus support", "shipping country", "payment", "reward risk acknowledgement", "collection schedule"],
+  "facts": [
+    {"kind": "allocation", "claim": "Project, campaign state, tier inventory, add-ons, shipping country, and pledge schedule determine the pledge instance.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "The pledge is a revocable conditional authorization that becomes collectible at a successful deadline, not an immediate ordinary purchase.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "An account, payment method, shipping eligibility, reward availability, and possibly later 3-D Secure gate a valid pledge and collection.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "payment", "claim": "Collection is asynchronous and can enter authentication-required, errored, retry, collected, dropped, or disputed states.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "liability", "claim": "The creator contract and project risk survive collection; reward fulfillment and estimated delivery are not guaranteed like a store purchase.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Pledge edit/cancel, payment repair, creator updates, messages, reward surveys, delivery, and dispute are long-running servicing operations.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "proof", "claim": "Proof must distinguish confirmed pledge, campaign outcome, successful collection, reward survey, creator fulfillment, and delivered reward.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["selected project", "creator risk", "reward tier and inventory", "add-ons", "shipping cost and destination", "pledge schedule", "payment and 3-D Secure", "campaign outcome", "collection result", "survey fields", "creator delivery", "refund availability"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.kickstarter.com/", "claim": "The live root exposed project discovery, creator, category, location, funding percentage, days remaining, save, and account controls."},
+    {"stage": "pledge", "method": "official_documentation", "source_url": "https://help.kickstarter.com/hc/en-us/articles/115005066393-How-do-I-pledge", "claim": "Official help defines account, tiers, add-ons, shipping, risk acknowledgement, confirmation, and deadline collection."},
+    {"stage": "collection", "method": "official_documentation", "source_url": "https://help.kickstarter.com/hc/en-us/articles/115005139073-What-happens-when-there-is-a-problem-with-one-of-my-backer-s-pledges", "claim": "Official help enumerates asynchronous pledge collection states and retry window."},
+    {"stage": "risk", "method": "official_documentation", "source_url": "https://help.kickstarter.com/hc/en-us/articles/115005126914-What-if-something-goes-wrong-after-a-project-is-successfully-funded", "claim": "Official help states backing is not buying, rewards are not guaranteed, and delivery dates are estimates."}
+  ],
+  "notes": "No project was saved or pledged. Conditional future collection requires durable, time-scoped authorization and monitoring through the campaign deadline."
+}

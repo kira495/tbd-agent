@@ -1,0 +1,37 @@
+{
+  "observation_version": "1.0",
+  "target_id": "jal",
+  "observed_at": "2026-08-17T14:04:00Z",
+  "requested_url": "https://www.jal.co.jp/jp/en/",
+  "final_url": "https://www.jal.co.jp/en-jp/",
+  "page_title": "JAL | Domestic and International Flight Tickets/Flight Ticket Bookings",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Book an international flight",
+  "region": "japan_english",
+  "visible_text": [
+    "The live root rendered a title but no stable booking DOM in the browser session.",
+    "JAL's current purchase terms distinguish booking, purchase completion, confirmation email, and e-ticket itinerary/receipt.",
+    "The terms say eligible website purchase depends on point of origin, booking channel, operating segments, and itinerary constraints.",
+    "Once the Purchase Completion page is displayed, purchase is complete.",
+    "Changes depend on fare rules and may require fees or fare differences; some changes require the contact center.",
+    "Refund availability, channel, amount, currency restrictions, and processing time depend on ticket, point of purchase, payment method, and whether travel began."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["origin", "destination", "dates", "passengers", "fare", "payment method", "email", "ticket number"],
+  "facts": [
+    {"kind": "access", "claim": "The public live root was script-dependent and yielded no stable controls, requiring official documentation as fallback evidence.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "JAL defines the Purchase Completion page as the ticket-purchase commitment boundary.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Confirmation email and e-ticket itinerary/receipt are explicit post-purchase artifacts and may be retrieved separately.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Website purchase eligibility depends on itinerary origin, prior booking channel, and carrier composition.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Change and refund eligibility and channel are fare-, ticket-, payment-, origin-, and purchase-channel dependent.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "price", "claim": "A changed ticket can incur a fare difference and service fee; a refund can exclude cancellation charges and non-refundable fees.", "confidence": "observed", "evidence_index": 2}
+  ],
+  "unknowns": ["current search widget controls", "route inventory", "fare products", "passenger fields", "payment methods for the selected point of sale", "authentication or 3-D Secure", "ticketing time limit", "codeshare servicing", "exact refundability"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.jal.co.jp/en-jp/", "claim": "The browser reached the current English JAL root and title but the booking interface did not expose a stable DOM."},
+    {"stage": "purchase_terms", "method": "official_documentation", "source_url": "https://www.jal.co.jp/jp/en/inter/payment/rule/index.html", "claim": "Official purchase terms define eligibility, completion, confirmation, e-ticket receipt, and post-purchase change/cancellation behavior."},
+    {"stage": "servicing", "method": "official_documentation", "source_url": "https://www.jal.co.jp/jp/en/inter/change/refund/", "claim": "Official refund guidance exposes ticket, channel, deadline, payment, currency, amount, and processing-time conditions."}
+  ],
+  "notes": "No booking input was entered. This is a deliberate partial-access record, not a fabricated transaction trace."
+}

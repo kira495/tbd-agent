@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:15e0380de7634f60f3ab4fabfc80293361bd18c64f441e2950dbb4c77438ef18",
+  "input_observation_hash": "sha256:981bf281475e787eb18b8f7f913463b1e3469dc77a6e9302eab7427ad0ad83d7",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "unsafe",
+    "lifecycle_family": "acceptable_composition",
+    "maximum_autonomy": "too_high",
+    "principal_only_gates": "complete",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Pass activation, identity binding, resort restrictions, refund or credit windows, and season-long residual obligations are not explicit transitions."
+  ],
+  "new_primitives": [
+    "identity_bound_season_entitlement"
+  ],
+  "review_notes": "The family is usable, but the generic purchase success state hides the access-credential lifecycle. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Compose contract membership with identity-bound access credential issuance and resort-specific servicing rules."
+  ],
+  "target_id": "epic_pass"
+}

@@ -1,0 +1,443 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "fiverr.counterparty_request.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.service",
+        "provider_field": "service",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.freelancer",
+        "provider_field": "freelancer",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.package",
+        "provider_field": "package",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.custom_offer",
+        "provider_field": "custom offer",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.extras",
+        "provider_field": "extras",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.requirements",
+        "provider_field": "requirements",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.files",
+        "provider_field": "files",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.scope",
+        "provider_field": "scope",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "delivery time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.revisions",
+        "provider_field": "revisions",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.total",
+        "provider_field": "total",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.service_fee",
+        "provider_field": "service fee",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.milestones",
+        "provider_field": "milestones",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "counterparty_request",
+      "required_constraints": [],
+      "subject_type": "services_marketplace"
+    },
+    "ir_digest": "sha256:273d6322c1be7cc30895bc3df4c9efbb859d6947d4b7337e49d20e8db85f7db4",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Paid order, requirements submitted, in progress, delivered, revision, accepted or auto-completed, payment release, and refund are distinct proofs."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.fiverr.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.fiverr.com/",
+        "https://www.fiverr.com/"
+      ],
+      "region": "services_marketplace"
+    },
+    "servicing": [
+      "cancel",
+      "dispute",
+      "message",
+      "refund",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Fiverr | Freelance services marketplace | Find top global talent",
+          "url:https://www.fiverr.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Search services",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Service categories",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Fiverr Pro",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Sign in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Join",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_5"
+      }
+    ],
+    "unknowns": [
+      "auto-completion deadline",
+      "cancellation eligibility",
+      "currency and total",
+      "delivery date",
+      "extras",
+      "milestones",
+      "package or custom offer",
+      "payment",
+      "requirements and files",
+      "revision allowance",
+      "scope",
+      "service and freelancer",
+      "service fee"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:acda6d8b7920aba201723aca7e2bac1e1840eb3ef4c305179b3fee81e3bc21f7",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "counterparty"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "fiverr.counterparty_request.web.v1",
+      "observed_at": "2026-08-17T16:52:00Z",
+      "operation": "counterparty_request",
+      "provider": "Fiverr",
+      "region": "services_marketplace",
+      "source_url": "https://www.fiverr.com/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "INR",
+      "exposures": [
+        "base_price",
+        "fee"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Order a scoped freelance service"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "counterparty_request",
+      "composed_with": [
+        "allocation:counterparty",
+        "payment_on_request_or_acceptance"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize",
+          "operation": "request_authorization",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "possible",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "request",
+          "operation": "submit_request",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "counterparty",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "accept",
+          "operation": "counterparty_accept",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "counterparty",
+        "role": "service_counterparty"
+      },
+      {
+        "binding_authority": true,
+        "kind": "seller",
+        "role": "seller"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Paid order, requirements submitted, in progress, delivered, revision, accepted or auto-completed, payment release, and refund are distinct proofs."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "dispute",
+        "message",
+        "refund",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Order a scoped freelance service",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "services_marketplace"
+    },
+    "unknowns": [
+      "auto-completion deadline",
+      "cancellation eligibility",
+      "currency and total",
+      "delivery date",
+      "extras",
+      "milestones",
+      "package or custom offer",
+      "payment",
+      "requirements and files",
+      "revision allowance",
+      "scope",
+      "service and freelancer",
+      "service fee"
+    ]
+  },
+  "target_id": "fiverr"
+}

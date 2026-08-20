@@ -1,0 +1,400 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "alltrails.subscription_trial.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.trail_or_place",
+        "provider_field": "trail or place",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.activity_type",
+        "provider_field": "activity type",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.route_geometry",
+        "provider_field": "route geometry",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.route_name",
+        "provider_field": "route name",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.route_privacy",
+        "provider_field": "route privacy",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.membership_tier",
+        "provider_field": "membership tier",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.billing_cadence",
+        "provider_field": "billing cadence",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "payment.instrument",
+        "provider_field": "payment method",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.renewal",
+        "provider_field": "renewal",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_payment",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "subscription_trial",
+      "required_constraints": [],
+      "subject_type": "outdoors"
+    },
+    "ir_digest": "sha256:1b2d8971987494141d38f3d0b35f7cfbf7d98281aba61f5ff06c6ecb31ee3629",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof should distinguish subscription receipt and renewal state from the saved route or activity artifact itself."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.alltrails.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.alltrails.com/",
+        "https://www.alltrails.com/"
+      ],
+      "region": "outdoors"
+    },
+    "servicing": [
+      "refund",
+      "renew",
+      "track"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:AllTrails: Trail Guides & Maps for Hiking, Camping, and Running | AllTrails",
+          "url:https://www.alltrails.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Trail search",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Explore nearby",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Create route",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Saved",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Gift membership",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Log in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "Base, Plus, or Peak",
+      "activity type",
+      "download target",
+      "gift recipient",
+      "location permission",
+      "renewal date",
+      "route privacy",
+      "selected trail or route",
+      "subscription price",
+      "trial availability"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:154b9779ce3c3fc32f4c6cc4fa382b5ab159d08ffbae105779fb2f2109e38063",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "alltrails.subscription_trial.web.v1",
+      "observed_at": "2026-08-17T16:05:00Z",
+      "operation": "subscription_trial",
+      "provider": "AllTrails",
+      "region": "outdoors",
+      "source_url": "https://www.alltrails.com/"
+    },
+    "commitment": {
+      "binding_event": "trial or subscription activation and scheduled renewal",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "recurring"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.3,
+      "intent": 0.9,
+      "overall": 0.69,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "recurring_charge"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Start a trail subscription and save trail activity"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "subscription_trial",
+      "composed_with": [
+        "allocation:finite",
+        "entitlement_or_booking_overlay"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "scheduled",
+          "kind": "scheduled_liability",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize_subscription",
+          "operation": "authorize_recurring_charge",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "activate",
+          "operation": "activate_trial_or_subscription",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "scheduled",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "provider",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "scheduled",
+          "id": "verify_entitlement",
+          "operation": "verify_entitlement_and_schedule",
+          "reversibility": "conditional",
+          "side_effect": false,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Proof should distinguish subscription receipt and renewal state from the saved route or activity artifact itself."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "refund",
+        "renew",
+        "track"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Start a trail subscription and save trail activity",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "outdoors"
+    },
+    "unknowns": [
+      "Base, Plus, or Peak",
+      "activity type",
+      "download target",
+      "gift recipient",
+      "location permission",
+      "renewal date",
+      "route privacy",
+      "selected trail or route",
+      "subscription price",
+      "trial availability"
+    ]
+  },
+  "target_id": "alltrails"
+}

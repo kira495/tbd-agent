@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "lemonade",
+  "observed_at": "2026-08-17T18:13:00Z",
+  "requested_url": "https://www.lemonade.com/",
+  "final_url": "https://www.lemonade.com/",
+  "page_title": "Security Verification | Lemonade",
+  "access_status": "blocked",
+  "depth": "documented",
+  "intent": "Obtain a quote and buy an insurance policy",
+  "region": "insurance",
+  "visible_text": [
+    "The live site showed a Cloudflare security-verification page and no quote controls; the observer did not attempt to bypass it.",
+    "The public product offers multiple insurance lines whose availability, carrier, underwriting, questions, and policy terms vary by product and region.",
+    "A quote is computed from applicant and risk information but is explicitly not a contract, binder, or agreement to extend insurance.",
+    "Binding can require additional information, final coverage choices, effective date, applicant acceptance, and initial premium payment.",
+    "Non-car policies generally have a one-year term with monthly or annual payment and can renew with a changed premium unless cancelled or non-renewed.",
+    "Policy servicing can change coverage, deductible, insured parties, payment, scheduled property, or cancellation, with legal and underwriting constraints."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["insurance product", "jurisdiction", "applicant identity", "risk address or subject", "household or property facts", "prior claims", "coverage limits", "deductible", "add-ons", "effective date", "carrier", "quote", "payment cadence", "payment", "consent and declarations"],
+  "facts": [
+    {"kind": "authentication", "claim": "Cloudflare human verification blocked the live public flow and is a handoff boundary rather than a challenge for the agent to defeat.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "eligibility", "claim": "Insurance line, jurisdiction, applicant, insured risk, disclosures, carrier appetite, and underwriting determine whether a bindable offer exists.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "commitment", "claim": "A generated quote is non-binding; only accepted coverage plus required information and payment can produce a policy with an effective date.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "terms", "claim": "Applicant declarations and policy consent are legally consequential and must be reviewed or explicitly delegated rather than inferred from browsing behavior.", "confidence": "inferred", "evidence_index": 2},
+    {"kind": "payment", "claim": "Premium can be monthly or annual, the first payment can occur at purchase before a future effective date, and later installments or renewal can recur automatically.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Policy change, payment update, cancellation, non-renewal, claim, renewal offer, and lapse are separate regulated operations with state and product variations.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "proof", "claim": "Quote, bindable offer, applicant acceptance, premium receipt, declarations page, effective policy, renewal notice, cancellation confirmation, and claim are distinct evidence states.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["insurance product", "jurisdiction and carrier", "applicant and insureds", "risk facts", "prior claims", "coverage and deductible", "underwriting questions", "additional documents", "quote validity", "effective date", "premium cadence", "payment", "declarations and consent", "renewal and cancellation rules"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.lemonade.com/", "claim": "The live browser encountered Cloudflare security verification and stopped without attempting circumvention."},
+    {"stage": "quote_and_bind", "method": "official_web", "source_url": "https://www.lemonade.com/blog/introducing-lemonade-insurance-api/", "claim": "Official Lemonade material distinguishes quoting, policy creation, payment, product and region availability, and a hosted bot flow."},
+    {"stage": "legal_status", "method": "official_web", "source_url": "https://www.lemonade.com/terms-of-service", "claim": "Official terms state quotes are not contracts or binders, additional information may be required before binding, policies have terms, and payment or renewal can recur."},
+    {"stage": "billing_and_cancel", "method": "official_web", "source_url": "https://www.lemonade.com/faq", "claim": "Official FAQ defines monthly or annual plans, product and region variation, cancellation, remaining-period refunds, and policy servicing."},
+    {"stage": "policy_servicing", "method": "official_web", "source_url": "https://www.lemonade.com/renters/explained/lemonade-renters-and-homeowners-faq/", "claim": "Official product guidance defines quote questions, one-year policy lifecycle, additional insureds, scheduled property, payment updates, cancellation, and purchase of a new policy."}
+  ],
+  "notes": "No security challenge, quote, disclosure, policy, payment, or claim was attempted. The adapter must treat quote generation as reversible computation and policy binding as a separate regulated commitment requiring provenance, consent, and carrier-specific rules."
+}

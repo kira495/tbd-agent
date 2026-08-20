@@ -1,0 +1,33 @@
+{
+  "site_id": "walmart",
+  "final_url": "https://identity.walmart.com/account/login",
+  "page_title": "Login | Walmart",
+  "live_status": "live_checkout_requires_identity",
+  "depth": "commit_ready",
+  "account_requirement": "required at checkout; anonymous cart is allowed",
+  "account_entrypoint": "enter phone or email and Walmart checks whether to sign in or create an account",
+  "auth_methods": ["phone_or_email", "Walmart_identity_OIDC_PKCE"],
+  "verification_methods": ["not_observed_beyond_identifier_entry"],
+  "guest_checkout": "no in tested flow; Continue to checkout redirected to identity",
+  "payment_methods": ["not_observed", "Walmart_Cash", "Walmart_plus_benefits"],
+  "pricing_behavior": "seller, store/postcode, delivery/pickup mode, stock, protection plan, assembly and membership savings alter the effective quote",
+  "inventory_hold": "cart did not state a guaranteed hold; stock and delivery promise remained mutable",
+  "irreversible_boundary": "order placement after identity, address/fulfillment, optional services and payment review",
+  "human_gates": ["phone_or_email_identity", "delivery_or_pickup_location", "address", "payment_authorization", "possible_3DS", "protection_and_assembly_choices"],
+  "automation_signals": ["anonymous_cart", "store_and_postcode_context", "delivery_pickup_shipping_modes", "marketplace_seller", "protection_plan", "assembly_service", "OIDC_PKCE_identity"],
+  "terms_signals": ["Terms_of_Use", "Privacy_Notice", "identity_privacy_measures"],
+  "post_purchase": ["shipping_or_pickup", "free_90_day_returns_for_tested_item", "protection_plan_or_assembly_if_selected", "order_tracking"],
+  "underlying_stack": ["Walmart_marketplace", "local_store_inventory", "Walmart_fulfillment", "Walmart_identity", "Allstate_protection", "third_party_assembly"],
+  "autonomy_ceiling": "discover_compare_and_cart_then_require_identity_fulfillment_and_payment_mandate",
+  "preflight_opportunities": ["postcode_and_store", "delivery_pickup_or_shipping", "seller_policy", "protection_plan", "assembly", "membership_benefit_valuation", "max_total", "delivery_deadline"],
+  "required_brokers": ["local_inventory_and_fulfillment_resolver", "commerce_account_broker", "address_vault", "service_addon_policy", "payment_broker", "quote_revalidator", "order_reconciler"],
+  "observed_facts": ["Search defaulted to Sacramento 95829 and a specific Supercenter.", "An item could be added anonymously and the cart identified a third-party Pro Seller fulfilled by Walmart.", "Cart offered a protection plan and in-home assembly in addition to shipping.", "Continue to checkout redirected to phone/email identity that combines sign-in and account creation."],
+  "inferences": ["Seller, fulfiller and add-on service providers must remain separately attributable.", "A single approval can cover the base product but should not silently authorize protection or assembly upsells."],
+  "unknowns": ["identifier verification", "address fields", "final payment methods", "tax", "3DS", "checkout guest alternatives in other categories"],
+  "notes": "Live trace from search through anonymous cart to identity. Remove was requested for the temporary test cart; no inventory was reserved and no order/account was created.",
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://www.walmart.com/search?q=ergonomic%20chair", "claim": "Search results and fulfillment were scoped to a postcode and local store."},
+    {"stage": "cart", "method": "live_browser", "source_url": "https://www.walmart.com/cart", "claim": "Anonymous cart exposed seller/fulfiller, shipping, returns, protection and assembly as separate components."},
+    {"stage": "checkout", "method": "live_browser", "source_url": "https://identity.walmart.com/account/login", "claim": "Checkout required phone/email identity and combined sign-in with account creation."}
+  ]
+}

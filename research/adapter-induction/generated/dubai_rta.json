@@ -1,0 +1,443 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "credential",
+      "document",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "dubai_rta.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.service_id",
+        "provider_field": "service ID",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.customer_type",
+        "provider_field": "customer type",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.uae_pass_or_account",
+        "provider_field": "UAE Pass or account",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.emirates_id",
+        "provider_field": "Emirates ID",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.driver_license",
+        "provider_field": "driving licence",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.plate_and_traffic_file",
+        "provider_field": "plate and traffic file",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.technical_inspection",
+        "provider_field": "technical inspection",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.insurance",
+        "provider_field": "insurance",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fines",
+        "provider_field": "fines",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fees",
+        "provider_field": "fees",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.legal_representative",
+        "provider_field": "legal representative",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.delivery_or_collection",
+        "provider_field": "delivery or collection",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.service_specific_documents",
+        "provider_field": "service-specific documents",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect",
+      "user_presence_required"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "government"
+    },
+    "ir_digest": "sha256:69eede8802785bc8f83d1633403deaf74d5b9de1f2165e762b6394eb96c866f3",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Prerequisite test and insurance proofs, fine receipts, fee receipt, submitted request, temporary card, delivery tracking, and permanent credential must remain distinct."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.rta.ae"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.rta.ae/",
+        "https://www.rta.ae/wps/portal/rta/ae/home?lang=ar"
+      ],
+      "region": "government"
+    },
+    "servicing": [
+      "renew",
+      "track",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Roads & Transport Authority - Home",
+          "url:https://www.rta.ae/wps/portal/rta/ae/home?lang=ar"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "English",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Login",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Renew and amend vehicle ownership",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Pay vehicle fines",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Electric scooter permit",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Journey planner",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "binding event not established by observation",
+      "customer role",
+      "eligibility documents",
+      "fees",
+      "fulfillment channel",
+      "identity channel",
+      "inspection requirement",
+      "insurance validity",
+      "outstanding fines",
+      "payment challenge",
+      "physical visit",
+      "representation authority",
+      "selected RTA service",
+      "vehicle or licence"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:451f85b55ad9b4b75fdecf9320b0fbef66b240ba2075397af02f339c31a8d09a",
+  "ir": {
+    "allocation": {
+      "hold": "not_applicable",
+      "hold_ttl_seconds": null,
+      "mode": "eligibility"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "dubai_rta.application_case.web.v1",
+      "observed_at": "2026-08-17T17:27:00Z",
+      "operation": "application_case",
+      "provider": "Dubai RTA",
+      "region": "government",
+      "source_url": "https://www.rta.ae/wps/portal/rta/ae/home?lang=ar"
+    },
+    "commitment": {
+      "binding_event": "application submission",
+      "can_bind_offline": false,
+      "cancellation": "unknown",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.35,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.7,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "fee",
+        "insurance",
+        "overtime",
+        "recurring_charge",
+        "shipping"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Complete a driver or vehicle service"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "exact_archetype",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [
+      "identity_document",
+      "in_person",
+      "legal_attestation"
+    ],
+    "proof": {
+      "artifacts": [
+        "Prerequisite test and insurance proofs, fine receipts, fee receipt, submitted request, temporary card, delivery tracking, and permanent credential must remain distinct."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.driver_license",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "renew",
+        "track",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Complete a driver or vehicle service",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "government"
+    },
+    "unknowns": [
+      "binding event not established by observation",
+      "customer role",
+      "eligibility documents",
+      "fees",
+      "fulfillment channel",
+      "identity channel",
+      "inspection requirement",
+      "insurance validity",
+      "outstanding fines",
+      "payment challenge",
+      "physical visit",
+      "representation authority",
+      "selected RTA service",
+      "vehicle or licence"
+    ]
+  },
+  "target_id": "dubai_rta"
+}

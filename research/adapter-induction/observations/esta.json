@@ -1,0 +1,44 @@
+{
+  "observation_version": "1.0",
+  "target_id": "esta",
+  "observed_at": "2026-08-17T17:03:00Z",
+  "requested_url": "https://esta.cbp.dhs.gov/",
+  "final_url": "https://esta.cbp.dhs.gov/",
+  "page_title": "Official ESTA Application Website - Home",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Submit an ESTA travel authorization application",
+  "region": "government",
+  "visible_text": [
+    "The official live surface exposes Create New Application, Continue Existing Application, Check ESTA Status, individual or group application, language, and help.",
+    "The stated phases are disclaimers, applicant information, personal information, travel information, eligibility questions, review, and payment.",
+    "Eligibility shown on the entry page requires a Visa Waiver Program passport, no current visitor visa, travel of 90 days or less, and business or pleasure purpose.",
+    "Required inputs include valid passport, traveler selfie, email, home address and phone, emergency contact, and a $40.27 USD payment method.",
+    "Aliases, national ID, trusted-traveler ID, employer, and US contact may be conditionally required.",
+    "The public page embeds reCAPTCHA and the observer stopped before starting an application or accepting any disclaimer."
+  ],
+  "visible_controls": [
+    {"label": "Create New Application", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Continue Existing Application", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Check ESTA Status", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Start New Individual Application", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "English", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Help", "kind": "link", "href": "https://esta.cbp.dhs.gov/faq?lang=en", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["application type", "disclaimers", "passport", "selfie", "email", "home address", "phone", "emergency contact", "travel information", "eligibility answers", "aliases", "national ID", "employer", "US contact", "payment"],
+  "facts": [
+    {"kind": "eligibility", "claim": "The applicant must satisfy the Visa Waiver Program, passport, trip-duration, visa-status, and travel-purpose conditions shown by the official service.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "principal_gate", "claim": "Selfie capture, passport data, personal eligibility answers, and disclaimer acceptance belong to the named traveler and require explicit participation or attestation.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "authentication", "claim": "reCAPTCHA is present on the official entry page and is a hard human-verification handoff, not an automation target.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "payment", "claim": "The current entry surface states a $40.27 USD application fee and lists card and PayPal payment channels.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Review and payment submit an application for a government decision; payment does not itself grant authorization.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "servicing", "claim": "Continue Existing Application and Check ESTA Status are distinct post-draft and post-submission operations.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "proof", "claim": "Draft identifier, paid submission, pending status, authorization decision, expiration, and travel use must remain distinct evidence states.", "confidence": "inferred", "evidence_index": 0}
+  ],
+  "unknowns": ["traveler identity", "passport eligibility", "selfie capture", "trip duration and purpose", "visa status", "travel itinerary", "eligibility answers", "conditional personal fields", "disclaimer acceptance", "payment challenge", "application status", "authorization decision"],
+  "evidence": [
+    {"stage": "entry_and_flow", "method": "live_browser", "source_url": "https://esta.cbp.dhs.gov/", "claim": "The official live page exposed application types, seven phases, eligibility summary, required inputs, status controls, fee, payment channels, and reCAPTCHA."},
+    {"stage": "requirements_and_fee", "method": "official_web", "source_url": "https://esta.cbp.dhs.gov/?tick=1f67a5d9", "claim": "The official indexed surface confirms passport, selfie, contacts, conditional identity and employment fields, current fee, and payment methods."}
+  ],
+  "notes": "No application, disclaimer, eligibility answer, image capture, CAPTCHA, or payment was attempted. The safe adapter can prepare and validate a draft, but traveler attestation, selfie, CAPTCHA, payment approval, and government outcome are separate gates."
+}

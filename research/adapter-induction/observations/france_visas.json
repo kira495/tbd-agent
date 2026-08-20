@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "france_visas",
+  "observed_at": "2026-08-17T17:18:00Z",
+  "requested_url": "https://france-visas.gouv.fr/en/",
+  "final_url": "https://france-visas.gouv.fr/en/",
+  "page_title": "France-Visas - The official website for visa application to France",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Apply for a visa to travel to France",
+  "region": "government",
+  "visible_text": [
+    "The live official page exposes Check my situation, Apply for a visa, Make an appointment, Follow an application, and purpose branches for tourism, study, business, and family.",
+    "Its five phases are determine visa and authority, complete an online application with documents, book a country-specific appointment, submit the physical file, then track and recover the passport.",
+    "Online completion produces a CERFA application and receipt that must be printed and brought to the appointment.",
+    "The appointment may be operated by a consulate or external service provider, while the consular authority retains the visa decision.",
+    "At submission, the provider checks the file, collects fees and biometrics, and retains the passport and document copies for transmission.",
+    "First-time applicants over 12 generally appear in person for photo and ten fingerprints, subject to reuse of eligible recent Schengen biometrics."
+  ],
+  "visible_controls": [
+    {"label": "Apply for a visa", "kind": "link", "href": "https://france-visas.gouv.fr/demande-de-visa", "observed_effect": "possible_external_effect"},
+    {"label": "Check my situation", "kind": "link", "href": "https://france-visas.gouv.fr/assistant-visa", "observed_effect": "reversible_configuration"},
+    {"label": "Make an appointment", "kind": "link", "href": "https://france-visas.gouv.fr/lieu-de-depot", "observed_effect": "navigation"},
+    {"label": "Follow an application", "kind": "link", "href": "https://france-visas.gouv.fr/suivre-votre-demande", "observed_effect": "navigation"},
+    {"label": "Tourism", "kind": "link", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Studies", "kind": "link", "href": null, "observed_effect": "reversible_configuration"}
+  ],
+  "visible_fields": ["nationality", "country of filing", "passport", "destination and dates", "purpose", "Schengen history", "personal situation", "supporting documents", "translations", "CERFA", "receipt", "appointment", "fee", "photo", "fingerprints", "passport return"],
+  "facts": [
+    {"kind": "eligibility", "claim": "Nationality, residence or filing country, trip purpose, duration, passport, and personal situation determine whether a visa is required and which authority and documents apply.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "allocation", "claim": "The online application produces a CERFA and receipt but does not allocate an appointment, visa, or travel permission.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "channel", "claim": "Appointment and file submission route to a country-specific consulate or external provider, so the executor changes after the France-Visas draft phase.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "principal_gate", "claim": "Biometric capture, physical document and passport presentation, and any applicant declarations require the traveler at the appropriate phase.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "payment", "claim": "Application and provider fees are collected in the filing channel; the official FAQ states visa application fees are generally non-refundable after refusal or withdrawal.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "party", "claim": "France-Visas, appointment provider, consular post, applicant, and document courier or collection point control different transitions.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "proof", "claim": "Eligibility result, saved online draft, CERFA, receipt, appointment confirmation, biometric submission, retained passport, tracking status, decision, and passport return are separate proofs.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["nationality", "residence and filing country", "purpose and dates", "passport validity", "visa category", "Schengen history", "document checklist", "translation", "appointment provider", "slot", "biometric reuse", "fee and payment channel", "decision", "passport return"],
+  "evidence": [
+    {"stage": "entry", "method": "live_browser", "source_url": "https://france-visas.gouv.fr/en/", "claim": "The official live page exposed visa assessment, application, country appointment, document submission, tracking, purpose branches, and five-phase flow."},
+    {"stage": "end_to_end_process", "method": "official_web", "source_url": "https://france-visas.gouv.fr/en/web/france-visas/la-demarche", "claim": "Official guidance defines eligibility, document rules, online application, appointment, CERFA and receipt, fee, biometrics, passport custody, consular decision, and tracking."},
+    {"stage": "appointment_routing", "method": "official_web", "source_url": "https://www.france-visas.gouv.fr/en/lieu-de-depot", "claim": "Official guidance routes the applicant by filing country to appointment, rates, accepted payment, special cases, and contact details."},
+    {"stage": "fees", "method": "official_web", "source_url": "https://www.france-visas.gouv.fr/en/faq", "claim": "Official FAQ defines category-dependent fees, exemptions, non-refundability, passport selection, and applicant responsibility for deadlines."}
+  ],
+  "notes": "No visa assistant, account, application, appointment, upload, fee, or external provider was used. The generated adapter must preserve a portable case bundle across online, external-provider, in-person, and decision phases."
+}

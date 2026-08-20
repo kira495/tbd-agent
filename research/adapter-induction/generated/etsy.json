@@ -1,0 +1,369 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "etsy.physical_order.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.listing",
+        "provider_field": "listing",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.seller",
+        "provider_field": "seller",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.variation",
+        "provider_field": "variation",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.quantity",
+        "provider_field": "quantity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.personalization",
+        "provider_field": "personalization",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.note_to_seller",
+        "provider_field": "note to seller",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "shipping address",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.delivery_method",
+        "provider_field": "delivery method",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.shop_return_policy",
+        "provider_field": "shop return policy",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "physical_order",
+      "required_constraints": [],
+      "subject_type": "retail"
+    },
+    "ir_digest": "sha256:de8cdc3aadd759f36f00072249406e4ea393bd60ee1c9663dd684a97e29ddf49",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof must include the exact seller/listing/version, customization, delivery promise, taxes or duties, shop policy, payment, shipment, and received artifact."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.etsy.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.etsy.com/",
+        "https://www.etsy.com/"
+      ],
+      "region": "global_marketplace"
+    },
+    "servicing": [
+      "cancel",
+      "claim",
+      "refund",
+      "return",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:etsy.com",
+          "url:https://www.etsy.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "availability",
+      "binding event not established by observation",
+      "digital or physical fulfillment",
+      "final custom price",
+      "guest checkout or account",
+      "payment methods",
+      "personalization",
+      "processing time",
+      "return eligibility",
+      "selected listing and seller",
+      "seller acceptance",
+      "shipping and duties",
+      "variation"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:0d59ac891e67ae6f7786cf55b57a0bd00e1ae6a288628e349af4ad6d0832ff01",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "etsy.physical_order.web.v1",
+      "observed_at": "2026-08-17T15:00:00Z",
+      "operation": "physical_order",
+      "provider": "Etsy",
+      "region": "global_marketplace",
+      "source_url": "https://www.etsy.com/"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": true,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.24,
+      "financial": 0.56,
+      "intent": 0.63,
+      "overall": 0.49,
+      "proof": 0.52
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "shipping",
+        "tax"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Buy a marketplace item from an independent seller"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "physical_order",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "place_order",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "seller",
+        "role": "seller"
+      }
+    ],
+    "principal_gates": [
+      "sms_otp"
+    ],
+    "proof": {
+      "artifacts": [
+        "Proof must include the exact seller/listing/version, customization, delivery promise, taxes or duties, shop policy, payment, shipment, and received artifact."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.delivery",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "claim",
+        "refund",
+        "return",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Buy a marketplace item from an independent seller",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "retail"
+    },
+    "unknowns": [
+      "availability",
+      "binding event not established by observation",
+      "digital or physical fulfillment",
+      "final custom price",
+      "guest checkout or account",
+      "payment methods",
+      "personalization",
+      "processing time",
+      "return eligibility",
+      "selected listing and seller",
+      "seller acceptance",
+      "shipping and duties",
+      "variation"
+    ]
+  },
+  "target_id": "etsy"
+}

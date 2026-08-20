@@ -1,0 +1,31 @@
+{
+  "site_id": "playstation_store",
+  "final_url": "https://store.playstation.com/en-in/",
+  "page_title": "Latest | Official PlayStation Store India",
+  "live_status": "live_region_specific_console_digital_store",
+  "depth": "flow_surface",
+  "account_requirement": "PlayStation Network account required for purchases and licenses",
+  "account_entrypoint": "Sign In",
+  "auth_methods": ["PlayStation_Network_account"],
+  "verification_methods": ["email_or_account_security", "age_or_family_controls", "payment_verification_unknown"],
+  "guest_checkout": "no",
+  "payment_methods": ["regional_store_payment", "wallet_funds_if_supported"],
+  "pricing_behavior": "India-region catalog with base games, editions, add-ons, preorders, sales and PlayStation Plus subscriptions",
+  "inventory_hold": "digital supply is not scarce; offer and preorder windows can expire",
+  "irreversible_boundary": "purchase creates an account- and region-bound digital entitlement; download or streaming status may affect cancellation eligibility",
+  "human_gates": ["PSN_account", "account_region", "console_compatibility", "edition_or_add_on", "age_or_parental_control", "payment", "preorder_or_subscription_terms"],
+  "automation_signals": ["regional_catalog", "sale", "preorder", "game_and_add_on_purchase", "PlayStation_Plus_subscription", "library_entitlement"],
+  "terms_signals": ["cancellation_policy", "software_usage_terms", "subscription_terms", "preorder_terms", "age_and_family_controls"],
+  "post_purchase": ["library_entitlement", "console_download", "add_on_dependency", "subscription_access", "renewal_or_cancel", "refund_or_cancellation_request"],
+  "underlying_stack": ["PlayStation_Network_identity", "regional_store", "console_and_license_entitlements", "wallet_and_payments", "PlayStation_Plus"],
+  "autonomy_ceiling": "purchase_only_with_account_region_console_edition_and_refund_mandate; recurring_plus_requires_separate_renewal_scope",
+  "preflight_opportunities": ["account_region", "console_generation", "base_game_ownership", "edition_and_add_ons", "age_rating", "sale_deadline", "preorder_release", "subscription_tier", "renewal_cap", "refund_conditions"],
+  "required_brokers": ["console_account_broker", "regional_catalog_resolver", "compatibility_and_ownership_checker", "license_normalizer", "payment_broker", "subscription_manager", "refund_and_download_state_guard"],
+  "observed_facts": ["The live India store requires sign-in and exposes games, preorders, sales and PlayStation Plus subscriptions.", "The public footer links separate cancellation policy and software usage terms."],
+  "inferences": ["The safe unit of purchase includes console generation, edition, base-game dependency and account region.", "A game purchase and a recurring PlayStation Plus membership need different approval templates."],
+  "unknowns": ["India payment methods", "refund details", "download effects on refunds", "parental approval flow", "cross-region gift or wallet restrictions"],
+  "notes": "Inspected the live India storefront surface; no account, cart, download, preorder or purchase was initiated.",
+  "evidence": [
+    {"stage": "storefront", "method": "live_browser", "source_url": "https://store.playstation.com/en-in/", "claim": "The India store couples digital purchases, preorders and recurring PlayStation Plus entitlements to PSN sign-in and region."}
+  ]
+}

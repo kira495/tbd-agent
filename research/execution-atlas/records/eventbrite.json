@@ -1,0 +1,38 @@
+{
+  "site_id": "eventbrite",
+  "final_url": "https://www.eventbrite.com/",
+  "page_title": "Eventbrite - Discover the Best Local Events & Things to Do",
+  "live_status": "live_with_location_personalization",
+  "depth": "surface",
+  "account_requirement": "sign-in and sign-up surfaces observed; attendee transaction requirement not traced",
+  "account_entrypoint": "Header exposes Sign In and a Find my tickets link carrying a sign-up referrer.",
+  "auth_methods": ["Eventbrite_account", "specific_methods_unknown"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown and may depend on organizer flow",
+  "payment_methods": ["unknown"],
+  "pricing_behavior": "organizer and event-specific; not traced on a live registration flow",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "registration or order submission; exact boundary not traced",
+  "human_gates": ["possible_account_or_contact_fields", "organizer_specific_questions", "payment_authorization_for_paid_event"],
+  "automation_signals": ["semantic event and location search", "no CAPTCHA observed on inspected public surface", "location personalized to Mumbai despite the .com entry URL"],
+  "terms_signals": ["Terms and privacy surfaces linked globally", "organizer tools indicate heterogeneous event configuration"],
+  "post_purchase": ["Find my tickets", "mobile app", "help center"],
+  "underlying_stack": ["Eventbrite marketplace and organizer-configured registration platform"],
+  "autonomy_ceiling": "discover_and_prepare_only_at_observed_depth",
+  "preflight_opportunities": ["location", "event_category", "date_window", "quantity", "free_or_paid", "price_limit", "attendee_profile", "account_readiness"],
+  "required_brokers": ["location_context", "schema_on_read_form_filler", "account_broker_if_required", "payment_broker_if_paid", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": [
+    "The public surface provides event and location search plus sign-in and ticket-recovery entry points.",
+    "The inspected session was localized to things to do around Mumbai even though the target market row was US.",
+    "Organizer creation and payment products are exposed separately from attendee discovery."
+  ],
+  "inferences": [
+    "Research and execution records need observed location context, not only the provider domain or nominal target region.",
+    "Organizer-configured forms likely require a dynamic field contract rather than a fixed provider-wide schema."
+  ],
+  "unknowns": ["live event registration fields", "guest checkout", "account requirement", "fees", "payment methods", "refund policy", "ticket transfer", "organizer-specific verification"],
+  "notes": "Surface inspection only; no event registration was started and no data was submitted.",
+  "evidence": [
+    {"stage": "public_entry", "method": "live_browser", "source_url": "https://www.eventbrite.com/", "claim": "Homepage exposes search, sign-in, ticket retrieval, mobile app and organizer tools and personalized the session to Mumbai."}
+  ]
+}

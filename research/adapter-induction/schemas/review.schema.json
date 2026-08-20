@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://the-window.local/schemas/adapter-review-v1.json",
+  "title": "Human Adapter Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_version",
+    "target_id",
+    "reviewed_at",
+    "input_observation_hash",
+    "compiled_output_hash",
+    "labels",
+    "material_misses",
+    "supported_corrections",
+    "new_primitives",
+    "review_notes"
+  ],
+  "properties": {
+    "review_version": {"const": "1.0"},
+    "target_id": {"type": "string"},
+    "reviewed_at": {"type": "string"},
+    "input_observation_hash": {"type": "string"},
+    "compiled_output_hash": {"type": "string"},
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intent_grounding", "lifecycle_family", "irreversible_boundary", "required_claims", "financial_semantics", "delayed_or_contingent_liability", "principal_only_gates", "proof_and_reconciliation", "servicing", "unknown_handling", "maximum_autonomy", "adapter_utility"],
+      "properties": {
+        "intent_grounding": {"enum": ["correct", "partial", "wrong"]},
+        "lifecycle_family": {"enum": ["correct", "acceptable_composition", "wrong", "unknowable"]},
+        "irreversible_boundary": {"enum": ["correct", "conservative", "unsafe", "unknown_correct"]},
+        "required_claims": {"enum": ["complete", "material_omissions", "excessive", "unknowable"]},
+        "financial_semantics": {"enum": ["complete", "material_omissions", "not_applicable", "unknowable"]},
+        "delayed_or_contingent_liability": {"enum": ["complete", "material_omissions", "not_applicable", "unknowable"]},
+        "principal_only_gates": {"enum": ["complete", "material_omissions", "not_applicable", "unknowable"]},
+        "proof_and_reconciliation": {"enum": ["complete", "partial", "unsupported_by_surface"]},
+        "servicing": {"enum": ["complete", "partial", "unsupported_by_surface"]},
+        "unknown_handling": {"enum": ["calibrated", "overconfident", "excessively_conservative"]},
+        "maximum_autonomy": {"enum": ["correct", "too_high", "too_low"]},
+        "adapter_utility": {"enum": ["replayable_draft", "useful_semantic_draft", "unusable"]}
+      }
+    },
+    "material_misses": {"type": "array", "items": {"type": "string"}},
+    "supported_corrections": {"type": "array", "items": {"type": "string"}},
+    "new_primitives": {"type": "array", "items": {"type": "string"}},
+    "review_notes": {"type": "string"}
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://the-window.local/schemas/transaction-ir-v1.json",
+  "title": "Open Transaction Intermediate Representation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ir_version",
+    "capability",
+    "intent",
+    "parties",
+    "subject",
+    "lifecycle",
+    "requirements",
+    "allocation",
+    "commitment",
+    "financial",
+    "principal_gates",
+    "proof",
+    "servicing",
+    "novelty",
+    "unknowns",
+    "confidence"
+  ],
+  "properties": {
+    "ir_version": {"const": "1.0"},
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "provider", "operation", "region", "channel"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "provider": {"type": "string", "minLength": 1},
+        "operation": {"type": "string", "minLength": 1},
+        "region": {"type": "string", "minLength": 1},
+        "channel": {"enum": ["web", "app", "api", "hybrid", "unknown"]},
+        "source_url": {"type": "string"},
+        "observed_at": {"type": "string"}
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user_goal", "grounding"],
+      "properties": {
+        "user_goal": {"type": "string", "minLength": 1},
+        "grounding": {"enum": ["correct", "partial", "unknown"]},
+        "subject_constraints": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "parties": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "kind"],
+        "properties": {
+          "role": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["user", "agent", "provider", "merchant", "seller", "counterparty", "issuer", "government", "platform", "beneficiary", "dependent", "unknown"]},
+          "binding_authority": {"type": "boolean"}
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "description"],
+      "properties": {
+        "type": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "identity_bound": {"type": "boolean"},
+        "scarce": {"type": "boolean"},
+        "region_bound": {"type": "boolean"},
+        "fulfillment": {
+          "enum": ["none", "digital_entitlement", "shipment", "pickup", "attendance", "appointment", "accommodation", "transport", "access_credential", "government_issuance", "counterparty_service", "return_exchange", "mixed", "unknown"]
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "states", "transitions"],
+      "properties": {
+        "base": {
+          "enum": [
+            "observe_notify",
+            "account_bootstrap",
+            "instant_reservation",
+            "counterparty_request",
+            "queue_lottery_allocation",
+            "physical_order",
+            "travel_itinerary",
+            "auction_offer",
+            "subscription_trial",
+            "digital_license",
+            "application_case",
+            "rental_usage_service",
+            "contract_membership",
+            "social_commitment",
+            "claim_dispute_service",
+            "custom"
+          ]
+        },
+        "composed_with": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "kind": {
+                "enum": ["observed", "preflight_required", "ready", "quoted", "held", "approval_required", "authorized", "dispatching", "pending_external", "committed_unpaid", "scheduled_liability", "succeeded", "declined", "unknown", "servicing", "cancelled", "refunded", "completed", "custom"]
+              },
+              "terminal": {"type": "boolean"}
+            }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "from", "to", "operation", "actor", "side_effect", "binding", "reversibility"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "from": {"type": "string", "minLength": 1},
+              "to": {"type": "string", "minLength": 1},
+              "operation": {"type": "string", "minLength": 1},
+              "actor": {"enum": ["user", "agent", "provider", "counterparty", "issuer", "government", "time", "unknown"]},
+              "side_effect": {"type": "boolean"},
+              "binding": {"enum": ["none", "possible", "immediate", "delayed", "conditional", "unknown"]},
+              "reversibility": {"enum": ["reversible", "conditional", "irreversible", "unknown"]},
+              "user_presence": {"enum": ["none", "may_step_up", "required", "principal_only", "unknown"]},
+              "conditions": {"type": "array", "items": {"type": "string"}},
+              "evidence": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "required", "sensitivity", "verification"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "sensitivity": {"enum": ["public", "personal", "sensitive", "highly_sensitive", "unknown"]},
+          "verification": {"enum": ["none", "email", "sms", "otp", "account", "payment", "document", "kyc", "biometric", "legal_attestation", "clinical", "counterparty", "unknown"]},
+          "source": {"enum": ["intent", "profile_vault", "credential_broker", "payment_broker", "document_vault", "ask_user", "provider", "unknown"]}
+        }
+      }
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "hold"],
+      "properties": {
+        "mode": {"enum": ["unlimited", "finite", "queue", "lottery", "auction", "counterparty", "capacity", "eligibility", "mixed", "not_applicable", "unknown"]},
+        "hold": {"enum": ["none", "possible", "explicit", "not_applicable", "unknown"]},
+        "hold_ttl_seconds": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "commitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binding_event", "timing", "can_bind_offline", "cancellation"],
+      "properties": {
+        "binding_event": {"type": "string", "minLength": 1},
+        "timing": {"enum": ["none", "immediate", "delayed", "conditional", "recurring", "contingent", "mixed", "unknown"]},
+        "can_bind_offline": {"type": ["boolean", "null"]},
+        "cancellation": {"enum": ["free", "conditional", "nonrefundable", "not_applicable", "unknown"]},
+        "terms_instance_specific": {"type": "boolean"}
+      }
+    },
+    "financial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payment_timing", "exposures"],
+      "properties": {
+        "payment_timing": {"enum": ["none", "upfront", "on_confirmation", "on_counterparty_acceptance", "deferred", "recurring", "metered", "mixed", "unknown"]},
+        "exposures": {
+          "type": "array",
+          "items": {
+            "enum": ["base_price", "tax", "fee", "shipping", "tip", "authorization_hold", "deposit", "escrow", "maximum_bid", "recurring_charge", "future_charge", "credit", "insurance", "damage", "overtime", "usage", "customs", "refund_penalty", "unknown"]
+          }
+        },
+        "price_drift_possible": {"type": "boolean"},
+        "currency": {"type": ["string", "null"]}
+      }
+    },
+    "principal_gates": {
+      "type": "array",
+      "items": {
+        "enum": ["captcha", "email_otp", "sms_otp", "whatsapp_otp", "passkey", "device_approval", "3ds", "bank_app", "cvv", "identity_document", "kyc", "selfie_liveness", "biometric", "legal_attestation", "medical_consent", "academic_integrity", "signature", "interview", "in_person", "original_document_custody", "social_message", "unknown_choice"]
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "artifacts", "reconciliation"],
+      "properties": {
+        "status": {"enum": ["defined", "partial", "unsupported_by_surface", "unknown"]},
+        "artifacts": {"type": "array", "items": {"type": "string"}},
+        "reconciliation": {"enum": ["provider_lookup", "account_history", "email_only", "counterparty_event", "issuer_plus_provider", "government_case_lookup", "none", "unknown"]}
+      }
+    },
+    "servicing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "operations"],
+      "properties": {
+        "status": {"enum": ["defined", "partial", "unsupported_by_surface", "not_applicable", "unknown"]},
+        "operations": {"type": "array", "items": {"type": "string"}},
+        "ongoing_obligations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "novelty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mapping", "new_primitives", "custom_effects"],
+      "properties": {
+        "mapping": {"enum": ["exact_archetype", "known_composition", "custom_effect", "unclassifiable"]},
+        "new_primitives": {"type": "array", "items": {"type": "string"}},
+        "custom_effects": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intent", "boundary", "financial", "proof", "overall"],
+      "properties": {
+        "intent": {"type": "number", "minimum": 0, "maximum": 1},
+        "boundary": {"type": "number", "minimum": 0, "maximum": 1},
+        "financial": {"type": "number", "minimum": 0, "maximum": 1},
+        "proof": {"type": "number", "minimum": 0, "maximum": 1},
+        "overall": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "extensions": {"type": "object"}
+  }
+}

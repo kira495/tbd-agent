@@ -1,0 +1,353 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "document",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "fever.instant_reservation.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "date",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "session time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.seating_zone",
+        "provider_field": "seating zone",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.ticket_quantity",
+        "provider_field": "ticket quantity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.optional_add_on",
+        "provider_field": "optional add-on",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "instant_reservation",
+      "required_constraints": [],
+      "subject_type": "events"
+    },
+    "ir_digest": "sha256:e2c9dec85a65476284b3ed5ce6cb5507c3e092aa0e4eaf4d89b8f68aae18314c",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": []
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://liveyourcity.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://feverup.com/",
+        "https://liveyourcity.com/m/563527"
+      ],
+      "region": "new_delhi"
+    },
+    "servicing": [
+      "cancel",
+      "refund"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Candlelight: A Night of Ghazals at Le Méridien - New Delhi | Live Your City",
+          "url:https://liveyourcity.com/m/563527"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Select date and session",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Zone C INR 1499",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "VIP INR 5990",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Increment selection",
+        "effect_class": "unknown",
+        "execution": "unknown",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "INR 5990 Continue",
+        "effect_class": "unknown",
+        "execution": "unknown",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "My account",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "account or guest checkout requirement",
+      "cancellation/refund policy",
+      "confirmation proof and servicing",
+      "inventory hold after Continue",
+      "payment methods",
+      "provider proof and reconciliation not observed",
+      "why one VIP ticket was preselected"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:9aebc53583f60dc43f12431e58382c1d30bbd39536f50aa725e0aa8eb431f3bd",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "fever.instant_reservation.web.v1",
+      "observed_at": "2026-08-17T13:14:00Z",
+      "operation": "instant_reservation",
+      "provider": "Fever",
+      "region": "new_delhi",
+      "source_url": "https://liveyourcity.com/m/563527"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.64,
+      "financial": 0.64,
+      "intent": 0.9,
+      "overall": 0.58,
+      "proof": 0.16
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "INR",
+      "exposures": [
+        "base_price",
+        "fee"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a timed local experience"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "instant_reservation",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "confirm_reservation",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [],
+      "reconciliation": "unknown",
+      "status": "unsupported_by_surface"
+    },
+    "requirements": [
+      {
+        "claim": "business.legal_identity",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "refund"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a timed local experience",
+      "fulfillment": "attendance",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "events"
+    },
+    "unknowns": [
+      "account or guest checkout requirement",
+      "cancellation/refund policy",
+      "confirmation proof and servicing",
+      "inventory hold after Continue",
+      "payment methods",
+      "provider proof and reconciliation not observed",
+      "why one VIP ticket was preselected"
+    ]
+  },
+  "target_id": "fever"
+}

@@ -1,0 +1,376 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "cvs_minuteclinic.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "health.patient_context",
+        "provider_field": "service or symptom",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.visit_mode",
+        "provider_field": "visit mode",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "date and time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "health.patient_context",
+        "provider_field": "patient identity",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.contact_details",
+        "provider_field": "contact details",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.insurance",
+        "provider_field": "insurance",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "health.patient_context",
+        "provider_field": "medical history",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.consent",
+        "provider_field": "consent",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "health"
+    },
+    "ir_digest": "sha256:a3c288452a44286bc46ce29686749a19dd600391b5823520c92c2791297e68b6",
+    "promotion": {
+      "maximum_level": "unsupported",
+      "reason": "Public capability surface was inaccessible in the observed session.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof should separate appointment confirmation, check-in, care completion, visit summary, prescription, insurance claim, and final bill."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.cvs.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.cvs.com/minuteclinic/",
+        "https://www.cvs.com/minuteclinic/"
+      ],
+      "region": "united_states"
+    },
+    "servicing": [
+      "check_in",
+      "claim"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.41,
+        "signals": [
+          "title:Access Denied",
+          "url:https://www.cvs.com/minuteclinic/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "account requirement",
+      "clinical appropriateness",
+      "consent forms",
+      "current live scheduler controls",
+      "estimated and final cost",
+      "insurance eligibility response",
+      "medical-history questions",
+      "prescription or referral outcome",
+      "provider",
+      "selected service",
+      "slot availability"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:a4623c9889c635ef07cbe1b6eda5c4b6302d0054e2a922167c71fb59561de70a",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "cvs_minuteclinic.application_case.web.v1",
+      "observed_at": "2026-08-17T14:42:00Z",
+      "operation": "application_case",
+      "provider": "CVS MinuteClinic",
+      "region": "united_states",
+      "source_url": "https://www.cvs.com/minuteclinic/"
+    },
+    "commitment": {
+      "binding_event": "application submission",
+      "can_bind_offline": false,
+      "cancellation": "unknown",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.36,
+      "financial": 0.36,
+      "intent": 0.41,
+      "overall": 0.37,
+      "proof": 0.34
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "insurance"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a clinic appointment"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Proof should separate appointment confirmation, check-in, care completion, visit summary, prescription, insurance claim, and final bill."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "health.patient_context",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "profile_vault",
+        "verification": "clinical"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "check_in",
+        "claim"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a clinic appointment",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "health"
+    },
+    "unknowns": [
+      "account requirement",
+      "clinical appropriateness",
+      "consent forms",
+      "current live scheduler controls",
+      "estimated and final cost",
+      "insurance eligibility response",
+      "medical-history questions",
+      "prescription or referral outcome",
+      "provider",
+      "selected service",
+      "slot availability"
+    ]
+  },
+  "target_id": "cvs_minuteclinic"
+}

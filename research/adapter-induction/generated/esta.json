@@ -1,0 +1,449 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "document",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "esta.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.application_type",
+        "provider_field": "application type",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.disclaimers",
+        "provider_field": "disclaimers",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.passport",
+        "provider_field": "passport",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.selfie",
+        "provider_field": "selfie",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.email",
+        "provider_field": "email",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "home address",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.phone",
+        "provider_field": "phone",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.emergency_contact",
+        "provider_field": "emergency contact",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.travel_information",
+        "provider_field": "travel information",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.eligibility_answers",
+        "provider_field": "eligibility answers",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.aliases",
+        "provider_field": "aliases",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.national_id",
+        "provider_field": "national ID",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.employer",
+        "provider_field": "employer",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.us_contact",
+        "provider_field": "US contact",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect",
+      "user_presence_required"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "government"
+    },
+    "ir_digest": "sha256:95fcaa524759b0cc606bb2989cf5835526f6da4d2c832a3f5bf3d16ec5bb042d",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Draft identifier, paid submission, pending status, authorization decision, expiration, and travel use must remain distinct evidence states."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://esta.cbp.dhs.gov"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://esta.cbp.dhs.gov/",
+        "https://esta.cbp.dhs.gov/"
+      ],
+      "region": "government"
+    },
+    "servicing": [
+      "claim"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Official ESTA Application Website - Home",
+          "url:https://esta.cbp.dhs.gov/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Create New Application",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Continue Existing Application",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Check ESTA Status",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Start New Individual Application",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "English",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Help",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "application status",
+      "authorization decision",
+      "conditional personal fields",
+      "disclaimer acceptance",
+      "eligibility answers",
+      "passport eligibility",
+      "payment challenge",
+      "selfie capture",
+      "travel itinerary",
+      "traveler identity",
+      "trip duration and purpose",
+      "visa status"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:6280de618ffad75f5eea06ad911271ab18b98185759e6acd972c728227b44c15",
+  "ir": {
+    "allocation": {
+      "hold": "not_applicable",
+      "hold_ttl_seconds": null,
+      "mode": "eligibility"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "esta.application_case.web.v1",
+      "observed_at": "2026-08-17T17:03:00Z",
+      "operation": "application_case",
+      "provider": "Official ESTA",
+      "region": "government",
+      "source_url": "https://esta.cbp.dhs.gov/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "unknown",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "USD",
+      "exposures": [
+        "fee"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Submit an ESTA travel authorization application"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "exact_archetype",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [
+      "captcha",
+      "identity_document",
+      "legal_attestation",
+      "selfie_liveness"
+    ],
+    "proof": {
+      "artifacts": [
+        "Draft identifier, paid submission, pending status, authorization decision, expiration, and travel use must remain distinct evidence states."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "contact.phone",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "sms"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "identity.passport",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "claim"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Submit an ESTA travel authorization application",
+      "fulfillment": "government_issuance",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "government"
+    },
+    "unknowns": [
+      "application status",
+      "authorization decision",
+      "conditional personal fields",
+      "disclaimer acceptance",
+      "eligibility answers",
+      "passport eligibility",
+      "payment challenge",
+      "selfie capture",
+      "travel itinerary",
+      "traveler identity",
+      "trip duration and purpose",
+      "visa status"
+    ]
+  },
+  "target_id": "esta"
+}

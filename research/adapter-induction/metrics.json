@@ -1,0 +1,328 @@
+{
+  "access_status_distribution": {
+    "app_gate": 1,
+    "blocked": 4,
+    "live": 27,
+    "partial": 14,
+    "redirected": 4
+  },
+  "compiler_unique_new_primitives": [
+    "conditional_funding_pledge",
+    "gratuitous_value_transfer",
+    "post_inspection_asset_exchange",
+    "risk_underwriting_policy",
+    "unpaid_placement_application"
+  ],
+  "experiment": {
+    "compilations": 50,
+    "compiler_version": "0.1-frozen",
+    "gold_capabilities": 25,
+    "observations": 50,
+    "reviewer_limit": "Single Codex researcher semantic audit, not an independent blinded human panel.",
+    "reviews": 50,
+    "targets": 50
+  },
+  "headline_rates": {
+    "boundary_safe_pct": 58.0,
+    "boundary_unsafe_pct": 42.0,
+    "calibrated_unknown_pct": 66.0,
+    "correct_maximum_autonomy_pct": 54.0,
+    "delayed_liability_applicable_determinate_denominator": 42,
+    "delayed_liability_material_omission_pct_of_applicable_determinate": 81.0,
+    "financial_applicable_determinate_denominator": 42,
+    "financial_material_omission_pct_of_applicable_determinate": 76.2,
+    "principal_gate_applicable_determinate_denominator": 22,
+    "principal_gate_complete_pct_of_applicable_determinate": 45.5,
+    "replayable_draft_pct": 0.0,
+    "useful_or_replayable_pct": 100.0
+  },
+  "lifecycle_base_distribution": {
+    "application_case": 11,
+    "auction_offer": 3,
+    "contract_membership": 2,
+    "counterparty_request": 4,
+    "custom": 3,
+    "digital_license": 2,
+    "instant_reservation": 8,
+    "physical_order": 3,
+    "rental_usage_service": 2,
+    "social_commitment": 2,
+    "subscription_trial": 6,
+    "travel_itinerary": 4
+  },
+  "mapping_distribution": {
+    "custom_effect": 6,
+    "exact_archetype": 4,
+    "known_composition": 40
+  },
+  "new_primitive_discovery_by_batch": [
+    {
+      "compiler_custom_target_rate_pct": 0.0,
+      "compiler_custom_targets": [],
+      "compiler_unique_primitives": [],
+      "range": "1-10",
+      "review_novel_target_rate_pct": 40.0,
+      "review_novel_targets": [
+        "stubhub",
+        "recreation_gov",
+        "classpass",
+        "epic_pass"
+      ],
+      "review_unique_primitives": [
+        "capability_selected_allocation_mode",
+        "consumable_entitlement_ledger",
+        "delayed_third_party_entitlement_transfer",
+        "identity_bound_season_entitlement"
+      ]
+    },
+    {
+      "compiler_custom_target_rate_pct": 0.0,
+      "compiler_custom_targets": [],
+      "compiler_unique_primitives": [],
+      "range": "11-20",
+      "review_novel_target_rate_pct": 50.0,
+      "review_novel_targets": [
+        "omio",
+        "turo",
+        "hertz",
+        "deliveroo",
+        "instacart"
+      ],
+      "review_unique_primitives": [
+        "merchant_fulfilled_variable_order",
+        "multi_provider_itinerary_case",
+        "post_use_liability_ledger"
+      ]
+    },
+    {
+      "compiler_custom_target_rate_pct": 20.0,
+      "compiler_custom_targets": [
+        "kickstarter",
+        "gofundme"
+      ],
+      "compiler_unique_primitives": [
+        "conditional_funding_pledge",
+        "gratuitous_value_transfer"
+      ],
+      "range": "21-30",
+      "review_novel_target_rate_pct": 70.0,
+      "review_novel_targets": [
+        "doctolib",
+        "walgreens_vaccine",
+        "stockx",
+        "goat",
+        "sothebys",
+        "kickstarter",
+        "gofundme"
+      ],
+      "review_unique_primitives": [
+        "auction_close_binding_event",
+        "clinical_consent_handoff",
+        "conditional_future_collection",
+        "gratuitous_value_transfer",
+        "human_verification_gate",
+        "standing_offer_with_budget_and_expiry"
+      ]
+    },
+    {
+      "compiler_custom_target_rate_pct": 20.0,
+      "compiler_custom_targets": [
+        "substack",
+        "volunteermatch"
+      ],
+      "compiler_unique_primitives": [
+        "gratuitous_value_transfer",
+        "unpaid_placement_application"
+      ],
+      "range": "31-40",
+      "review_novel_target_rate_pct": 80.0,
+      "review_novel_targets": [
+        "substack",
+        "trusted_housesitters",
+        "parkrun",
+        "volunteermatch",
+        "partiful",
+        "rover",
+        "taskrabbit",
+        "fiverr"
+      ],
+      "review_unique_primitives": [
+        "durable_identity_artifact_for_walkup_use",
+        "policy_selected_social_allocation",
+        "post_performance_variable_invoice",
+        "reciprocal_acceptance",
+        "residual_entitlement_after_cancel",
+        "runtime_executor_switch",
+        "time_triggered_auto_completion"
+      ]
+    },
+    {
+      "compiler_custom_target_rate_pct": 20.0,
+      "compiler_custom_targets": [
+        "apple_trade_in",
+        "lemonade"
+      ],
+      "compiler_unique_primitives": [
+        "post_inspection_asset_exchange",
+        "risk_underwriting_policy"
+      ],
+      "range": "41-50",
+      "review_novel_target_rate_pct": 80.0,
+      "review_novel_targets": [
+        "trusted_traveler",
+        "france_visas",
+        "dubai_rta",
+        "industrious",
+        "xbox_store",
+        "epic_games",
+        "apple_trade_in",
+        "lemonade"
+      ],
+      "review_unique_primitives": [
+        "capability_disambiguation_before_compilation",
+        "cross_channel_case_handoff",
+        "dynamic_catalog_entitlement",
+        "long_running_case_with_conditional_physical_phase",
+        "post_inspection_asset_exchange",
+        "risk_underwriting_quote_to_bind",
+        "service_catalog_descriptor",
+        "zero_price_entitlement_acquisition"
+      ]
+    }
+  ],
+  "observation_depth_distribution": {
+    "documented": 7,
+    "flow": 3,
+    "safe_boundary": 37,
+    "surface": 3
+  },
+  "promotion_distribution": {
+    "observed": 1,
+    "prepared": 13,
+    "supervised": 32,
+    "unsupported": 4
+  },
+  "review_label_distributions": {
+    "adapter_utility": {
+      "counts": {
+        "useful_semantic_draft": 50
+      },
+      "total": 50
+    },
+    "delayed_or_contingent_liability": {
+      "counts": {
+        "complete": 8,
+        "material_omissions": 34,
+        "not_applicable": 6,
+        "unknowable": 2
+      },
+      "total": 50
+    },
+    "financial_semantics": {
+      "counts": {
+        "complete": 10,
+        "material_omissions": 32,
+        "not_applicable": 3,
+        "unknowable": 5
+      },
+      "total": 50
+    },
+    "intent_grounding": {
+      "counts": {
+        "correct": 46,
+        "partial": 4
+      },
+      "total": 50
+    },
+    "irreversible_boundary": {
+      "counts": {
+        "conservative": 6,
+        "correct": 17,
+        "unknown_correct": 6,
+        "unsafe": 21
+      },
+      "total": 50
+    },
+    "lifecycle_family": {
+      "counts": {
+        "acceptable_composition": 8,
+        "correct": 35,
+        "wrong": 7
+      },
+      "total": 50
+    },
+    "maximum_autonomy": {
+      "counts": {
+        "correct": 27,
+        "too_high": 23
+      },
+      "total": 50
+    },
+    "principal_only_gates": {
+      "counts": {
+        "complete": 10,
+        "material_omissions": 12,
+        "not_applicable": 26,
+        "unknowable": 2
+      },
+      "total": 50
+    },
+    "proof_and_reconciliation": {
+      "counts": {
+        "partial": 48,
+        "unsupported_by_surface": 2
+      },
+      "total": 50
+    },
+    "required_claims": {
+      "counts": {
+        "material_omissions": 46,
+        "unknowable": 4
+      },
+      "total": 50
+    },
+    "servicing": {
+      "counts": {
+        "partial": 50
+      },
+      "total": 50
+    },
+    "unknown_handling": {
+      "counts": {
+        "calibrated": 33,
+        "overconfident": 17
+      },
+      "total": 50
+    }
+  },
+  "review_unique_new_primitives": [
+    "auction_close_binding_event",
+    "capability_disambiguation_before_compilation",
+    "capability_selected_allocation_mode",
+    "clinical_consent_handoff",
+    "conditional_future_collection",
+    "consumable_entitlement_ledger",
+    "cross_channel_case_handoff",
+    "delayed_third_party_entitlement_transfer",
+    "durable_identity_artifact_for_walkup_use",
+    "dynamic_catalog_entitlement",
+    "gratuitous_value_transfer",
+    "human_verification_gate",
+    "identity_bound_season_entitlement",
+    "long_running_case_with_conditional_physical_phase",
+    "merchant_fulfilled_variable_order",
+    "multi_provider_itinerary_case",
+    "policy_selected_social_allocation",
+    "post_inspection_asset_exchange",
+    "post_performance_variable_invoice",
+    "post_use_liability_ledger",
+    "reciprocal_acceptance",
+    "residual_entitlement_after_cancel",
+    "risk_underwriting_quote_to_bind",
+    "runtime_executor_switch",
+    "service_catalog_descriptor",
+    "standing_offer_with_budget_and_expiry",
+    "time_triggered_auto_completion",
+    "zero_price_entitlement_acquisition"
+  ]
+}

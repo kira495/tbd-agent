@@ -1,0 +1,32 @@
+{
+  "site_id": "timeleft",
+  "final_url": "https://app.timeleft.com/auth/onboarding-flow/onboarding-custom?stepId=age-group",
+  "page_title": "Timeleft",
+  "live_status": "live_profile_matched_social_booking",
+  "depth": "commit_ready",
+  "account_requirement": "account and onboarding questionnaire required",
+  "account_entrypoint": "Create account / app onboarding",
+  "auth_methods": ["Timeleft_account", "mobile_or_web_app"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "no",
+  "payment_methods": ["booking_payment_not_inspected", "food_and_drinks_paid_separately_at_venue"],
+  "pricing_behavior": "booking covers matching/logistics while meal or drink spend remains a separate open-ended venue payment",
+  "inventory_hold": "booked spot reserves matched group capacity",
+  "irreversible_boundary": "booking a dinner, drinks or run creates a social and schedule commitment before venue spend",
+  "human_gates": ["age_group", "personality_profile", "city", "language_fluency", "availability", "dietary_restrictions", "booking_payment", "location_revealed_later"],
+  "automation_signals": ["age_group_onboarding", "personality_quiz", "age_personality_language_matching", "city_and_day_selection", "dietary_capture", "late_venue_and_group_reveal"],
+  "terms_signals": ["Terms_and_Conditions", "Privacy_Policy", "venue_menu_remains_user_responsibility"],
+  "post_purchase": ["confirmation_email", "late_location_reveal", "group_assignment", "attendance", "venue_payment", "support_for_dietary_mismatch"],
+  "underlying_stack": ["Timeleft_identity", "Expo_web_or_mobile_app", "matching_engine", "restaurant_booking_network", "email_notifications"],
+  "autonomy_ceiling": "match_and_book_only_with_explicit_social_profile_schedule_dietary_and_open_venue_spend_constraints",
+  "preflight_opportunities": ["age_group", "personality_answers", "city", "activity_type", "day", "language", "dietary_restrictions", "travel_radius", "venue_budget", "late_reveal_acceptance", "cancellation_policy"],
+  "required_brokers": ["social_profile_and_consent_vault", "matching_profile_provenance", "calendar_broker", "social_booking_broker", "late_reveal_state_manager", "venue_spend_policy", "attendance_ledger"],
+  "observed_facts": ["Timeleft offers matched dinners, drinks and runs and says users choose city, language and availability.", "Groups are mixed using age range, personality and language.", "Onboarding began by asking age group.", "Venue and group are revealed shortly before the event.", "Food and drinks are paid separately at the venue and dietary restrictions are considered but not guaranteed."],
+  "inferences": ["A booking approval cannot imply unlimited venue spend.", "The matching profile contains sensitive preference data whose provenance and user control matter.", "Late venue reveal requires an escape path if accessibility, distance or menu constraints fail."],
+  "unknowns": ["full onboarding fields", "booking price", "payment method", "verification", "cancellation and no-show rules"],
+  "notes": "Inspected public product details and live onboarding through the age-group step; no profile or booking was created.",
+  "evidence": [
+    {"stage": "product", "method": "live_browser", "source_url": "https://timeleft.com/", "claim": "Matching uses age, personality and language, while venue/group reveal and food/drink payment occur later."},
+    {"stage": "onboarding", "method": "live_browser", "source_url": "https://app.timeleft.com/auth/onboarding-flow/onboarding-custom?stepId=age-group", "claim": "Live onboarding begins with age-group data before account completion."}
+  ]
+}

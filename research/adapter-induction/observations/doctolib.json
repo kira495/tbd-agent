@@ -1,0 +1,42 @@
+{
+  "observation_version": "1.0",
+  "target_id": "doctolib",
+  "observed_at": "2026-08-17T14:45:00Z",
+  "requested_url": "https://www.doctolib.fr/",
+  "final_url": "https://www.doctolib.fr/",
+  "page_title": "Just a moment...",
+  "access_status": "blocked",
+  "depth": "safe_boundary",
+  "intent": "Book a doctor appointment",
+  "region": "france",
+  "visible_text": [
+    "The live site required human verification and advised disabling VPN or updating the browser; the challenge was not bypassed.",
+    "Official patient guidance supports search by practitioner, specialty, or facility, then appointment for self or a relative, specialty, location, in-person or video mode, reason, practitioner, date, and instructions.",
+    "Selecting a slot creates a 15-minute temporary reservation before confirmation.",
+    "Some facilities expose a request that the provider can confirm or refuse rather than an immediately confirmed appointment.",
+    "A practitioner may restrict online booking to existing patients or require referral, identity, social-security, or bank details, especially for video consultation.",
+    "Preparation can require health and administrative questionnaires plus identity, insurance, referral, and medical documents.",
+    "Cancellation deadlines are practitioner-defined and can force a phone call after the online deadline."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["practitioner or specialty", "facility and location", "consultation mode", "reason", "self or relative", "new or existing patient", "date and time", "instructions", "patient identity", "social security", "payment details", "questionnaires", "documents"],
+  "facts": [
+    {"kind": "access", "claim": "The public site presented a human-verification challenge; no challenge interaction or bypass occurred.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Practitioner, specialty, location, mode, reason, patient relationship, and date determine slot and workflow.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "hold", "claim": "Slot selection creates a temporary 15-minute hold that expires if the appointment is not confirmed.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "The workflow distinguishes an immediate confirmation from a provider-review request that may later be accepted or refused.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "principal_gate", "claim": "Existing-patient status, referral source, identity, contact, social-security, bank, and relative-patient data can gate confirmation.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "privacy", "claim": "Pre-appointment preparation may transmit health questionnaires, administrative data, identity, insurance, and medical documents to the provider or facility.", "confidence": "observed", "evidence_index": 4},
+    {"kind": "servicing", "claim": "Cancellation capability depends on practitioner settings and deadline; after cutoff, only the clinic may act.", "confidence": "observed", "evidence_index": 4},
+    {"kind": "proof", "claim": "Proof must distinguish slot hold, request pending, confirmed appointment, preparation status, reminder delivery, and cancellation state.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["live search surface", "selected practitioner", "medical suitability", "new-patient policy", "account creation and verification", "exact patient fields", "video payment amount", "insurance handling", "required documents", "request acceptance latency", "cancellation consequence"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.doctolib.fr/", "claim": "The site requested human verification and no bypass was attempted."},
+    {"stage": "booking", "method": "official_documentation", "source_url": "https://doctolibpatient.zendesk.com/hc/fr/articles/360025316194-Prendre-rendez-vous-sur-Doctolib", "claim": "Official patient help defines search, patient, mode, reason, practitioner, instructions, slot, 15-minute hold, and confirmation."},
+    {"stage": "request", "method": "official_documentation", "source_url": "https://doctolibpatient.zendesk.com/hc/fr/articles/6810277992476-Envoyer-une-demande-de-rendez-vous-%C3%A0-mon-%C3%A9tablissement-de-sant%C3%A9", "claim": "Official help distinguishes a provider-reviewed appointment request from confirmation."},
+    {"stage": "preparation", "method": "official_documentation", "source_url": "https://doctolibpatient.zendesk.com/hc/fr/articles/5195766729500-Pr%C3%A9parer-mon-prochain-rendez-vous-avec-mon-soignant", "claim": "Official help defines provider-required health, administrative, and document preparation."},
+    {"stage": "servicing", "method": "official_documentation", "source_url": "https://doctolibpatient.zendesk.com/hc/fr/articles/360025313014-Annuler-mon-rendez-vous", "claim": "Official help defines practitioner-specific online cancellation windows and phone fallback."}
+  ],
+  "notes": "This is a strong case for a human-verification handoff and PHI-scoped vault release. The agent must never infer medical answers or consent for the patient."
+}

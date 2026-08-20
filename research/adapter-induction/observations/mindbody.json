@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "mindbody",
+  "observed_at": "2026-08-17T13:26:00Z",
+  "requested_url": "https://www.mindbodyonline.com/explore/",
+  "final_url": "https://www.mindbodyonline.com/explore/",
+  "page_title": "Book Fitness & Wellness Near You | Mindbody",
+  "access_status": "partial",
+  "depth": "documented",
+  "intent": "Book a local fitness or wellness class",
+  "region": "global",
+  "visible_text": [
+    "The live browser returned the current page title but no readable page body or controls.",
+    "The official public page describes search by activity and location across fitness, wellness, salons, and spas.",
+    "Official public search pages expose Log In, Sign Up, Book Virtual, categories, and local or global virtual classes.",
+    "Virtual class pages state that displayed class times are in GMT.",
+    "The consumer surface strongly promotes the Mindbody app for search and booking."
+  ],
+  "visible_controls": [
+    {"label": "Search for anything", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Location", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Log In", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign Up", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "BOOK VIRTUAL", "kind": "button", "href": null, "observed_effect": "possible_hold"}
+  ],
+  "visible_fields": ["activity or service", "address city state or zip", "class time", "provider"],
+  "facts": [
+    {"kind": "channel", "claim": "The live DOM was unavailable while official public pages and search indexing showed an app-oriented consumer flow.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Class and appointment selection is provider-, location-, and time-specific.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "account", "claim": "Official public search surfaces expose Log In and Sign Up before Book Virtual.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "terms", "claim": "Virtual class times are displayed in GMT and require timezone normalization for the user's intent.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "The exact provider-specific reservation and payment boundary was not visible.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["venue or class inventory", "account requirement for every provider", "provider-specific price and package entitlement", "payment timing", "waitlist", "cancellation and no-show terms", "booking proof and check-in"],
+  "evidence": [
+    {"stage": "live_entry", "method": "live_browser", "source_url": "https://www.mindbodyonline.com/explore/", "claim": "The route loaded a title but exposed no readable transactional DOM in the observed browser session."},
+    {"stage": "official_public_surface", "method": "official_web", "source_url": "https://www.mindbodyonline.com/explore/fitness/search/classes-online?classes=all&location=Hoffman+Estates%2C+IL%2C+US", "claim": "Official pages expose search, location, login/signup, Book Virtual, app routing, and GMT virtual-class timing."}
+  ],
+  "notes": "No search, signup, provider, or Book Virtual control was activated. The documented evidence is first-party and labeled separately from the empty live DOM."
+}

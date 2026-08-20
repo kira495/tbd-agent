@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "xbox_store",
+  "observed_at": "2026-08-17T17:50:00Z",
+  "requested_url": "https://www.xbox.com/en-IN/",
+  "final_url": "https://www.xbox.com/en-IN/",
+  "page_title": "Xbox Official Site: Consoles, Games, and Community | Xbox",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Buy a digital game or recurring game subscription",
+  "region": "digital_goods",
+  "visible_text": [
+    "The live India storefront exposes Microsoft account, cart, regional locale, games, Game Pass, deals, Get it now, pre-order, devices, and sign-in.",
+    "A one-time game transaction creates an account-bound digital license, while Game Pass grants time-limited access to a changing catalog.",
+    "Game Pass plan, platform, region, device, and catalog membership determine whether a title is currently usable.",
+    "Game Pass recurring billing is on by default and continues at the current regular price until cancelled before the next billing date.",
+    "Subscription access ends if the plan expires or the game leaves the catalog; owning a separate license is a different entitlement.",
+    "Digital-game and subscription refunds have different eligibility and may require a signed-in request rather than an automatic reversal."
+  ],
+  "visible_controls": [
+    {"label": "Games", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Game Pass", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Cart", "kind": "link", "href": "https://www.xbox.com/en-IN/cart", "observed_effect": "navigation"},
+    {"label": "Sign in", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Get it now", "kind": "link", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Pre-order now", "kind": "link", "href": null, "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["Microsoft account", "region", "game or subscription", "edition", "platform", "device compatibility", "plan", "promotion", "price and tax", "payment", "recurring billing", "catalog status", "preorder release"],
+  "facts": [
+    {"kind": "allocation", "claim": "A digital-game purchase allocates a named edition, platform compatibility, region, account-bound license, price, and release state.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "commitment", "claim": "Game Pass authorizes recurring payments until cancelled, while a game purchase or preorder is a separate one-time license transaction.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "Game Pass title access is conditional on active subscription, plan, platform, region, device, and the title remaining in a dynamic catalog.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "account", "claim": "Game and subscription licenses are associated with the Microsoft account and must be used under its digital-goods rules.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "servicing", "claim": "Turn off recurring billing, cancel, request subscription refund, request digital-game refund, manage payment, install, and track preorder are separate operations.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "liability", "claim": "A catalog title can become unavailable without cancellation because catalog membership varies over time; that is not equivalent to revoking an owned license.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "proof", "claim": "Order receipt, owned-license entitlement, preorder state, active subscription, recurring-billing setting, installed state, and catalog availability are distinct proofs.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["game or subscription", "edition", "account", "India billing eligibility", "platform and device", "plan", "catalog status", "price and tax", "payment", "promotion eligibility", "recurring billing", "preorder release", "refund eligibility"],
+  "evidence": [
+    {"stage": "regional_discovery", "method": "live_browser", "source_url": "https://www.xbox.com/en-IN/", "claim": "The live regional root exposed account, cart, games, subscriptions, deals, product purchase, preorder, device, and India locale surfaces."},
+    {"stage": "subscription", "method": "official_web", "source_url": "https://www.xbox.com/en-IN/xbox-game-pass", "claim": "Official Xbox guidance defines plans, INR pricing, promotion, automatic recurrence, cancellation, catalog and regional variability, title exit, and limited refund rights."},
+    {"stage": "license_rules", "method": "official_web", "source_url": "https://support.microsoft.com/en-US/Windows/Apps/usage-rules-for-digital-goods-rules", "claim": "Official Microsoft rules define Microsoft-account association, user licenses, concurrency, platform and subscription dependencies, and catalog removal effects."},
+    {"stage": "refunds", "method": "official_web", "source_url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/get-a-refund-for-apps-and-games-purchased-from-microsoft-store", "claim": "Official Microsoft support distinguishes request-based digital game refunds from subscription and other digital-goods policies."}
+  ],
+  "notes": "No account, cart, license, preorder, subscription, recurring payment, or refund was touched. The adapter must distinguish owned licenses from temporary catalog entitlements and model catalog removal as an external state change."
+}

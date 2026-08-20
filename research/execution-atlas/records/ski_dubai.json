@@ -1,0 +1,40 @@
+{
+  "site_id": "ski_dubai",
+  "final_url": "https://www.skidxb.com/en-ae/ski-dubai/booking/personal-details",
+  "page_title": "Personal Details",
+  "live_status": "live",
+  "depth": "commit_ready",
+  "account_requirement": "required before payment",
+  "account_entrypoint": "A signed-out user can configure and temporarily reserve tickets, but Continue to payment responds that sign-in is required and offers Create account or Sign in.",
+  "auth_methods": ["Ski_Dubai_account", "specific_login_methods_not_traced"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "no; payment continuation explicitly required sign-in",
+  "payment_methods": ["Apple_Pay_icon", "Visa", "Mastercard", "American_Express", "installment_methods_including_Tabby_signal", "other_icons_unidentified"],
+  "pricing_behavior": "Package total is shown VAT-inclusive; tested Summer Pass was AED 335 with AED 15.95 VAT at five percent included. Product page also showed a four-person family pass at AED 1,000.",
+  "inventory_hold": "yes; after adding the configured ticket, the page displayed a time-bounded Tickets reserved until message",
+  "irreversible_boundary": "payment submission after account authentication; not reached",
+  "human_gates": ["mandatory_account_sign_in", "age_and_skill_eligibility", "possible_waiver", "payment_authorization"],
+  "automation_signals": ["client-rendered product pages need several seconds before content appears", "semantic product and configuration controls", "Tabby checkout script", "timed hold disclosed after Add tickets", "provider defaults date and one adult"],
+  "terms_signals": ["ages two to thirteen require an accompanying adult with a valid ticket", "slope option requires experienced skiers or snowboarders age three plus", "ski lesson age three plus", "snowboard lesson age eight plus", "terms and health-and-safety links"],
+  "post_purchase": ["account stores gear sizes", "account can track ski-school progress", "online guest waivers", "snow itinerary", "ticket management"],
+  "underlying_stack": ["Ski Dubai client-rendered booking flow", "Tabby promotional checkout integration", "first-party account"],
+  "autonomy_ceiling": "configure_and_create_timed_hold_then_account_handoff",
+  "preflight_opportunities": ["package", "date", "adult_and_child_counts", "age_for_each_guest", "skill_level", "included_activity_choice", "add_ons", "maximum_VAT_inclusive_total", "verified_account", "gear_sizes", "waiver_authority", "installment_preference"],
+  "required_brokers": ["profile_and_eligibility", "account_broker", "waiver_broker", "timed_inventory_coordinator", "payment_broker", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": [
+    "The Summer Pass was AED 335 per person and included a choice among slope, zipline, penguin or lesson activities.",
+    "The booking flow defaulted to the current date and one adult before the user made explicit choices.",
+    "Adding a configured ticket produced a timed reservation and exposed the VAT-inclusive total.",
+    "The personal-details step offered account creation and sign-in but no guest fields.",
+    "Continue to payment produced an explicit sign-in-required message.",
+    "The temporary package was removed after inspection to release the research hold."
+  ],
+  "inferences": ["Account readiness must be checked before creating the hold even though the site delays the login gate until after inventory reservation.", "Age, adult-accompaniment, skill and waiver facts should be preflighted before inventory is touched."],
+  "unknowns": ["registration fields", "login verification", "hold duration in minutes", "payment-field provider", "3DS", "refundability", "waiver signing mechanics"],
+  "notes": "A temporary ticket hold was created only to observe the execution boundary and then explicitly removed. No account, personal details or payment data were supplied.",
+  "evidence": [
+    {"stage": "product", "method": "live_browser", "source_url": "https://www.skidxb.com/en-ae/ski-dubai/passes-packages/summer-passes", "claim": "Product page exposes package prices, inclusions and age constraints."},
+    {"stage": "configuration_and_hold", "method": "live_browser", "source_url": "https://www.skidxb.com/en-ae/ski-dubai/booking/add-ons", "claim": "Adding a selected activity created a visible timed ticket reservation and exposed the VAT-inclusive total and payment-method signals."},
+    {"stage": "authentication", "method": "live_browser", "source_url": "https://www.skidxb.com/en-ae/ski-dubai/booking/personal-details", "claim": "Payment continuation explicitly required sign-in; no guest checkout fields were offered."}
+  ]
+}

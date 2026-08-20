@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "deliveroo",
+  "observed_at": "2026-08-17T14:30:00Z",
+  "requested_url": "https://deliveroo.co.uk/",
+  "final_url": "https://deliveroo.co.uk/",
+  "page_title": "Deliveroo - Food, Groceries, Pharmacy, Gifts & More. Delivered In A Tap.",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Order food for delivery",
+  "region": "united_kingdom",
+  "visible_text": [
+    "The live root requires a UK postcode or current location before revealing restaurants, shops, delivery coverage, or inventory.",
+    "Food, groceries, pharmacy, gifts, pickup, subscriptions, gift cards, and restaurant reservations coexist but are distinct capabilities.",
+    "A customer account is part of the ordering terms and recent saved addresses require login.",
+    "Checkout total can include items, delivery or extended-delivery fee, service fee, small-order fee, taxes, and tip; pricing may be dynamic.",
+    "Cancellation is free only before made-to-order preparation starts; after the Started Order boundary the item total and possibly delivery remain due.",
+    "Age-restricted items require delivery-time verification, and failure to provide handover access or code can be a charged failed delivery.",
+    "Allergen safety cannot be inferred by the platform; the customer may need to contact the partner before ordering."
+  ],
+  "visible_controls": [
+    {"label": "Enter a postcode to see what we deliver", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Use current location", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Search", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Basket", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign up or log in", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Continue without accepting cookies", "kind": "button", "href": null, "observed_effect": "none"}
+  ],
+  "visible_fields": ["delivery postcode", "delivery address", "partner", "items and modifiers", "allergy instructions", "delivery or pickup", "delivery window", "handover instructions", "payment", "tip"],
+  "facts": [
+    {"kind": "allocation", "claim": "Postcode and exact address resolve partner coverage, inventory, fees, and delivery eligibility.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "party", "claim": "The partner supplies the items while Deliveroo accepts payment as agent and delivery may be performed by Deliveroo or the partner.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "The final checkout total composes items with dynamic delivery, service, small-order, tax, and optional tip components.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Order confirmation authorizes payment, while food preparation creates a later irreversible cancellation boundary.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Age-restricted delivery can require in-person proof, and an account plus reachable contact and handover access are operational requirements.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "liability", "claim": "Customer-caused failed delivery or cancellation after preparation can remain fully chargeable.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "safety", "claim": "Allergen suitability is an unresolved high-risk fact that may require direct partner confirmation, not agent inference.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Completion requires partner acceptance, confirmed order, payment state, preparation and rider state, delivered items, and final receipt reconciliation.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["delivery address", "partner and menu", "item availability", "modifiers", "allergens", "fees and minimum", "account state", "payment methods", "age verification", "partner acceptance", "replacement policy for grocery items", "delivery handover", "final receipt"],
+  "evidence": [
+    {"stage": "coverage", "method": "live_browser", "source_url": "https://deliveroo.co.uk/", "claim": "The live UK root exposed postcode/current-location gating, search, basket, login, and multiple product families."},
+    {"stage": "terms", "method": "official_documentation", "source_url": "https://deliveroo.co.uk/legal", "claim": "Current official terms define partner roles, dynamic checkout composition, payment authority, preparation boundary, cancellation, failed delivery, age restrictions, allergens, and post-delivery tip."}
+  ],
+  "notes": "No postcode, location permission, account, basket, or order was used. Preparation start is a merchant-generated external state transition that must be monitored after approval."
+}

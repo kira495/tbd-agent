@@ -1,0 +1,421 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "industrious.subscription_trial.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.workspace_product",
+        "provider_field": "workspace product",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.team_size",
+        "provider_field": "team size",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "date and time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.duration",
+        "provider_field": "duration",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "room capacity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.amenities",
+        "provider_field": "amenities",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.membership",
+        "provider_field": "membership",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.contact_details",
+        "provider_field": "contact details",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.invitees",
+        "provider_field": "invitees",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_payment",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "subscription_trial",
+      "required_constraints": [],
+      "subject_type": "workspace"
+    },
+    "ir_digest": "sha256:52c95a644984f381fe2c2eac276b89972a5ba0586defe9baf3683ad194bb2c38",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Inquiry sent, tour scheduled, reservation confirmed, access credential, check-in, membership contract, and invoice are separate proofs."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.industriousoffice.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.industriousoffice.com/",
+        "https://www.industriousoffice.com/"
+      ],
+      "region": "workspace"
+    },
+    "servicing": [
+      "cancel",
+      "check_in"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Coworking & Private Office Space | Industrious",
+          "url:https://www.industriousoffice.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Workspaces",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Locations",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Join Now",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Reserve Now",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Login",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_5"
+      }
+    ],
+    "unknowns": [
+      "access method",
+      "availability",
+      "cancellation rules",
+      "capacity",
+      "date and duration",
+      "invitees",
+      "liability acceptance",
+      "location",
+      "membership credit",
+      "price and tax",
+      "room or membership",
+      "team size",
+      "workspace or tour intent"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:7729e50193f05b92143705c1859d58d640ad4fe667a545432405d6773d2b8cff",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "industrious.subscription_trial.web.v1",
+      "observed_at": "2026-08-17T17:36:00Z",
+      "operation": "subscription_trial",
+      "provider": "Industrious",
+      "region": "workspace",
+      "source_url": "https://www.industriousoffice.com/"
+    },
+    "commitment": {
+      "binding_event": "trial or subscription activation and scheduled renewal",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "recurring"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "credit",
+        "damage",
+        "recurring_charge",
+        "tax"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a tour or obtain workspace"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "subscription_trial",
+      "composed_with": [
+        "allocation:finite",
+        "entitlement_or_booking_overlay"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "scheduled",
+          "kind": "scheduled_liability",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize_subscription",
+          "operation": "authorize_recurring_charge",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "activate",
+          "operation": "activate_trial_or_subscription",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "scheduled",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "provider",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "scheduled",
+          "id": "verify_entitlement",
+          "operation": "verify_entitlement_and_schedule",
+          "reversibility": "conditional",
+          "side_effect": false,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Inquiry sent, tour scheduled, reservation confirmed, access credential, check-in, membership contract, and invoice are separate proofs."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "check_in"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a tour or obtain workspace",
+      "fulfillment": "attendance",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "workspace"
+    },
+    "unknowns": [
+      "access method",
+      "availability",
+      "cancellation rules",
+      "capacity",
+      "date and duration",
+      "invitees",
+      "liability acceptance",
+      "location",
+      "membership credit",
+      "price and tax",
+      "room or membership",
+      "team size",
+      "workspace or tour intent"
+    ]
+  },
+  "target_id": "industrious"
+}

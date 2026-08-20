@@ -1,0 +1,51 @@
+index	id	name	url	intent	category
+1	ticket_tailor	Ticket Tailor	https://www.tickettailor.com/	Buy or register for a ticket to a listed event	events
+2	dice	DICE	https://dice.fm/	Buy a ticket to a music event	events
+3	fever	Fever	https://feverup.com/	Book a timed local experience	events
+4	stubhub	StubHub	https://www.stubhub.com/	Buy a resale event ticket	events
+5	recreation_gov	Recreation.gov	https://www.recreation.gov/	Reserve a campsite or obtain a limited permit	outdoors
+6	classpass	ClassPass	https://classpass.com/	Book a fitness class using a membership or credits	fitness
+7	mindbody	Mindbody	https://www.mindbodyonline.com/explore/	Book a local fitness or wellness class	fitness
+8	epic_pass	Epic Pass	https://www.epicpass.com/	Buy a ski pass and understand protection or refund conditions	snow_sports
+9	klook	Klook	https://www.klook.com/	Book a local activity or attraction	travel_activity
+10	viator	Viator	https://www.viator.com/	Book a guided tour or activity	travel_activity
+11	delta	Delta Air Lines	https://www.delta.com/	Book a flight	travel
+12	jal	Japan Airlines	https://www.jal.co.jp/jp/en/	Book an international flight	travel
+13	omio	Omio	https://www.omio.com/	Book multimodal transport	travel
+14	hostelworld	Hostelworld	https://www.hostelworld.com/	Reserve a hostel stay	travel
+15	turo	Turo	https://turo.com/	Rent a peer-listed car	mobility
+16	hertz	Hertz	https://www.hertz.com/	Rent a car	mobility
+17	thefork	TheFork	https://www.thefork.com/	Reserve a restaurant table	dining
+18	chope	Chope	https://www.chope.co/	Reserve a restaurant table	dining
+19	deliveroo	Deliveroo	https://deliveroo.co.uk/	Order food for delivery	delivery
+20	instacart	Instacart	https://www.instacart.com/	Order groceries with substitutions and delivery	delivery
+21	cvs_minuteclinic	CVS MinuteClinic	https://www.cvs.com/minuteclinic/	Book a clinic appointment	health
+22	doctolib	Doctolib	https://www.doctolib.fr/	Book a doctor appointment	health
+23	walgreens_vaccine	Walgreens Vaccination	https://www.walgreens.com/topic/pharmacy/scheduler.jsp	Book a vaccination appointment	health
+24	etsy	Etsy	https://www.etsy.com/	Buy a marketplace item from an independent seller	retail
+25	stockx	StockX	https://stockx.com/	Place a bid or buy an authenticated collectible	collectibles
+26	goat	GOAT	https://www.goat.com/	Buy authenticated sneakers or collectibles	collectibles
+27	discogs	Discogs	https://www.discogs.com/	Buy a collectible record from a marketplace seller	collectibles
+28	sothebys	Sotheby's	https://www.sothebys.com/	Register and bid in an auction	collectibles
+29	kickstarter	Kickstarter	https://www.kickstarter.com/	Pledge to a conditionally funded project for a reward	funding
+30	gofundme	GoFundMe	https://www.gofundme.com/	Make a one-time or recurring donation	funding
+31	patreon	Patreon	https://www.patreon.com/	Join a creator membership	creator_subscription
+32	substack	Substack	https://substack.com/	Subscribe to a free or paid publication	creator_subscription
+33	alltrails	AllTrails	https://www.alltrails.com/	Start a trail subscription and save trail activity	outdoors
+34	trusted_housesitters	TrustedHousesitters	https://www.trustedhousesitters.com/	Join and apply for a house or pet sit	community_marketplace
+35	parkrun	parkrun	https://www.parkrun.com/	Register once and participate in recurring free runs	community_fitness
+36	volunteermatch	VolunteerMatch	https://www.volunteermatch.org/	Express interest in a volunteer opportunity	community
+37	partiful	Partiful	https://partiful.com/	RSVP to an event and manage guest visibility	community
+38	rover	Rover	https://www.rover.com/	Request and book a pet-care provider	services_marketplace
+39	taskrabbit	TaskRabbit	https://www.taskrabbit.com/	Book a local tasker for an hourly service	services_marketplace
+40	fiverr	Fiverr	https://www.fiverr.com/	Order a scoped freelance service	services_marketplace
+41	esta	Official ESTA	https://esta.cbp.dhs.gov/	Submit an ESTA travel authorization application	government
+42	trusted_traveler	Trusted Traveler Programs	https://ttp.cbp.dhs.gov/	Apply for Global Entry or another trusted traveler program	government
+43	france_visas	France-Visas	https://france-visas.gouv.fr/en/	Apply for a visa to travel to France	government
+44	dubai_rta	Dubai RTA	https://www.rta.ae/	Complete a driver or vehicle service	government
+45	industrious	Industrious	https://www.industriousoffice.com/	Book a tour or obtain workspace	workspace
+46	pluralsight	Pluralsight	https://www.pluralsight.com/	Start a learning subscription or trial	education
+47	xbox_store	Xbox Store	https://www.xbox.com/en-IN/	Buy a digital game or recurring game subscription	digital_goods
+48	epic_games	Epic Games Store	https://store.epicgames.com/en-US/	Acquire a paid or free digital game license	digital_goods
+49	apple_trade_in	Apple Trade In	https://www.apple.com/shop/trade-in	Trade in a device for credit or recycling	trade_in
+50	lemonade	Lemonade	https://www.lemonade.com/	Obtain a quote and buy an insurance policy	insurance

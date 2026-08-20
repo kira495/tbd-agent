@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "taskrabbit",
+  "observed_at": "2026-08-17T16:45:00Z",
+  "requested_url": "https://www.taskrabbit.com/",
+  "final_url": "https://www.taskrabbit.com/",
+  "page_title": "Taskrabbit: Same Day Handyman, Moving & Mounting Services",
+  "access_status": "partial",
+  "depth": "documented",
+  "intent": "Book a local tasker for an hourly service",
+  "region": "services_marketplace",
+  "visible_text": [
+    "The live browser received the public title but no meaningful body or interactive controls.",
+    "A client selects category, task address, provider profile, date, time, task details, payment method, promo, and optional recurring frequency.",
+    "Confirm and chat sends the booking context, but the task is scheduled only when the Tasker schedules it within the booking window or agreed time.",
+    "Clients cannot contact a Tasker before hiring; chat and calling become available after selection and before work begins.",
+    "The final invoice can include hours, provider expenses, tip, Service fee, and Trust & Support fee, with regional presentation differences.",
+    "The client is charged after task completion rather than at initial task selection, and provider expenses can make the final amount variable."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["category", "task address", "provider", "date", "time", "hourly rate", "task details", "supplies", "budget limits", "payment method", "recurrence", "actual hours", "expenses", "fees", "tip"],
+  "facts": [
+    {"kind": "allocation", "claim": "The client selects an available provider and requested slot, but the task is not scheduled until the Tasker schedules it.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Provider scheduling creates the task commitment and legally relevant service agreement; client selection alone is a request context.", "confidence": "documented", "evidence_index": 4},
+    {"kind": "channel", "claim": "Chat is gated until after hiring, then carries scope, timing, hazards, supplies, and other terms that can alter the service agreement.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "price", "claim": "Final price is variable because actual time, expenses, service fees, support fees, tips, recurrence, and region can differ from the discovery estimate.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "payment", "claim": "A payment method is selected at booking but ordinary charges are invoiced after task completion.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "party", "claim": "Tasker is an independent provider and TaskRabbit is not the performing party to the service agreement.", "confidence": "documented", "evidence_index": 4},
+    {"kind": "proof", "claim": "Requested slot, provider-scheduled state, chat agreement, completed hours and expenses, final invoice, charge, and dispute are distinct evidence stages.", "confidence": "inferred", "evidence_index": 4}
+  ],
+  "unknowns": ["task category", "address", "provider", "requested time", "provider scheduling", "scope", "supplies", "hourly minimum", "actual hours", "expenses", "fees", "payment validity", "tip", "cancellation terms"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.taskrabbit.com/", "claim": "The live observer received the public title but no useful DOM, so transaction claims were grounded in official support."},
+    {"stage": "booking", "method": "official_web", "source_url": "https://support.taskrabbit.com/hc/en-us/articles/46260422073755-How-Do-I-Hire-a-Tasker", "claim": "Official help defines category, address, provider, slot, task detail, payment review, Confirm and chat, and provider-side scheduling."},
+    {"stage": "communication", "method": "official_web", "source_url": "https://support.taskrabbit.com/hc/en-us/articles/46260467196059-Can-I-Contact-a-Tasker-Before-Booking-a-Task", "claim": "Official help defines the pre-hire contact gate and post-hire chat or call."},
+    {"stage": "invoice", "method": "official_web", "source_url": "https://support.taskrabbit.com/hc/en-gb/articles/46260407116955-I-d-Like-To-Understand-The-Fees-On-My-Task-s-Invoice", "claim": "Official help defines Service fee, Trust & Support fee, expense treatment, tip treatment, and regional display differences."},
+    {"stage": "agreement", "method": "official_web", "source_url": "https://support.taskrabbit.com/hc/en-us/articles/46260465608603-Taskrabbit-Global-Terms-of-Service", "claim": "Official terms define provider scheduling, chat-negotiated scope, the client-provider service agreement, platform role, payment channel, and agent authority."}
+  ],
+  "notes": "No account, Tasker, slot, chat, or payment was used. Because final cost is post-performance and variable, the adapter requires budget policy plus post-task invoice handling, not only checkout approval."
+}

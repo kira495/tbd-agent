@@ -1,0 +1,32 @@
+{
+  "site_id": "bls_international",
+  "final_url": "https://www.blsinternational.com/india/uae/visa/index.php",
+  "page_title": "Welcome to the Official Website Indian Visa Application Centre in UAE",
+  "live_status": "global_root_timeout_but_live_route_specific_portals_verified",
+  "depth": "commit_ready",
+  "account_requirement": "appointment portals commonly require registration/login; observed example asks passport number and email",
+  "account_entrypoint": "route-specific Book Appointment then sign up/login",
+  "auth_methods": ["route_specific_BLS_account"],
+  "verification_methods": ["CAPTCHA", "email", "mobile_country_code", "in_person_biometrics_or_documents"],
+  "guest_checkout": "not applicable",
+  "payment_methods": ["visa_and_service_fees_route_specific", "premium_lounge_and_value_added_services"],
+  "pricing_behavior": "government fee, service fee and optional premium/value-added services are separate",
+  "inventory_hold": "appointments can release only in narrow daily windows and may be scarce",
+  "irreversible_boundary": "appointment confirmation/fee payment; in-person signed submission remains the legal boundary",
+  "human_gates": ["consular_jurisdiction", "passport_number", "email_and_mobile", "CAPTCHA", "slot_release_window", "document_checklist", "signed_checklist", "physical_presence", "biometrics", "legal_declarations"],
+  "automation_signals": ["route_specific_portals", "appointment_release_windows", "reprint_and_cancel_by_reference", "tracking", "document_checklists", "physical_center_visit"],
+  "terms_signals": ["applicant_responsible_for_truth_and_completeness", "submission_does_not_guarantee_approval", "embassy_is_decision_authority", "signed_checklists"],
+  "post_purchase": ["appointment_letter", "center_visit", "biometrics", "application_tracking", "passport_return"],
+  "underlying_stack": ["BLS_route_portal", "embassy_or_consulate", "visa_center", "CAPTCHA", "application_tracking"],
+  "autonomy_ceiling": "monitor_and_prepare_but_CAPTCHA_signature_biometrics_and_legal_submission_require_human_handoff",
+  "preflight_opportunities": ["country_pair", "jurisdiction", "visa_type", "passport", "applicant_count", "documents", "release_window", "center", "fees", "biometric_requirement"],
+  "required_brokers": ["immigration_rules_engine", "government_identity_vault", "document_checklist_engine", "slot_release_monitor", "CAPTCHA_handoff", "signature_and_declaration_ledger", "case_reconciler"],
+  "observed_facts": ["Global root timed out in the live browser, while official country-pair portals were accessible through indexed official pages.", "One current appointment signup surface requested applicant first name, passport number, email, password, mobile code and CAPTCHA.", "Some portals release slots in narrow weekday windows and support cancellation/reprint by reference and email.", "Official checklists require in-person submission and signature and reserve decisions to the embassy."],
+  "inferences": ["BLS must be integrated per route, not as a single global login.", "Slot monitoring is useful, but CAPTCHA and legal submission are intentional human gates.", "Passport number should be vault-filled only into a verified official route."],
+  "unknowns": ["UAE-India appointment fields", "payment timing", "slot hold", "reschedule policy", "current anti-bot behavior"],
+  "notes": "Root navigation timed out; research used current official BLS route pages and forms. No account, slot or application was created.",
+  "evidence": [
+    {"stage": "route", "method": "official_web", "source_url": "https://www.blsinternational.com/india/uae/visa/index.php", "claim": "Official UAE-to-India route separates documents, appointment, fee, center visit, tracking and optional services."},
+    {"stage": "signup", "method": "official_web", "source_url": "https://inds.blsinternational.com/signup", "claim": "Current BLS signup example requires passport/email/mobile identity and CAPTCHA and publishes narrow slot-release times."}
+  ]
+}

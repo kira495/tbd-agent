@@ -1,0 +1,47 @@
+{
+  "observation_version": "1.0",
+  "target_id": "hertz",
+  "observed_at": "2026-08-17T14:17:00Z",
+  "requested_url": "https://www.hertz.com/",
+  "final_url": "https://www.hertz.com/rentacar/reservation/",
+  "page_title": "Car Rental: Save More on Rental Cars, Vans & Trucks | Hertz",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Rent a car",
+  "region": "india_english",
+  "visible_text": [
+    "The live India-English reservation surface distinguishes same-location and different-location returns.",
+    "It requests pickup location, pickup and drop-off dates, half-hour time increments, and an optional discount code before View Vehicles.",
+    "Login or Gold membership is offered but is not shown as a prerequisite to begin search.",
+    "View, Modify, and Cancel are separate servicing paths from starting a reservation.",
+    "Vehicle, rate, inclusions, driver eligibility, payment, deposit, and country-specific rental terms are unresolved at the root.",
+    "A rental reservation and the later pickup rental agreement are distinct checkpoints with potentially different payment and identity obligations."
+  ],
+  "visible_controls": [
+    {"label": "Same Drop-off Location / Different Drop-off Location", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Pick-up Location", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Pick-up Date", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Pick-up Time", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Drop-off Date", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Drop-off Time", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Add a Discount Code", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "View Vehicles", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "View / Modify / Cancel", "kind": "link", "href": "https://www.hertz.com/rentacar/reservation/modify/home?defaultTab=2", "observed_effect": "possible_external_effect"},
+    {"label": "Login/Sign-Up", "kind": "button", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["pickup location", "return location", "pickup date and time", "drop-off date and time", "discount code", "vehicle class", "rate", "driver", "payment guarantee", "deposit", "extras"],
+  "facts": [
+    {"kind": "allocation", "claim": "Location, one-way state, dates, and times must resolve before vehicle inventory and station terms are known.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "View Vehicles is a non-committing search transition; reservation confirmation and pickup rental agreement are later checkpoints.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "price", "claim": "No quote or total is available until a station, vehicle, rate, taxes, extras, discount, payment timing, and deposit policy are resolved.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "principal_gate", "claim": "Driver identity, license, age, payment-card, and station or country eligibility should be treated as late-bound gates.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "liability", "claim": "The pickup rental agreement can create deposit, damage, fuel, toll, late-return, and other continuing liabilities not represented by the search form.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "servicing", "claim": "Reservation retrieval, modification, cancellation, pickup, extension, return, deposit release, and damage reconciliation are separate operations.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "proof", "claim": "A reservation number is not proof that pickup requirements were satisfied or that the vehicle was handed over.", "confidence": "inferred", "evidence_index": 0}
+  ],
+  "unknowns": ["selected country and station", "vehicle availability", "rate inclusions", "mileage", "fuel policy", "driver age surcharge", "license and ID requirements", "accepted cards", "deposit or preauthorization", "prepay versus pay-later", "cancellation terms", "insurance and waiver options", "cross-border rules"],
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://www.hertz.com/rentacar/reservation/", "claim": "The live India-English page exposed one-way state, location, dates, times, discount code, vehicle search, account, and servicing entry points."}
+  ],
+  "notes": "No field was entered and View Vehicles was not pressed. Country and station terms must be resolved after search rather than guessed from a global Hertz archetype."
+}

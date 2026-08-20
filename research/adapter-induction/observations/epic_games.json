@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "epic_games",
+  "observed_at": "2026-08-17T17:57:00Z",
+  "requested_url": "https://store.epicgames.com/en-US/",
+  "final_url": "https://store.epicgames.com/",
+  "page_title": "Epic Games Store | Official Site",
+  "access_status": "redirected",
+  "depth": "safe_boundary",
+  "intent": "Acquire a paid or free digital game license",
+  "region": "digital_goods",
+  "visible_text": [
+    "The live store exposes Discover, Browse, sales, paid products, free-to-play products, pre-purchase, INR prices, wishlist, sign in, and download.",
+    "Claiming a free game still creates a digital license on the Epic account and keeps it in the library after the promotion ends.",
+    "Paid, free, demo, free-weekend, pre-purchase, add-on, virtual currency, gift, and subscription products have different entitlement and refund behavior.",
+    "Payment methods, regional prices, store availability, devices, and legal requirements vary by region and platform.",
+    "PC and Mac refundable products generally require both a 14-day window and less than two hours runtime; consumables and non-refundable products differ.",
+    "Purchases through a console, mobile store, or developer payment provider are serviced and refunded by that external point of purchase."
+  ],
+  "visible_controls": [
+    {"label": "Discover", "kind": "link", "href": "https://store.epicgames.com/", "observed_effect": "navigation"},
+    {"label": "Browse", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Add to Wishlist", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Sign in", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Download", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Save Now", "kind": "link", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["Epic account", "region", "product", "edition or bundle", "free or paid", "platform compatibility", "price and tax", "payment", "refund class", "runtime", "release date", "external point of purchase"],
+  "facts": [
+    {"kind": "account", "claim": "A free claim and paid purchase both create an account-bound digital license, and multiple login methods can lead to distinct Epic accounts.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "allocation", "claim": "The license must identify product, edition or bundle, platform, account, region, release state, price, and point of purchase.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "fulfillment", "claim": "A claimed free-game license remains in the library, while demos and time-limited trials end access without transferring a durable license.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "payment", "claim": "Checkout channel and region determine payment methods and which party can service or refund the transaction.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Refund class, purchase age, runtime, product consumption, release state, ban state, and point of purchase determine whether self-service, support, or an external store handles refund.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "terms", "claim": "The acquired software is licensed rather than sold and may carry software-specific terms in addition to store terms.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "proof", "claim": "Order or zero-price claim, account entitlement, library presence, installed state, runtime, refund classification, and refund receipt are separate proofs.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["Epic account and login method", "region", "product and edition", "price or free claim", "platform", "device compatibility", "payment channel", "publisher terms", "refund label", "runtime", "release state", "point of purchase"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://store.epicgames.com/", "claim": "The live storefront exposed paid products, sales, INR pricing, wishlist, pre-purchase, discovery, account, download, and store policy links."},
+    {"stage": "license_and_region", "method": "official_web", "source_url": "https://www.epicgames.com/site/epic-games-store-faq?lang=en-US", "claim": "Official FAQ defines free-game licenses, account mismatch, demos, timed trials, regional pricing, platforms, payment variation, and refund basics."},
+    {"stage": "refund_policy", "method": "official_web", "source_url": "https://legal.epicgames.com/store/refund-policy?lang=en-US", "claim": "Official policy defines self-refundable, refundable, and non-refundable classes; time and runtime windows; pre-purchases; gifts; consumables; account balance; and external checkout."},
+    {"stage": "license_terms", "method": "official_web", "source_url": "https://cdn1.epicgames.com/eulatracking-download/egstore/en/v2/r4/0c04440d2c0dc4b34ad70456bba3a317.pdf", "claim": "Official EULA defines the personal, limited, non-transferable software license and additional product-specific terms."}
+  ],
+  "notes": "No sign-in, wishlist, cart, free claim, purchase, download, or refund was performed. A zero-price transaction is still a durable entitlement effect and therefore needs confirmation and proof."
+}

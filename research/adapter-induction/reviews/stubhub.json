@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:3ed886b30fc01def4087f74be8ece7a4dc14e39054a3f76f8b9781893c47db13",
+  "input_observation_hash": "sha256:11857a5238f09edac1442cdf0eb043df832fa696f00037d0ef6ff9c13d1f06b0",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Ticket transfer acceptance, delivery deadline, replacement or refund guarantee branch, and seller-side cancellation risk are absent from the state graph."
+  ],
+  "new_primitives": [
+    "delayed_third_party_entitlement_transfer"
+  ],
+  "review_notes": "Checkout is recognized, but payment success is not equivalent to possessing a usable ticket. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Add delayed ticket-transfer fulfillment and guarantee reconciliation after payment."
+  ],
+  "target_id": "stubhub"
+}

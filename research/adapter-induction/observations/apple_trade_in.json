@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "apple_trade_in",
+  "observed_at": "2026-08-17T18:05:00Z",
+  "requested_url": "https://www.apple.com/shop/trade-in",
+  "final_url": "https://www.apple.com/shop/trade-in",
+  "page_title": "Apple Trade In - Apple",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Trade in a device for credit or recycling",
+  "region": "trade_in",
+  "visible_text": [
+    "The live surface branches by device type and recycling, exposes estimated values, Find your trade-in value, status tracking, online or in-store channels, and FAQ categories.",
+    "A user can apply value to a new purchase, receive an Apple Gift Card, or recycle an ineligible device for free.",
+    "The online flow estimates condition, links the trade-in to checkout, sends preparation instructions, then requires mail or drop-off and physical inspection.",
+    "The estimate is conditional on actual device, condition, timing, and removal of Find My; inspection can increase or decrease the final value.",
+    "A lower revised value requires accept or decline; rejection returns the device and can charge back the original estimated credit.",
+    "After the device is shipped or dropped off, ordinary cancellation is no longer available, and completion transfers device ownership to the vendor."
+  ],
+  "visible_controls": [
+    {"label": "Find your trade-in value", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Device category", "kind": "tab", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Online", "kind": "tab", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "In Store", "kind": "tab", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Check your trade-in status", "kind": "link", "href": "https://secure.store.apple.com/shop/order/list", "observed_effect": "navigation"},
+    {"label": "Recycle your device", "kind": "link", "href": null, "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["device type", "model", "serial number", "condition answers", "estimated value", "new purchase or gift card", "payment method", "shipping or store", "Find My", "data backup and erase", "inspection", "revised value decision", "credit destination"],
+  "facts": [
+    {"kind": "eligibility", "claim": "Credit requires age of majority, ownership or authorization, no lease or third-party interest, device eligibility, and accurate condition disclosure.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "allocation", "claim": "The estimate allocates a conditional quote by device identity, model, configuration, condition, channel, credit destination, and linked purchase.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Shipping or dropping off the device crosses an asset-custody boundary, while completion transfers ownership to the third-party trade-in vendor.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "principal_gate", "claim": "The user must back up and erase personal data, disable Find My, lawfully attest ownership, and physically release the device.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "price", "claim": "Final value is conditionally determined by inspection and can trigger a revised-value acceptance or rejection branch.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "payment", "claim": "Credit can return to original payment, reduce monthly financing, or issue as Apple Gift Card, and a rejected downward revision can charge back estimated credit.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "proof", "claim": "Estimate, linked checkout credit, preparation email, shipment custody, receipt, inspection, revised offer, ownership transfer, final credit, and device return are distinct proofs.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["device and owner", "serial number", "condition", "Find My state", "data backup and erase", "credit or recycle", "linked purchase", "shipping or store", "return deadline", "inspection result", "revised value approval", "credit or chargeback destination", "device custody"],
+  "evidence": [
+    {"stage": "discovery_and_process", "method": "live_browser", "source_url": "https://www.apple.com/shop/trade-in", "claim": "The live surface exposed categories, estimate, online and store routes, purchase credit, gift card, recycling, preparation, mailing, status, eligibility, timing, revised value, and credit questions."},
+    {"stage": "consumer_flow", "method": "official_web", "source_url": "https://www.apple.com/shop/trade-in?cid=ac_support_trade-in", "claim": "Official FAQ defines 14-day return, inspection, credit destinations, financing adjustment, cancellation boundary, revised offer acceptance or rejection, chargeback, and return."},
+    {"stage": "asset_transfer_terms", "method": "official_web", "source_url": "https://www.apple.com/legal/sales-support/trade-in/", "claim": "Official terms define third-party vendor, majority age, ownership, liens, data responsibility, inspection, Find My, quote revision, finality, and ownership transfer."}
+  ],
+  "notes": "No serial number, estimate, checkout, shipping, store visit, or recycling request was entered. Asset custody and ownership transfer require stronger approval and proof than ordinary purchase, and revised value creates a second approval budget."
+}

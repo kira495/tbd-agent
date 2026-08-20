@@ -1,0 +1,498 @@
+[
+  {
+    "name": "LTA Book a Court",
+    "url": "https://www.lta.org.uk/book",
+    "source_url": "https://www.lta.org.uk/book",
+    "region": "london",
+    "category": "tennis",
+    "facets": ["tennis", "structured_friendship"],
+    "claim": "Search and book tennis courts, lessons, leagues, competitions, and coaches across Great Britain; useful when newly released or cancelled court inventory matches a London schedule."
+  },
+  {
+    "name": "Royal Parks Tennis",
+    "url": "https://sportsandleisure.royalparks.org.uk/availability",
+    "source_url": "https://sportsandleisure.royalparks.org.uk/the-courts/tennis",
+    "region": "london",
+    "category": "tennis",
+    "facets": ["tennis", "walking"],
+    "claim": "Hyde Park, Regent's Park, and Greenwich Park tennis availability is bookable online, with new inventory released daily and social tournaments or lessons also offered."
+  },
+  {
+    "name": "NYC Parks Field and Court Availability",
+    "url": "https://php1-84.nycgovparks.org/permits/field-and-court/map",
+    "source_url": "https://php1-84.nycgovparks.org/permits/field-and-court/map",
+    "region": "nyc",
+    "category": "tennis",
+    "facets": ["tennis", "walking"],
+    "claim": "Official NYC availability map for athletic fields and courts, with date and sport filters and permit requirements."
+  },
+  {
+    "name": "Tokyo Metropolitan Sports Reservation System",
+    "url": "https://sports.tef.or.jp/web/",
+    "source_url": "https://www.metro.tokyo.lg.jp/application/shisetsuyoyaku",
+    "region": "japan",
+    "category": "tennis",
+    "facets": ["tennis"],
+    "claim": "Official Tokyo reservation systems cover metropolitan sports facilities and park tennis courts, with user-registration and lottery prerequisites."
+  },
+  {
+    "name": "Kamitakada Tennis Courts",
+    "url": "https://www.tetsugakudo.jp/en/kamitakada/niwas.html",
+    "source_url": "https://www.tetsugakudo.jp/en/kamitakada/niwas.html",
+    "region": "japan",
+    "category": "tennis",
+    "facets": ["tennis"],
+    "claim": "Four reservable Tokyo tennis courts with published hours, fees, lighting, registration, and weather constraints."
+  },
+  {
+    "name": "Dubai Sports World Tennis",
+    "url": "https://www.dubaisportsworld.ae/sports/tennis/",
+    "source_url": "https://www.dubaisportsworld.ae/sports/tennis/",
+    "region": "uae",
+    "category": "tennis",
+    "facets": ["tennis", "insufficient_exercise"],
+    "claim": "Bookable indoor Dubai tennis courts plus camps, leagues, instruction, and seasonal programs."
+  },
+  {
+    "name": "Playtomic Dubai Tennis",
+    "url": "https://playtomic.com/tennis-courts/dubai",
+    "source_url": "https://playtomic.com/tennis-courts/dubai",
+    "region": "uae",
+    "category": "tennis",
+    "facets": ["tennis", "structured_friendship"],
+    "claim": "Aggregates Dubai tennis clubs and supports court discovery and reservation through the site or app."
+  },
+  {
+    "name": "Dubai Duty Free Tennis Championships",
+    "url": "https://dubaidutyfreetennischampionships.com/tickets/available-tickets/atp-tickets/",
+    "source_url": "https://dubaidutyfreetennischampionships.com/tickets/available-tickets/atp-tickets/",
+    "region": "uae",
+    "category": "tennis",
+    "facets": ["tennis", "flexible_traveler"],
+    "claim": "Official ATP and WTA ticket inventory includes limited first-come seats, day tickets, and packages whose status changes over time."
+  },
+  {
+    "name": "Playo India",
+    "url": "https://playo.co/",
+    "source_url": "https://playo.co/",
+    "region": "india",
+    "category": "tennis",
+    "facets": ["tennis", "structured_friendship", "insufficient_exercise"],
+    "claim": "India-focused sports discovery, venue booking, and player/community coordination surface that can expose court and partner openings."
+  },
+  {
+    "name": "Wimbledon Tickets",
+    "url": "https://www.wimbledon.com/en_GB/tickets/index.html",
+    "source_url": "https://www.wimbledon.com/en_GB/tickets/index.html",
+    "region": "london",
+    "category": "tennis",
+    "facets": ["tennis", "flexible_traveler"],
+    "claim": "Official Wimbledon ticket and ballot information creates date-specific, scarce tournament opportunities."
+  },
+  {
+    "name": "US Open Tickets",
+    "url": "https://www.usopen.org/en_US/tickets/index.html",
+    "source_url": "https://www.usopen.org/en_US/tickets/index.html",
+    "region": "nyc",
+    "category": "tennis",
+    "facets": ["tennis", "flexible_traveler"],
+    "claim": "Official US Open ticket surface for session-specific inventory and tournament packages in New York."
+  },
+  {
+    "name": "Niseko Tokyu Grand Hirafu Reservations",
+    "url": "https://www.reserve.tokyu-snow-resort.com/en/",
+    "source_url": "https://www.reserve.tokyu-snow-resort.com/en/",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Official reservation surface for Grand Hirafu lift tickets, rental pre-applications, ski school, and snowboard school, with explicit vacancy and booking cutoffs."
+  },
+  {
+    "name": "Niseko Hanazono Booking",
+    "url": "https://book.hanazononiseko.com/",
+    "source_url": "https://book.hanazononiseko.com/public/booking/order02.jsf?mv=1&slcid=f808ad963f1b52fd013f1e315e9e0783",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Books Hanazono snowboard lessons, rentals, lift passes, transfers, guiding, and related resort activities."
+  },
+  {
+    "name": "Niseko Winterlab",
+    "url": "https://www.nisekowinterlab.com/snowboard-lessons",
+    "source_url": "https://www.nisekowinterlab.com/snowboard-lessons",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "English-speaking Niseko snowboard school with online lesson availability and booking."
+  },
+  {
+    "name": "Niseko International Snowsports School",
+    "url": "https://nisekoskischool.com/book-private-lessons/",
+    "source_url": "https://nisekoskischool.com/book-private-lessons/",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Private skiing and snowboarding lessons and guiding with limited lesson inventory and advance-booking recommendations."
+  },
+  {
+    "name": "Niseko Village Snow School",
+    "url": "https://nvssreservation.com/index.html",
+    "source_url": "https://nvssreservation.com/index.html",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Online Niseko Village snow-school registration with skill, date, lodging, and booking-cutoff constraints."
+  },
+  {
+    "name": "Niseko United",
+    "url": "https://www.niseko.ne.jp/en/",
+    "source_url": "https://www.niseko.ne.jp/en/",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Official all-mountain source for Niseko lift passes, operating status, resort news, and seasonal access."
+  },
+  {
+    "name": "Rusutsu Resort",
+    "url": "https://rusutsu.com/en/",
+    "source_url": "https://rusutsu.com/en/",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Hokkaido resort surface for lift tickets, lodging, lessons, activities, and operating updates."
+  },
+  {
+    "name": "Hakuba Valley",
+    "url": "https://www.hakubavalley.com/en/",
+    "source_url": "https://www.hakubavalley.com/en/",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Multi-resort Japanese snow destination with passes, conditions, transport, and resort-specific availability."
+  },
+  {
+    "name": "Nozawa Onsen Snow Resort",
+    "url": "https://en.nozawaski.com/",
+    "source_url": "https://en.nozawaski.com/",
+    "region": "japan",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Official resort source for lift access, operating status, snow conditions, lessons, and seasonal announcements."
+  },
+  {
+    "name": "Ski Dubai",
+    "url": "https://www.skidxb.com/",
+    "source_url": "https://www.skidxb.com/",
+    "region": "uae",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "insufficient_exercise"],
+    "claim": "Dubai indoor snow venue with sessions, lessons, memberships, and time-specific booking inventory."
+  },
+  {
+    "name": "Gulmarg Gondola",
+    "url": "https://www.jammukashmircablecar.com/",
+    "source_url": "https://www.jammukashmircablecar.com/",
+    "region": "india",
+    "category": "snow_sports",
+    "facets": ["snowboarding", "flexible_traveler"],
+    "claim": "Official cable-car booking surface relevant to scarce, date-specific Gulmarg mountain access."
+  },
+  {
+    "name": "Doraemon Channel Events",
+    "url": "https://dora-world.com/contents?t=18",
+    "source_url": "https://dora-world.com/contents?t=18",
+    "region": "japan",
+    "category": "doraemon_collecting",
+    "facets": ["doraemon_collector", "flexible_traveler"],
+    "claim": "Official Doraemon event feed covering temporary shops, museum programs, exhibitions, and current announcements."
+  },
+  {
+    "name": "Doraemon Future Department Store",
+    "url": "https://mirai.dora-world.com/en/",
+    "source_url": "https://mirai.dora-world.com/en/",
+    "region": "japan",
+    "category": "doraemon_collecting",
+    "facets": ["doraemon_collector", "general_collector"],
+    "claim": "The first official Doraemon shop, with products and shop announcements that can create limited local collection opportunities."
+  },
+  {
+    "name": "Fujiko F Fujio Museum",
+    "url": "https://fujiko-museum.com/english/",
+    "source_url": "https://fujiko-museum.com/english/",
+    "region": "japan",
+    "category": "doraemon_collecting",
+    "facets": ["doraemon_collector", "flexible_traveler"],
+    "claim": "Official museum information and timed-entry access for Fujiko F Fujio and Doraemon exhibitions."
+  },
+  {
+    "name": "100% Doraemon & Friends Tour",
+    "url": "https://doraemon100.com/en",
+    "source_url": "https://doraemon100.com/en",
+    "region": "global",
+    "category": "doraemon_collecting",
+    "facets": ["doraemon_collector", "flexible_traveler"],
+    "claim": "Touring Doraemon exhibition with city-specific dates, ticketing, artwork installations, and exclusive experiences."
+  },
+  {
+    "name": "I'm Doraemon Sanrio News",
+    "url": "https://www.sanrio.co.jp/news/event-ikebukuro-/?categories=-1&chara=6925",
+    "source_url": "https://www.sanrio.co.jp/news/event-ikebukuro-/?categories=-1&chara=6925",
+    "region": "japan",
+    "category": "doraemon_collecting",
+    "facets": ["doraemon_collector", "general_collector"],
+    "claim": "Official Sanrio news for temporary I'm Doraemon pop-up stores and collaborations."
+  },
+  {
+    "name": "TV Asahi Doraemon",
+    "url": "https://www.tv-asahi.co.jp/doraemon/",
+    "source_url": "https://www.tv-asahi.co.jp/doraemon/",
+    "region": "japan",
+    "category": "doraemon_collecting",
+    "facets": ["doraemon_collector", "film_lover"],
+    "claim": "Official broadcaster source for Doraemon programming, films, events, campaigns, and related announcements."
+  },
+  {
+    "name": "Skybound Walking Dead Store",
+    "url": "https://store.skybound.com/collections/thewalkingdead",
+    "source_url": "https://store.skybound.com/collections/thewalkingdead",
+    "region": "global",
+    "category": "walking_dead_collecting",
+    "facets": ["walking_dead_collector", "general_collector"],
+    "claim": "Official publisher store for Walking Dead comics, collectibles, exclusives, and limited merchandise."
+  },
+  {
+    "name": "AMC The Walking Dead",
+    "url": "https://www.amc.com/shows/the-walking-dead--1002293",
+    "source_url": "https://www.amc.com/shows/the-walking-dead--1002293",
+    "region": "nyc",
+    "category": "walking_dead_collecting",
+    "facets": ["walking_dead_collector", "film_lover"],
+    "claim": "Official franchise source for Walking Dead releases, spinoffs, announcements, and promotions."
+  },
+  {
+    "name": "Heritage Walking Dead Auctions",
+    "url": "https://www.ha.com/",
+    "source_url": "https://www.ha.com/",
+    "region": "global",
+    "category": "walking_dead_collecting",
+    "facets": ["walking_dead_collector", "general_collector"],
+    "claim": "Major auction platform used for official Walking Dead props and costumes; future franchise lots are scarce, authenticity-sensitive opportunities."
+  },
+  {
+    "name": "Propstore",
+    "url": "https://propstore.com/",
+    "source_url": "https://propstore.com/",
+    "region": "global",
+    "category": "walking_dead_collecting",
+    "facets": ["walking_dead_collector", "general_collector"],
+    "claim": "Entertainment memorabilia auction platform where screen-used props and costumes appear in limited timed auctions."
+  },
+  {
+    "name": "ATL Comic & Pop Culture Convention",
+    "url": "https://atlcomicconvention.com/fandom/the-walking-dead/",
+    "source_url": "https://atlcomicconvention.com/fandom/the-walking-dead/",
+    "region": "nyc",
+    "category": "walking_dead_collecting",
+    "facets": ["walking_dead_collector", "flexible_traveler", "structured_friendship"],
+    "claim": "Convention guest and ticket surface with Walking Dead appearances, autograph opportunities, and cancellation-sensitive schedules."
+  },
+  {
+    "name": "New York Comic Con",
+    "url": "https://www.newyorkcomiccon.com/",
+    "source_url": "https://www.newyorkcomiccon.com/",
+    "region": "nyc",
+    "category": "walking_dead_collecting",
+    "facets": ["walking_dead_collector", "general_collector", "structured_friendship"],
+    "claim": "Large NYC convention with limited tickets, guest announcements, panels, signings, and collectible releases."
+  },
+  {
+    "name": "Monopoly Events",
+    "url": "https://www.monopolyevents.co.uk/",
+    "source_url": "https://www.monopolyevents.co.uk/",
+    "region": "london",
+    "category": "walking_dead_collecting",
+    "facets": ["walking_dead_collector", "general_collector", "flexible_traveler"],
+    "claim": "UK pop-culture convention organizer whose events announce television guests, autograph inventory, props, and ticket tiers."
+  },
+  {
+    "name": "WeWork All Access",
+    "url": "https://www.wework.com/solutions/wework-all-access",
+    "source_url": "https://www.wework.com/solutions/wework-all-access",
+    "region": "global",
+    "category": "travel_mobility",
+    "facets": ["nomad", "long_computer_hours", "flexible_traveler"],
+    "claim": "Bookable coworking access across hundreds of locations and cities, including London, New York, and Tokyo."
+  },
+  {
+    "name": "Letswork",
+    "url": "https://www.letswork.io/",
+    "source_url": "https://www.letswork.io/",
+    "region": "uae",
+    "category": "travel_mobility",
+    "facets": ["nomad", "long_computer_hours"],
+    "claim": "Dubai-origin flexible workspace platform for bookable coworking and meeting spaces."
+  },
+  {
+    "name": "Coworker",
+    "url": "https://www.coworker.com/",
+    "source_url": "https://www.coworker.com/",
+    "region": "global",
+    "category": "travel_mobility",
+    "facets": ["nomad", "flexible_traveler"],
+    "claim": "Global coworking discovery and booking surface useful for matching workspace location, dates, amenities, and price."
+  },
+  {
+    "name": "Outsite",
+    "url": "https://www.outsite.co/",
+    "source_url": "https://www.outsite.co/",
+    "region": "global",
+    "category": "travel_mobility",
+    "facets": ["nomad", "structured_friendship", "flexible_traveler"],
+    "claim": "Coliving inventory for remote workers with location, room, date, and community constraints."
+  },
+  {
+    "name": "Coliving.com",
+    "url": "https://coliving.com/",
+    "source_url": "https://coliving.com/",
+    "region": "global",
+    "category": "travel_mobility",
+    "facets": ["nomad", "structured_friendship", "flexible_traveler"],
+    "claim": "Global coliving marketplace with changing room inventory, durations, amenities, and community formats."
+  },
+  {
+    "name": "AstroLabs Dubai",
+    "url": "https://astrolabs.com/",
+    "source_url": "https://www.visitdubai.com/-/media/Images/pdf/2026/dubai-city-guide-en-2026.pdf",
+    "source_name": "Visit Dubai city guide and official provider",
+    "region": "uae",
+    "category": "travel_mobility",
+    "facets": ["nomad", "developer", "structured_friendship"],
+    "claim": "Dubai technology coworking and community hub identified by the official city guide."
+  },
+  {
+    "name": "Tokyo International Friends & Events",
+    "url": "https://tokyointernationalmeetup.com/event-calendar/",
+    "source_url": "https://tokyointernationalmeetup.com/event-calendar/",
+    "region": "japan",
+    "category": "community_social",
+    "facets": ["introvert", "structured_friendship", "nomad", "walking"],
+    "claim": "High-frequency Tokyo calendar for newcomers, travelers, locals, sports, workshops, language exchange, and small-group activities, with event-level RSVP."
+  },
+  {
+    "name": "Tokyo Expat Social Club",
+    "url": "https://tokyoexpatclub.carrd.co/",
+    "source_url": "https://tokyoexpatclub.carrd.co/",
+    "region": "japan",
+    "category": "community_social",
+    "facets": ["introvert", "structured_friendship", "nomad", "walking"],
+    "claim": "Small, low-pressure Tokyo gatherings centered on walks, picnics, dinners, and easy conversation; explicitly welcomes solo newcomers."
+  },
+  {
+    "name": "Meet People Social London",
+    "url": "https://meetpeoplelondon.com/events",
+    "source_url": "https://meetpeoplelondon.com/events",
+    "region": "london",
+    "category": "community_social",
+    "facets": ["introvert", "structured_friendship", "nomad"],
+    "claim": "Recurring London newcomer, traveler, expat, language-exchange, and friendship events with event-level ticketing."
+  },
+  {
+    "name": "Timeleft",
+    "url": "https://timeleft.com/",
+    "source_url": "https://timeleft.com/",
+    "region": "global",
+    "category": "community_social",
+    "facets": ["introvert", "structured_friendship", "nomad"],
+    "claim": "Structured small-group social experiences in multiple cities, useful for date, location, language, and group-format matching."
+  },
+  {
+    "name": "parkrun",
+    "url": "https://www.parkrun.com/",
+    "source_url": "https://www.parkrun.com/",
+    "region": "global",
+    "category": "walking_fitness",
+    "facets": ["walking", "insufficient_exercise", "structured_friendship"],
+    "claim": "Recurring free community walk, jog, run, and volunteer events across many regions."
+  },
+  {
+    "name": "The Ramblers",
+    "url": "https://www.ramblers.org.uk/go-walking",
+    "source_url": "https://www.ramblers.org.uk/go-walking",
+    "region": "london",
+    "category": "walking_fitness",
+    "facets": ["walking", "insufficient_exercise", "structured_friendship", "introvert"],
+    "claim": "Searchable UK group walks and walking routes with dates, difficulty, place, and group context."
+  },
+  {
+    "name": "NYC Parks Events",
+    "url": "https://www.nycgovparks.org/events",
+    "source_url": "https://www.nycgovparks.org/events",
+    "region": "nyc",
+    "category": "walking_fitness",
+    "facets": ["walking", "insufficient_exercise", "structured_friendship"],
+    "claim": "Official city calendar for walks, fitness, recreation, volunteering, and limited-capacity park events."
+  },
+  {
+    "name": "ClassPass",
+    "url": "https://classpass.com/",
+    "source_url": "https://classpass.com/",
+    "region": "global",
+    "category": "walking_fitness",
+    "facets": ["insufficient_exercise", "nomad", "long_computer_hours"],
+    "claim": "Changing class and appointment inventory across cities, suitable for calendar, location, activity, and effort constraints."
+  },
+  {
+    "name": "Mindbody",
+    "url": "https://www.mindbodyonline.com/explore",
+    "source_url": "https://www.mindbodyonline.com/explore",
+    "region": "global",
+    "category": "walking_fitness",
+    "facets": ["insufficient_exercise", "nomad", "long_computer_hours"],
+    "claim": "Search and booking surface for fitness, wellness, and movement classes with time-specific inventory."
+  },
+  {
+    "name": "Practo",
+    "url": "https://www.practo.com/",
+    "source_url": "https://www.practo.com/",
+    "region": "india",
+    "category": "health_ergonomics",
+    "facets": ["back_pain", "long_computer_hours"],
+    "claim": "India healthcare appointment discovery and booking; any Window must stop at an appropriate professional appointment and avoid diagnosis."
+  },
+  {
+    "name": "Okadoc",
+    "url": "https://www.okadoc.com/",
+    "source_url": "https://www.okadoc.com/",
+    "region": "uae",
+    "category": "health_ergonomics",
+    "facets": ["back_pain", "long_computer_hours"],
+    "claim": "UAE healthcare appointment discovery and booking surface; use only for user-selected professional care and confirmation."
+  },
+  {
+    "name": "Zocdoc",
+    "url": "https://www.zocdoc.com/",
+    "source_url": "https://www.zocdoc.com/",
+    "region": "nyc",
+    "category": "health_ergonomics",
+    "facets": ["back_pain", "long_computer_hours"],
+    "claim": "US clinician appointment search with time-specific openings; suggestions require explicit user choice and confirmation."
+  },
+  {
+    "name": "NHS Musculoskeletal Services",
+    "url": "https://www.nhs.uk/conditions/back-pain/",
+    "source_url": "https://www.nhs.uk/conditions/back-pain/",
+    "region": "london",
+    "category": "health_ergonomics",
+    "facets": ["back_pain", "long_computer_hours"],
+    "claim": "Authoritative UK health information and routes to appropriate services; not an autonomous treatment surface."
+  },
+  {
+    "name": "NHS Appointments",
+    "url": "https://www.nhs.uk/nhs-services/gps/using-an-online-form-to-contact-your-gp-surgery/",
+    "source_url": "https://www.nhs.uk/nhs-services/gps/using-an-online-form-to-contact-your-gp-surgery/",
+    "region": "london",
+    "category": "health_ergonomics",
+    "facets": ["back_pain", "long_computer_hours"],
+    "claim": "Official UK route for contacting a GP surgery; any execution requires the user's explicit request and confirmation."
+  }
+]

@@ -1,0 +1,393 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "partiful.social_commitment.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.event_link",
+        "provider_field": "event link",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.rsvp_response",
+        "provider_field": "RSVP response",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.name",
+        "provider_field": "name",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.phone",
+        "provider_field": "phone number",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.sms_code",
+        "provider_field": "SMS code",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.questionnaire",
+        "provider_field": "questionnaire",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.plus_ones",
+        "provider_field": "plus-ones",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.party_count",
+        "provider_field": "guest approval",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "capacity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.waitlist",
+        "provider_field": "waitlist",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.visibility",
+        "provider_field": "visibility",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "social_commitment",
+      "required_constraints": [],
+      "subject_type": "community"
+    },
+    "ir_digest": "sha256:8cf21eba95a3ae24673b826de3a01b0275e88a25cfa125f55e20d9d366db84dd",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof should distinguish verified RSVP, pending approval, waitlisted, approved admission, and ticket access states."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://partiful.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://partiful.com/",
+        "https://partiful.com/"
+      ],
+      "region": "community"
+    },
+    "servicing": [
+      "replace",
+      "return",
+      "track"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:Partiful - Free Online Invitations with RSVP Tracking",
+          "url:https://partiful.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "SMS code",
+      "allowed response",
+      "capacity",
+      "event",
+      "guest approval mode",
+      "guest name",
+      "phone access",
+      "plus-one count",
+      "questionnaire answers",
+      "ticket requirement",
+      "visibility",
+      "waitlist position"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:fd2fe39bf0a205f30fc2902f1e0f2436e8b75c1592c69978463b5365d01cda41",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "partiful.social_commitment.web.v1",
+      "observed_at": "2026-08-17T16:31:00Z",
+      "operation": "social_commitment",
+      "provider": "Partiful",
+      "region": "community",
+      "source_url": "https://partiful.com/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": true,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.48,
+      "financial": 0.48,
+      "intent": 0.63,
+      "overall": 0.51,
+      "proof": 0.45
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "fee",
+        "tax"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "RSVP to an event and manage guest visibility"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "social_commitment",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "publish_or_rsvp",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [
+      "sms_otp"
+    ],
+    "proof": {
+      "artifacts": [
+        "Proof should distinguish verified RSVP, pending approval, waitlisted, approved admission, and ticket access states."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "contact.phone",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "sms"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.party_count",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "replace",
+        "return",
+        "track"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "RSVP to an event and manage guest visibility",
+      "fulfillment": "attendance",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "community"
+    },
+    "unknowns": [
+      "SMS code",
+      "allowed response",
+      "capacity",
+      "event",
+      "guest approval mode",
+      "guest name",
+      "phone access",
+      "plus-one count",
+      "questionnaire answers",
+      "ticket requirement",
+      "visibility",
+      "waitlist position"
+    ]
+  },
+  "target_id": "partiful"
+}

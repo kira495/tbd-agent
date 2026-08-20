@@ -1,0 +1,344 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "recreation_gov.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.permit_product",
+        "provider_field": "permit product",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.booking_window",
+        "provider_field": "booking window",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.availability",
+        "provider_field": "availability",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "outdoors"
+    },
+    "ir_digest": "sha256:7ea97cc915eed6ef60d3dd59f160fb343709ef3f8ae8d5a8e39de28fe8ca4466",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "The intended fulfillment artifact is a government recreation permit or reservation record."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.recreation.gov"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.recreation.gov/",
+        "https://www.recreation.gov/permits/274309"
+      ],
+      "region": "united_states"
+    },
+    "servicing": [
+      "cancel",
+      "refund"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:Coyote Buttes North Advanced Lottery (The Wave) - Recreation.gov",
+          "url:https://www.recreation.gov/permits/274309"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Coyote Buttes North Advanced Lottery",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Coyote Buttes North Daily Lottery",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Sign Up / Log In",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Enter a Lottery",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Buy a Pass",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_5"
+      }
+    ],
+    "unknowns": [
+      "account verification",
+      "award acceptance deadline",
+      "cancellation",
+      "detail-page access failure cause",
+      "lottery application fee",
+      "party and vehicle fields",
+      "payment timing",
+      "permit transferability",
+      "whether application is refundable"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:39f01924cbdc8454287f4171e3f799bf6a24cd3444187065ed86d2ee805095c1",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "lottery"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "recreation_gov.application_case.web.v1",
+      "observed_at": "2026-08-17T13:18:00Z",
+      "operation": "application_case",
+      "provider": "Recreation.gov",
+      "region": "united_states",
+      "source_url": "https://www.recreation.gov/permits/274309"
+    },
+    "commitment": {
+      "binding_event": "application submission",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.36,
+      "financial": 0.14,
+      "intent": 0.63,
+      "overall": 0.37,
+      "proof": 0.34
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "fee",
+        "tax",
+        "tip"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Reserve a campsite or obtain a limited permit"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [
+        "allocation:lottery"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "The intended fulfillment artifact is a government recreation permit or reservation record."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "refund"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Reserve a campsite or obtain a limited permit",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "outdoors"
+    },
+    "unknowns": [
+      "account verification",
+      "award acceptance deadline",
+      "cancellation",
+      "detail-page access failure cause",
+      "lottery application fee",
+      "party and vehicle fields",
+      "payment timing",
+      "permit transferability",
+      "whether application is refundable"
+    ]
+  },
+  "target_id": "recreation_gov"
+}

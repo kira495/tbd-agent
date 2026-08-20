@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:5aaa841a2ddd24489eec4d3217501505792188674954e892dbf27a79109c9e6e",
+  "input_observation_hash": "sha256:9817f36d0795ba39dca432b822fc8b6b83cade4ce9b82a80db3af2c3bf9fe970",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "conservative",
+    "lifecycle_family": "wrong",
+    "maximum_autonomy": "too_high",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "overconfident"
+  },
+  "material_misses": [
+    "A restaurant reservation is compiled as application submission, obscuring immediate confirmation, request-only tables, card guarantees, deposits, and no-show rules."
+  ],
+  "new_primitives": [],
+  "review_notes": "Stop-before-submit is conservative, but the lifecycle cannot reliably interpret success. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Select instant reservation or counterparty request from the chosen restaurant's confirmation and guarantee policy."
+  ],
+  "target_id": "thefork"
+}

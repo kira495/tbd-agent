@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "substack",
+  "observed_at": "2026-08-17T15:34:00Z",
+  "requested_url": "https://substack.com/",
+  "final_url": "https://substack.com/",
+  "page_title": "Substack",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Subscribe to a free or paid publication",
+  "region": "global_feed",
+  "visible_text": [
+    "The live root exposes Home, Subscriptions, Chat, Activity, Explore, Profile, creator feeds, Subscribe buttons, global search, and sign-in.",
+    "A publication can offer free, monthly, annual, founding, gift, donation, trial, and discount paths with publisher-set prices and benefits.",
+    "Monthly and annual paid subscriptions automatically renew; gifts and donations do not.",
+    "Cancellation usually stops future renewal while paid benefits continue until term end, then membership downgrades to free rather than fully unsubscribing.",
+    "Trial cancellation ends the trial immediately, and pause can suspend charges for a selected number of months before automatic resumption.",
+    "Subscription entitlement is tied to the email/account used to pay, and signing into another account can show an apparently missing paid state.",
+    "Refund policy and publisher action are separate from cancellation and may depend on payment timing or whether a perk was claimed."
+  ],
+  "visible_controls": [
+    {"label": "Subscriptions", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Global search", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Subscribe", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Sign in", "kind": "button", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["publication", "free or paid", "monthly or annual", "founding, gift, donation, or trial", "price", "email/account", "payment", "renewal", "benefits"],
+  "facts": [
+    {"kind": "allocation", "claim": "Publication, plan class, cadence, price, trial or discount, account, and payment channel determine the subscription.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "Monthly and annual paid plans auto-renew, while gift and donation payments do not; these cannot share one recurrence default.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Cancel, pause, resume, downgrade-to-free, full unsubscribe, refund, and publisher termination are distinct operations.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Paid entitlement is account/email bound, so mismatched sign-in identity can hide access without indicating payment failure.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "price", "claim": "Creator-set monthly, annual, or founding price and payment channel determine the charge; platform reader fees are not added on web checkout.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "fulfillment", "claim": "Paid article, chat, community, and other publisher benefits remain entitlement states that can outlive cancellation until term end.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Proof must include publication, account, plan, payment channel, amount, next renewal, cancellation or pause state, and benefit access.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["selected publication", "free or paid plan", "monthly or annual price", "trial or discount", "founding or gift option", "account email", "payment channel", "publisher benefits", "refund eligibility", "renewal reminder", "pause support"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://substack.com/", "claim": "The live surface exposed subscriptions, publication feed, Subscribe, search, profile, chat, and sign-in."},
+    {"stage": "renewal_and_cancel", "method": "official_documentation", "source_url": "https://support.substack.com/hc/en-us/articles/360037489252-How-do-I-cancel-my-paid-subscription-on-Substack", "claim": "Official help defines cancellation, term-end benefits, downgrade to free, immediate trial end, and pause/resume behavior."},
+    {"stage": "identity", "method": "official_documentation", "source_url": "https://support.substack.com/hc/en-us/articles/360059794532-Why-am-I-listed-as-a-free-reader-when-I-paid-for-a-subscription", "claim": "Official help defines account-bound paid status and wrong-account mismatch."},
+    {"stage": "plans_and_price", "method": "official_documentation", "source_url": "https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost", "claim": "Official help defines creator-set monthly and annual plans, accepted payment methods, and reader pricing."}
+  ],
+  "notes": "No Subscribe button was pressed. A cancelled paid subscription and a fully unsubscribed reader are intentionally different states."
+}

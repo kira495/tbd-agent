@@ -1,0 +1,33 @@
+{
+  "site_id": "mercari_japan",
+  "final_url": "https://jp.mercari.com/search?keyword=%E3%83%89%E3%83%A9%E3%81%88%E3%82%82%E3%82%93",
+  "page_title": "【2026年最新】ドラえもんの人気アイテム - メルカリ",
+  "live_status": "live_peer_marketplace_with_app_only_risk_verification",
+  "depth": "commit_ready",
+  "account_requirement": "new users must register before purchasing",
+  "account_entrypoint": "login or member registration",
+  "auth_methods": ["Mercari_account_with_email_or_phone_inferred"],
+  "verification_methods": ["SMS_for_account_security", "app_only_identity_verification", "My_Number_card_or_selfie_document_routes"],
+  "guest_checkout": "no",
+  "payment_methods": ["credit_card", "convenience_store_or_ATM", "Mercari_points_or_balance", "Apple_Pay", "Google_Pay", "Bitcoin_with_extra_setup", "Merpay_credit"],
+  "pricing_behavior": "fixed listing price plus checkout total and payment fee; seller shipping time and item availability matter, and high-value/risky purchases can trigger identity review lasting hours to days",
+  "inventory_hold": "purchase initiates a transaction; some deferred offline methods require payment by the third day at 23:59:59",
+  "irreversible_boundary": "tapping purchase after confirming payment and address; deferred payment creates a committed-but-unpaid transaction",
+  "human_gates": ["account_registration", "Japanese_app_session", "shipping_address", "payment_method", "risk_triggered_identity_document_and_selfie", "SMS", "seller_condition_judgment"],
+  "automation_signals": ["saved_search", "for_sale_only_filter", "seller_shipping_days", "verified_badges", "deferred_convenience_store_payment", "risk_based_identity_checks", "transaction_state_until_receipt"],
+  "terms_signals": ["Mercari_terms", "high_value_purchase_identity_requirement", "offline_payment_deadline", "payment_method_category_limits"],
+  "post_purchase": ["seller_ships", "buyer_receipt_and_rating_inferred", "transaction_completion", "support_requires_login"],
+  "underlying_stack": ["Mercari_identity", "Mercari_mobile_app", "Merpay", "peer_sellers", "convenience_store_and_ATM_payment", "risk_and_identity_verification"],
+  "autonomy_ceiling": "discover_and_prepare_autonomously_but_app_only_KYC_SMS_and_payment_deadlines_require_supervised_handoff_or_preverified_account",
+  "preflight_opportunities": ["account_and_app_readiness", "identity_verification_status", "shipping_address", "condition", "seller", "payment_method", "payment_deadline", "max_total", "high_value_threshold_policy"],
+  "required_brokers": ["Japan_marketplace_account_broker", "mobile_app_handoff", "identity_verification_state_manager", "collector_listing_risk_engine", "payment_broker", "deferred_payment_deadline_manager", "transaction_reconciler"],
+  "observed_facts": ["Logged-out Doraemon search exposed login, member registration, sorting and saved-search controls.", "Official buying guidance requires member registration and payment/address confirmation.", "High-value purchases can require app-only identity verification; some card-risk checks can take hours to five days.", "Convenience-store/ATM payment creates a transaction with a deadline, while some categories and high amounts restrict payment choices."],
+  "inferences": ["Identity readiness is an asynchronous prerequisite that should be checked before a scarce item appears.", "Deferred payment needs a deadline agent and should count as a commitment before money moves.", "The same marketplace adapter needs separate domestic-app and global-web payment capabilities."],
+  "unknowns": ["exact registration fields", "domestic phone and residency rules", "purchase button behavior for this browser region", "seller dispute and return process"],
+  "notes": "Inspected live logged-out search plus current official Mercari buying, payment and identity guidance. No account, identity check or purchase was initiated.",
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://jp.mercari.com/search?keyword=%E3%83%89%E3%83%A9%E3%81%88%E3%82%82%E3%82%93", "claim": "Search is public but saved search and purchase are account-oriented."},
+    {"stage": "buying_guide", "method": "official_web", "source_url": "https://help.jp.mercari.com/guide/articles/20/", "claim": "Official flow requires registration, address and payment and may require app-only identity for high-value items."},
+    {"stage": "identity", "method": "official_web", "source_url": "https://help.jp.mercari.com/guide/articles/928/", "claim": "Risk-based card identity checks may take hours to five days and alternative payment methods can avoid that specific delay."}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "site_id": "peerspace",
+  "final_url": "https://book.peerspace.com/trust-and-safety",
+  "page_title": "Trust and Safety | Peerspace",
+  "live_status": "root_returned_502_but_live_official_booking_and_safety_docs",
+  "depth": "commit_ready",
+  "account_requirement": "guest account and in-platform communication/payment required",
+  "account_entrypoint": "booking request or Instant Book account",
+  "auth_methods": ["Peerspace_account"],
+  "verification_methods": ["fraud_checks", "identity_or_payment_checks_unknown"],
+  "guest_checkout": "no anonymous venue booking",
+  "payment_methods": ["card_authorization_or_charge", "host_payout_after_event", "possible_day_of_security_deposit"],
+  "pricing_behavior": "hourly base, platform fees, add-ons, overtime, cancellation policy, insurance and damage/security deposit can all change exposure",
+  "inventory_hold": "request can await host for up to two business days; acceptance charges guest and confirms booking, while Instant Book confirms immediately",
+  "irreversible_boundary": "Instant Book submits payment and confirms; requested booking becomes confirmed and fully charged when host accepts",
+  "human_gates": ["account", "event_type_and_truthful_description", "guest_count", "host_rules", "cancellation_policy", "payment_authorization", "insurance", "day_of_damage_deposit", "camera_disclosure"],
+  "automation_signals": ["request_or_instant_book", "two_business_day_host_response", "authorization_hold", "in_platform_messages_and_payments", "overtime_collection", "damage_disputes", "host_specific_cancellation"],
+  "terms_signals": ["host_rules", "four_host_cancellation_policies", "platform_fees_may_be_retained", "social_events_require_guest_insurance", "cameras_must_be_disclosed"],
+  "post_purchase": ["host_communication", "event_access", "overtime", "damage_claim_window", "reviews", "host_payout_after_event"],
+  "underlying_stack": ["Peerspace_accounts", "venue_marketplace", "card_authorization", "host_payout", "insurance_partners", "disputes_and_reviews"],
+  "autonomy_ceiling": "book_only_with_event_specific_rules_guest_count_insurance_deposit_and_damage_mandate",
+  "preflight_opportunities": ["event_type", "date_duration_and_overtime", "guest_count", "activities", "host_rules", "cancellation_policy", "insurance", "security_deposit", "cameras", "add_ons", "max_total_and_damage_exposure"],
+  "required_brokers": ["venue_account_broker", "event_risk_classifier", "host_rule_and_cancellation_parser", "insurance_resolver", "payment_and_deposit_broker", "guest_and_access_manager", "overtime_damage_and_dispute_ledger"],
+  "observed_facts": ["The main site returned 502 in the live browser, but current official trust and support pages were accessible.", "Host acceptance charges the guest in full; declined requests release the authorization hold, while Instant Book confirms and pays immediately.", "Host-specific cancellation policies alter refunds and Peerspace may retain fees.", "Social events require guest insurance, and hosts may require a day-of check or card damage deposit.", "All messages and payments must remain in-platform for fraud, overtime and dispute protection."],
+  "inferences": ["Venue booking has contingent liabilities after payment: overtime, damage, insurance and deposit.", "The approval object must include purpose and guest count because misrepresentation can justify cancellation.", "Root availability and transaction backend availability should be monitored separately."],
+  "unknowns": ["signup fields", "payment methods", "fee amount", "identity checks", "specific NYC availability"],
+  "notes": "Main root was unavailable; research used current official Peerspace trust and booking documentation. No account, message, request or booking was created.",
+  "evidence": [
+    {"stage": "entry", "method": "live_browser", "source_url": "https://www.peerspace.com/", "claim": "Main marketplace returned 502 during inspection."},
+    {"stage": "booking", "method": "official_web", "source_url": "https://support.peerspace.com/en/articles/10119524-what-happens-when-i-receive-a-booking-request", "claim": "Host acceptance confirms and charges; decline releases an authorization hold and unanswered requests expire."},
+    {"stage": "risk", "method": "official_web", "source_url": "https://support.peerspace.com/en/articles/10119576-why-is-it-important-to-obtain-insurance-for-my-booking-and-where-do-i-get-coverage", "claim": "Guest insurance, damage liability and possible day-of security deposits survive checkout."}
+  ]
+}

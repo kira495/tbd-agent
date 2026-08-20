@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "cvs_minuteclinic",
+  "observed_at": "2026-08-17T14:42:00Z",
+  "requested_url": "https://www.cvs.com/minuteclinic/",
+  "final_url": "https://www.cvs.com/minuteclinic/",
+  "page_title": "Access Denied",
+  "access_status": "blocked",
+  "depth": "safe_boundary",
+  "intent": "Book a clinic appointment",
+  "region": "united_states",
+  "visible_text": [
+    "The live browser request was denied by the site edge and exposed only an Access Denied reference.",
+    "Current official guidance says scheduling begins with a service or symptom and ZIP/city, followed by a clinic and time.",
+    "Patient fields include name, birth date, address, gender, email, and phone, and each appointment is normally for one person.",
+    "Insurance acceptance and actual coverage are service-, location-, plan-, network-, and benefit-dependent; the insurer is the authoritative source.",
+    "Total cost can remain unknown until services are actually provided and insurance adjudicates copay, deductible, coinsurance, or exclusions.",
+    "The clinical visit creates protected health information, treatment, payment, reminder, result, prescription, and record-sharing states beyond scheduling.",
+    "A representative acting for a patient can require evidence of authority."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["service or symptom", "visit mode", "location", "date and time", "patient identity", "contact details", "insurance", "medical history", "consent", "payment"],
+  "facts": [
+    {"kind": "access", "claim": "The site denied the automated browser request, so no live booking controls could be safely inspected.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Service, visit mode, location, patient, and time must resolve before provider availability and applicable requirements are known.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Patient identity, age, insurance details, medical information, and representative authority can be required to schedule or receive care.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "Scheduling does not establish final cost because coverage and delivered services can change patient responsibility after the visit.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "privacy", "claim": "Treatment creates PHI spanning identity, health, billing, insurance, reminders, results, and disclosures to care or payment parties.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "commitment", "claim": "Appointment confirmation reserves a visit but does not authorize diagnosis, treatment, prescription, claim outcome, or all record disclosures.", "confidence": "inferred", "evidence_index": 3},
+    {"kind": "proof", "claim": "Proof should separate appointment confirmation, check-in, care completion, visit summary, prescription, insurance claim, and final bill.", "confidence": "inferred", "evidence_index": 3}
+  ],
+  "unknowns": ["current live scheduler controls", "selected service", "clinical appropriateness", "slot availability", "account requirement", "consent forms", "insurance eligibility response", "estimated and final cost", "medical-history questions", "provider", "prescription or referral outcome"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.cvs.com/minuteclinic/", "claim": "The site returned Access Denied and a reference number; no bypass was attempted."},
+    {"stage": "scheduling", "method": "official_documentation", "source_url": "https://www.cvs.com/minuteclinic/why-choose-us/make-appointment", "claim": "Official guidance defines service, location, patient, contact, time, and insurance inputs."},
+    {"stage": "coverage", "method": "official_documentation", "source_url": "https://www.cvs.com/minuteclinic/insurance-and-billing", "claim": "Official pricing guidance distinguishes scheduling from variable service cost and insurance coverage or payment."},
+    {"stage": "privacy", "method": "official_documentation", "source_url": "https://www.cvs.com/minuteclinic/info/hipaa-notice-privacy-practices", "claim": "The HIPAA notice defines PHI, treatment, payment, reminders, results, disclosures, and representative authority."}
+  ],
+  "notes": "The access denial is itself a deployment result: an agent needs a policy-compliant alternate channel or human handoff, never a bot-detection bypass."
+}

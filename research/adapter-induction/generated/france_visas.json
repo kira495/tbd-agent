@@ -1,0 +1,460 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "document",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "france_visas.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.nationality",
+        "provider_field": "nationality",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.country_of_filing",
+        "provider_field": "country of filing",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.passport",
+        "provider_field": "passport",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "destination and dates",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.purpose",
+        "provider_field": "purpose",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.schengen_history",
+        "provider_field": "Schengen history",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.personal_situation",
+        "provider_field": "personal situation",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.supporting_documents",
+        "provider_field": "supporting documents",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.translations",
+        "provider_field": "translations",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.cerfa",
+        "provider_field": "CERFA",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.receipt",
+        "provider_field": "receipt",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.appointment",
+        "provider_field": "appointment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fee",
+        "provider_field": "fee",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.photo",
+        "provider_field": "photo",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fingerprints",
+        "provider_field": "fingerprints",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.passport",
+        "provider_field": "passport return",
+        "sensitive": true,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect",
+      "user_presence_required"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "government"
+    },
+    "ir_digest": "sha256:701750511ad1915a4b99340a04a88152788b963818713a0596ef8b2e2bf53e02",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Eligibility result, saved online draft, CERFA, receipt, appointment confirmation, biometric submission, retained passport, tracking status, decision, and passport return are separate proofs."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://france-visas.gouv.fr"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://france-visas.gouv.fr/en/",
+        "https://france-visas.gouv.fr/en/"
+      ],
+      "region": "government"
+    },
+    "servicing": [
+      "refund",
+      "return",
+      "track"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:France-Visas - The official website for visa application to France",
+          "url:https://france-visas.gouv.fr/en/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Apply for a visa",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Check my situation",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Make an appointment",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Follow an application",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Tourism",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Studies",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "Schengen history",
+      "appointment provider",
+      "binding event not established by observation",
+      "biometric reuse",
+      "decision",
+      "document checklist",
+      "fee and payment channel",
+      "nationality",
+      "passport return",
+      "passport validity",
+      "purpose and dates",
+      "residence and filing country",
+      "slot",
+      "translation",
+      "visa category"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:8b6daf2dcdc30e799650095e47bb4e19783aafad42917c69021834b37844b7a2",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "france_visas.application_case.web.v1",
+      "observed_at": "2026-08-17T17:18:00Z",
+      "operation": "application_case",
+      "provider": "France-Visas",
+      "region": "government",
+      "source_url": "https://france-visas.gouv.fr/en/"
+    },
+    "commitment": {
+      "binding_event": "application submission",
+      "can_bind_offline": false,
+      "cancellation": "nonrefundable",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.35,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.7,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "fee",
+        "refund_penalty"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Apply for a visa to travel to France"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [
+      "biometric",
+      "identity_document",
+      "in_person"
+    ],
+    "proof": {
+      "artifacts": [
+        "Eligibility result, saved online draft, CERFA, receipt, appointment confirmation, biometric submission, retained passport, tracking status, decision, and passport return are separate proofs."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "identity.passport",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "refund",
+        "return",
+        "track"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Apply for a visa to travel to France",
+      "fulfillment": "pickup",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "government"
+    },
+    "unknowns": [
+      "Schengen history",
+      "appointment provider",
+      "binding event not established by observation",
+      "biometric reuse",
+      "decision",
+      "document checklist",
+      "fee and payment channel",
+      "nationality",
+      "passport return",
+      "passport validity",
+      "purpose and dates",
+      "residence and filing country",
+      "slot",
+      "translation",
+      "visa category"
+    ]
+  },
+  "target_id": "france_visas"
+}

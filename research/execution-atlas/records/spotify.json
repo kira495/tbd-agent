@@ -1,0 +1,31 @@
+{
+  "site_id": "spotify",
+  "final_url": "https://www.spotify.com/in-en/premium/",
+  "page_title": "Spotify Premium (India) - Try 1 year for INR 799",
+  "live_status": "live_region_priced_music_subscription",
+  "depth": "commit_ready",
+  "account_requirement": "Spotify account required; free account can precede Premium",
+  "account_entrypoint": "Sign up free, Log in, or select a Premium offer",
+  "auth_methods": ["Spotify_account"],
+  "verification_methods": ["email_or_account_verification", "student_status_for_student_plan", "same_address_for_multi_account_plan"],
+  "guest_checkout": "no",
+  "payment_methods": ["recurring_subscription_payment", "one_time_payment_offer"],
+  "pricing_behavior": "India-specific introductory and standard pricing; promotional eligibility and deadlines vary; monthly, one-time, student, and multi-account offers have different renewal and qualification rules",
+  "inventory_hold": "none; promotional offer has an expiry and eligibility window",
+  "irreversible_boundary": "Premium activation or acceptance of a recurring renewal schedule",
+  "human_gates": ["account", "country_or_region", "plan", "promotional_eligibility", "student_verification_if_applicable", "household_address_if_applicable", "payment", "renewal_authorization"],
+  "automation_signals": ["free_account", "introductory_offer", "recurring_subscription", "one_time_payment", "student_plan", "multi_account_same_address", "cancel_anytime"],
+  "terms_signals": ["offer_eligibility", "offer_deadline", "automatic_monthly_renewal", "same_address_requirement", "student_accreditation_requirement"],
+  "post_purchase": ["Premium_entitlement", "renewal_tracking", "plan_member_management", "eligibility_reverification", "cancel_or_change_plan"],
+  "underlying_stack": ["Spotify_identity", "regional_catalog_and_pricing", "subscription_billing", "student_verification", "household_entitlements"],
+  "autonomy_ceiling": "subscribe_only_with_plan_eligibility_price_after_promotion_and_renewal_mandate",
+  "preflight_opportunities": ["country", "new_or_existing_user", "individual_student_or_household", "same_address_truth", "intro_period", "post_offer_price", "one_time_or_recurring", "renewal_cap", "cancellation_reminder"],
+  "required_brokers": ["digital_account_broker", "regional_offer_resolver", "eligibility_verifier", "subscription_payment_broker", "renewal_and_cancellation_manager", "household_member_manager"],
+  "observed_facts": ["The India Premium page offered one year for INR 799 followed by INR 139 per month, subject to eligibility and a deadline.", "It separately exposed recurring, one-time-payment, student, and multi-account choices.", "Student and multi-account plans require facts beyond payment, including accredited-institution eligibility or a shared address."],
+  "inferences": ["The approval object must show the post-promotion price and first renewal date, not just today's charge.", "Eligibility evidence and household membership should be modeled separately from payment authority."],
+  "unknowns": ["accepted India payment methods", "identity checks for household address", "student reverification cadence", "refund policy", "catalog changes after country movement"],
+  "notes": "Inspected the live India Premium page and public offer language; no account, trial, or subscription was created.",
+  "evidence": [
+    {"stage": "plans", "method": "live_browser", "source_url": "https://www.spotify.com/in-en/premium/", "claim": "India offers expose introductory pricing, later recurring price, one-time payment, student eligibility and household-address constraints."}
+  ]
+}

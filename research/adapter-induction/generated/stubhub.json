@@ -1,0 +1,365 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "stubhub.instant_reservation.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.event",
+        "provider_field": "event",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "event location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "event date",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.display_currency",
+        "provider_field": "display currency",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "instant_reservation",
+      "required_constraints": [
+        "intent.time"
+      ],
+      "subject_type": "events"
+    },
+    "ir_digest": "sha256:c2b16ad39e749e0e618374f1643a8f533564c981008f6aebe6ef8a294b93856c",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "My Tickets and the order guarantee imply account order/ticket state, but it was not authenticated."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.stubhub.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.stubhub.com/",
+        "https://www.stubhub.com/the-weeknd-tickets/performer/714235"
+      ],
+      "region": "global_storefront_displaying_inr"
+    },
+    "servicing": [
+      "cancel",
+      "refund",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:The Weeknd Tickets & 2026 Tour Dates | StubHub",
+          "url:https://www.stubhub.com/the-weeknd-tickets/performer/714235"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "See tickets for London event",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Sign In",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Sell",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "United States English INR",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "FanProtect Guarantee",
+        "effect_class": "none",
+        "execution": "read_only",
+        "transition_id": "control_5"
+      }
+    ],
+    "unknowns": [
+      "all-in fees and taxes",
+      "delivery method and transfer timing",
+      "guest checkout",
+      "inventory hold",
+      "listing identity and exact seat",
+      "order placement and reconciliation",
+      "quantity",
+      "refund/cancellation rules"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:11857a5238f09edac1442cdf0eb043df832fa696f00037d0ef6ff9c13d1f06b0",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "stubhub.instant_reservation.web.v1",
+      "observed_at": "2026-08-17T13:16:00Z",
+      "operation": "instant_reservation",
+      "provider": "StubHub",
+      "region": "global_storefront_displaying_inr",
+      "source_url": "https://www.stubhub.com/the-weeknd-tickets/performer/714235"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": true,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.52,
+      "financial": 0.52,
+      "intent": 0.9,
+      "overall": 0.61,
+      "proof": 0.49
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "INR",
+      "exposures": [
+        "base_price",
+        "fee",
+        "tax"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Buy a resale event ticket"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "instant_reservation",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "confirm_reservation",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "seller",
+        "role": "seller"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "My Tickets and the order guarantee imply account order/ticket state, but it was not authenticated."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "intent",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "refund",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Buy a resale event ticket",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "events"
+    },
+    "unknowns": [
+      "all-in fees and taxes",
+      "delivery method and transfer timing",
+      "guest checkout",
+      "inventory hold",
+      "listing identity and exact seat",
+      "order placement and reconciliation",
+      "quantity",
+      "refund/cancellation rules"
+    ]
+  },
+  "target_id": "stubhub"
+}

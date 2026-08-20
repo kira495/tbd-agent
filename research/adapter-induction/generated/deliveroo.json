@@ -1,0 +1,420 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "deliveroo.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "delivery postcode",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "delivery address",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.partner",
+        "provider_field": "partner",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.items_and_modifiers",
+        "provider_field": "items and modifiers",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.allergy_instructions",
+        "provider_field": "allergy instructions",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.delivery_or_pickup",
+        "provider_field": "delivery or pickup",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.delivery_window",
+        "provider_field": "delivery window",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.handover_instructions",
+        "provider_field": "handover instructions",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.tip",
+        "provider_field": "tip",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect",
+      "user_presence_required"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "delivery"
+    },
+    "ir_digest": "sha256:8339a5b4bc53caff6a9a75da320540ba38607421d655f860ab0c8406823934b9",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Completion requires partner acceptance, confirmed order, payment state, preparation and rider state, delivered items, and final receipt reconciliation."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://deliveroo.co.uk"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://deliveroo.co.uk/",
+        "https://deliveroo.co.uk/"
+      ],
+      "region": "united_kingdom"
+    },
+    "servicing": [
+      "cancel",
+      "replace",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Deliveroo - Food, Groceries, Pharmacy, Gifts & More. Delivered In A Tap.",
+          "url:https://deliveroo.co.uk/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Enter a postcode to see what we deliver",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Use current location",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Search",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Basket",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Sign up or log in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Continue without accepting cookies",
+        "effect_class": "none",
+        "execution": "read_only",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "account state",
+      "age verification",
+      "allergens",
+      "delivery address",
+      "delivery handover",
+      "fees and minimum",
+      "final receipt",
+      "item availability",
+      "modifiers",
+      "partner acceptance",
+      "partner and menu",
+      "payment methods",
+      "replacement policy for grocery items"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:1068e50a5e65388ee9d57847a66d2cf55670571f419cd067e25a99dd2072fac3",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "deliveroo.application_case.web.v1",
+      "observed_at": "2026-08-17T14:30:00Z",
+      "operation": "application_case",
+      "provider": "Deliveroo",
+      "region": "united_kingdom",
+      "source_url": "https://deliveroo.co.uk/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "fee",
+        "tax",
+        "tip"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Order food for delivery"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [
+      "in_person"
+    ],
+    "proof": {
+      "artifacts": [
+        "Completion requires partner acceptance, confirmed order, payment state, preparation and rider state, delivered items, and final receipt reconciliation."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.delivery",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "replace",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Order food for delivery",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "delivery"
+    },
+    "unknowns": [
+      "account state",
+      "age verification",
+      "allergens",
+      "delivery address",
+      "delivery handover",
+      "fees and minimum",
+      "final receipt",
+      "item availability",
+      "modifiers",
+      "partner acceptance",
+      "partner and menu",
+      "payment methods",
+      "replacement policy for grocery items"
+    ]
+  },
+  "target_id": "deliveroo"
+}

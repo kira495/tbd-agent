@@ -1,0 +1,39 @@
+{
+  "site_id": "playo",
+  "final_url": "https://playo.co/booking?venueId=d88b2552-48cb-45c7-a6f0-aa98e02ec1d4",
+  "page_title": "Check Real-Time Slots Availability at FerroHub Sports | Millers, Vasanth Nagar on Playo",
+  "live_status": "live",
+  "depth": "commit_ready",
+  "account_requirement": "required when proceeding from cart to checkout",
+  "account_entrypoint": "Checkout opened a Login / Sign Up dialog after a signed-out user selected venue, sport, date, time, duration and court and built a cart.",
+  "auth_methods": ["mobile_number_OTP", "Google_sign_in"],
+  "verification_methods": ["SMS_OTP", "Google_consent", "reCAPTCHA"],
+  "guest_checkout": "no guest path observed at checkout gate",
+  "payment_methods": ["unknown_beyond_account_gate"],
+  "pricing_behavior": "Live court and duration pricing is exposed before login; the tested thirty-minute pickleball courts were INR 450 each.",
+  "inventory_hold": "not stated; cart creation succeeded but no hold timer or reservation promise was visible",
+  "irreversible_boundary": "payment submission after authenticated checkout; not reached",
+  "human_gates": ["mobile_OTP_or_Google_sign_in", "reCAPTCHA", "payment_authorization"],
+  "automation_signals": ["Next.js catalog with structured venue data", "semantic sport date time duration and court controls", "reCAPTCHA iframe appears only at checkout login gate", "multi-select court menu can overlay the cart button"],
+  "terms_signals": ["venue-specific equipment and footwear rules", "maximum four players per pickleball court", "global cancellation policy", "venue timing and arrival constraints vary"],
+  "post_purchase": ["account-linked karma points", "support ticket form", "mobile app"],
+  "underlying_stack": ["Playo Next.js marketplace", "Playo first-party booking page", "Google sign-in", "reCAPTCHA"],
+  "autonomy_ceiling": "build_live_cart_then_authentication_handoff",
+  "preflight_opportunities": ["city", "venue", "sport", "date", "start_time", "duration", "court_count", "price_limit", "player_count", "equipment_and_footwear_acknowledgement", "verified_mobile_or_Google_account"],
+  "required_brokers": ["location_context", "account_broker", "OTP_handoff", "payment_broker", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": [
+    "The Bangalore catalog exposed 1,324 venues plus coaching, event and membership listings in the tested session.",
+    "A signed-out venue flow exposed real-time sport, date, start time, duration and individual courts.",
+    "The tested courts displayed INR 450 for thirty minutes and could be added to a cart before login.",
+    "Proceeding from cart opened a mandatory login dialog with mobile OTP or Google sign-in and a reCAPTCHA iframe.",
+    "The venue rules required non-marking shoes and capped a pickleball-court booking at four players."
+  ],
+  "inferences": ["Playo supports deterministic pre-auth preparation but needs a warmed account or just-in-time OTP handoff for execution.", "Venue rules are executable predicates and cannot be represented only as descriptive copy."],
+  "unknowns": ["cart hold semantics", "cart expiry", "payment methods", "final fees", "refund behavior", "OTP resend and rate limits", "whether every venue uses the same checkout"],
+  "notes": "The research cart was not purchased and no phone number or personal data was submitted.",
+  "evidence": [
+    {"stage": "catalog", "method": "live_browser", "source_url": "https://playo.co/venues/bangalore/sports/all", "claim": "Signed-out catalog exposes venue availability, sports and bookability across a large local inventory."},
+    {"stage": "configuration", "method": "live_browser", "source_url": "https://playo.co/booking?venueId=d88b2552-48cb-45c7-a6f0-aa98e02ec1d4", "claim": "Live booking page exposed date, time, duration, courts and price and allowed cart construction before login."},
+    {"stage": "authentication", "method": "live_browser", "source_url": "https://playo.co/booking?venueId=d88b2552-48cb-45c7-a6f0-aa98e02ec1d4", "claim": "Proceeding to checkout required mobile OTP or Google sign-in and displayed reCAPTCHA."}
+  ]
+}

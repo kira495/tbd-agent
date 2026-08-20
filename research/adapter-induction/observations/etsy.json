@@ -1,0 +1,42 @@
+{
+  "observation_version": "1.0",
+  "target_id": "etsy",
+  "observed_at": "2026-08-17T15:00:00Z",
+  "requested_url": "https://www.etsy.com/",
+  "final_url": "https://www.etsy.com/",
+  "page_title": "etsy.com",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Buy a marketplace item from an independent seller",
+  "region": "global_marketplace",
+  "visible_text": [
+    "The live root exposed no stable marketplace DOM in the browser session.",
+    "Etsy is an intermediary marketplace in which independent sellers make, describe, price, customize, ship, and service items.",
+    "A product can be physical, digital, made-to-order, personalized, or a private custom order, with variations and buyer specifications.",
+    "Seller identity, production partner, origin, materials, provenance, processing time, shipping, return, and shop policy are listing-specific facts.",
+    "A bespoke order whose final price was not known at the original listing can require a separate custom order and later payment.",
+    "Buyer and seller may each process address and contact information and act as separate data controllers.",
+    "Order issues begin with the seller and can escalate into an Etsy case after the applicable waiting and eligibility conditions."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["listing", "seller", "variation", "quantity", "personalization", "note to seller", "shipping address", "delivery method", "payment", "shop return policy"],
+  "facts": [
+    {"kind": "access", "claim": "The live root did not expose a stable transaction DOM for safe inspection.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "party", "claim": "The independent seller supplies and fulfills the item; Etsy operates marketplace, payment, messaging, and case mechanisms.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "allocation", "claim": "Listing, seller, variation, personalization, origin, destination, and shop policy determine price, timing, and eligibility.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "Highly customized work can require a later custom-order price rather than treating an initial listing price as final.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "preference", "claim": "Personalization text, variations, custom specifications, and note-to-seller fields are order-critical and should require exact user-supplied values.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "privacy", "claim": "Buyer identity and shipping data can be processed independently by Etsy and the seller.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Cancellation, return, refund, non-delivery, not-as-described claims, and case escalation depend on shop and platform policy.", "confidence": "observed", "evidence_index": 4},
+    {"kind": "proof", "claim": "Proof must include the exact seller/listing/version, customization, delivery promise, taxes or duties, shop policy, payment, shipment, and received artifact.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["selected listing and seller", "availability", "variation", "personalization", "final custom price", "processing time", "shipping and duties", "guest checkout or account", "payment methods", "seller acceptance", "return eligibility", "digital or physical fulfillment"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.etsy.com/", "claim": "The browser reached Etsy but no stable root transaction surface rendered."},
+    {"stage": "seller_and_listing", "method": "official_documentation", "source_url": "https://www.etsy.com/legal/sellers/", "claim": "Current seller policy defines independent seller, listing provenance, customization, pricing, fulfillment, shop policy, cancellation, and marketplace cases."},
+    {"stage": "customization", "method": "official_documentation", "source_url": "https://www.etsy.com/legal/policy/offering-custom-personalized-items/239323926504", "claim": "Official policy defines fixed variations, personalization, buyer notes, and private custom listings."},
+    {"stage": "privacy", "method": "official_documentation", "source_url": "https://www.etsy.com/legal/terms-of-use", "claim": "Official terms state Etsy and sellers can be separate controllers of buyer identity and address data."},
+    {"stage": "dispute", "method": "official_documentation", "source_url": "https://www.etsy.com/legal/policy/cases-policy-effective-through-july-8/1490260487225", "claim": "Official cases policy defines seller contact followed by conditional platform case escalation."}
+  ],
+  "notes": "No listing, seller, personalization, or checkout was opened. Generic retail composition is insufficient unless listing-specific customization and seller policy are preserved."
+}

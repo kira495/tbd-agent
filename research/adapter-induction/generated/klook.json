@@ -1,0 +1,362 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "klook.instant_reservation.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.package_type",
+        "provider_field": "package type",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "date",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "timeslot",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.quantity",
+        "provider_field": "quantity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.guide_language",
+        "provider_field": "guide language",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.hotel_name",
+        "provider_field": "hotel name",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "pickup address",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "instant_reservation",
+      "required_constraints": [],
+      "subject_type": "travel_activity"
+    },
+    "ir_digest": "sha256:f289db6477f1c9672cdae7b9078d2978e9aed7025af71e3875449bb8456f42e7",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Booking confirmation and voucher are separate public post-purchase artifacts."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.klook.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.klook.com/",
+        "https://www.klook.com/en-IN/activity/122979-delhi-city-tour/"
+      ],
+      "region": "new_delhi_india"
+    },
+    "servicing": [
+      "cancel",
+      "refund"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:South Delhi Monuments Tour - Klook India",
+          "url:https://www.klook.com/en-IN/activity/122979-delhi-city-tour/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Package type",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Quantity",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Add to cart",
+        "effect_class": "unknown",
+        "execution": "unknown",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Book now",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Select date and timeslot",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_5"
+      }
+    ],
+    "unknowns": [
+      "account or guest checkout",
+      "activity payment methods",
+      "final taxes and fees",
+      "inventory hold",
+      "operator acceptance versus instant confirmation by product",
+      "voucher activation and identity checks"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:e9835496a46dd1e041b8f6ecc33ab8c0dec85bce69fca30a151d8840d9cb488f",
+  "ir": {
+    "allocation": {
+      "hold": "possible",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "klook.instant_reservation.web.v1",
+      "observed_at": "2026-08-17T13:30:00Z",
+      "operation": "instant_reservation",
+      "provider": "Klook",
+      "region": "new_delhi_india",
+      "source_url": "https://www.klook.com/en-IN/activity/122979-delhi-city-tour/"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.48,
+      "financial": 0.48,
+      "intent": 0.63,
+      "overall": 0.51,
+      "proof": 0.45
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "USD",
+      "exposures": [
+        "base_price",
+        "fee",
+        "tax"
+      ],
+      "payment_timing": "deferred",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a local activity or attraction"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "instant_reservation",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "confirm_reservation",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Booking confirmation and voucher are separate public post-purchase artifacts."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "refund"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a local activity or attraction",
+      "fulfillment": "pickup",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "travel_activity"
+    },
+    "unknowns": [
+      "account or guest checkout",
+      "activity payment methods",
+      "final taxes and fees",
+      "inventory hold",
+      "operator acceptance versus instant confirmation by product",
+      "voucher activation and identity checks"
+    ]
+  },
+  "target_id": "klook"
+}

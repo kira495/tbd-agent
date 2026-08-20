@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Window session guest profile</title>
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="mark">●</span>
+        <div><strong>window</strong><small>SESSION PROFILE BROKER</small></div>
+      </header>
+
+      <h1>Guest data stays in this browser session.</h1>
+      <p class="intro">Window can bind these fields to one exact Booking.com hotel capability. They are not sent to the product website, stored in run receipts, or persisted after the browser session.</p>
+
+      <form id="profile-form" novalidate>
+        <label>Given name<input name="givenName" autocomplete="given-name" maxlength="80" required /></label>
+        <label>Family name<input name="familyName" autocomplete="family-name" maxlength="80" required /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+        <label>Phone, including country code<input name="phone" type="tel" autocomplete="tel" placeholder="+91…" maxlength="18" required /></label>
+        <label>Residence country code<input name="countryCode" autocomplete="country" placeholder="IN" maxlength="2" required /></label>
+        <p id="message" role="status"></p>
+        <button type="submit">Store for this session</button>
+        <button type="button" class="secondary" id="clear-profile">Clear profile</button>
+      </form>
+
+      <section>
+        <strong>Hard boundary</strong>
+        <p>Saving this profile does not authorize disclosure, checkout, reservation submission, or payment. A later exact, expiring confirmation must bind the property, room, dates, cancellation policy, and all-in amount.</p>
+      </section>
+    </main>
+    <script src="../lib/profile-core.js"></script>
+    <script src="profile.js"></script>
+  </body>
+</html>

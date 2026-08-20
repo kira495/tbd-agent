@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "partiful",
+  "observed_at": "2026-08-17T16:31:00Z",
+  "requested_url": "https://partiful.com/",
+  "final_url": "https://partiful.com/",
+  "page_title": "Partiful - Free Online Invitations with RSVP Tracking",
+  "access_status": "partial",
+  "depth": "documented",
+  "intent": "RSVP to an event and manage guest visibility",
+  "region": "community",
+  "visible_text": [
+    "The live public page returned a title but no meaningful body or controls to the browser observer.",
+    "A guest opens an event link in a browser or app, chooses Going, Maybe, or another allowed response, enters name and phone, and verifies an SMS code.",
+    "An RSVP can reveal event information and activity-feed access, but event settings can instead require host approval through Get on the list.",
+    "Hosts can turn RSVPs off, cap attendance, create a waitlist, limit plus-ones, and control mutual invitations and attendee visibility.",
+    "Private events require a direct invite or event link and are not searchable by default.",
+    "A guest can replace a normal RSVP using the original link and phone, but cannot directly change a pending guest-approval request."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["event link", "RSVP response", "name", "phone number", "SMS code", "questionnaire", "plus-ones", "guest approval", "capacity", "waitlist", "visibility"],
+  "facts": [
+    {"kind": "authentication", "claim": "RSVP identity is phone-bound and requires a one-time SMS code even when the invitation arrived by email.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "A standard Going response is an RSVP, while Get on the list is only an admission request pending host approval.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "allocation", "claim": "Capacity, waitlist, guest approval, allowed response types, plus-ones, and mutual invites alter the event's allocation policy.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "principal_gate", "claim": "The SMS code is an explicit human handoff; a phone number alone is insufficient to complete the RSVP.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Changing a normal RSVP replaces the prior response, but guest-approval events do not support the same self-service change operation.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "liability", "claim": "Questionnaire answers may include optional personal data, and phone disclosure to hosts occurs only if the guest chooses to submit it in a questionnaire.", "confidence": "documented", "evidence_index": 4},
+    {"kind": "proof", "claim": "Proof should distinguish verified RSVP, pending approval, waitlisted, approved admission, and ticket access states.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["event", "allowed response", "guest name", "phone access", "SMS code", "guest approval mode", "capacity", "waitlist position", "plus-one count", "questionnaire answers", "visibility", "ticket requirement"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://partiful.com/", "claim": "The live observer received the public title but no useful DOM, so transactional claims were grounded in official help."},
+    {"stage": "rsvp_and_auth", "method": "official_web", "source_url": "https://help.partiful.com/hc/en-us/articles/34230743189787-How-do-I-RSVP-to-an-event-on-Partiful", "claim": "Official help defines browser or app RSVP, response, name, phone, SMS verification, event-detail access, and activity feed."},
+    {"stage": "allocation_policy", "method": "official_web", "source_url": "https://help.partiful.com/hc/en-us/articles/28901391959963-How-do-I-modify-the-types-of-RSVPs-that-are-allowed", "claim": "Official help defines host approval, capacity, waitlist, plus-ones, private links, and mutual-invite controls."},
+    {"stage": "servicing", "method": "official_web", "source_url": "https://help.partiful.com/hc/en-us/articles/26505619906971-How-can-I-change-my-RSVP", "claim": "Official help defines replacement of normal RSVPs and the exception for guest-approval events."},
+    {"stage": "privacy", "method": "official_web", "source_url": "https://help.partiful.com/hc/en-us/articles/40163882341403-Someone-I-don-t-know-invited-me-to-an-event-Do-they-have-my-phone-number", "claim": "Official help states phone numbers are not shared unless the guest opts to submit one in a questionnaire."}
+  ],
+  "notes": "No RSVP, login, SMS, request, or ticket action was attempted. Host approval and waitlist are conditional-allocation effects, not variants of a confirmed RSVP."
+}

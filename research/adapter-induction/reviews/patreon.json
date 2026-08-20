@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:0d757ac1e5a94c54e9748292b54becdf3325c783e5b200260ec1300617e433bb",
+  "input_observation_hash": "sha256:5bf52d143ff96abb87f5c777532bfa5e0e5e281dcb213792fac432f52c34b859",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "complete",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Creator billing model, tier benefits, tax, charge timing, upgrade or downgrade proration, and creator termination are not instance-bound."
+  ],
+  "new_primitives": [],
+  "review_notes": "Subscription scheduling is recognized, but entitlement servicing remains partial. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Bind tier, cadence, billing model, renewal, benefit access, and downgrade state to the creator offer."
+  ],
+  "target_id": "patreon"
+}

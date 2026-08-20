@@ -1,0 +1,32 @@
+{
+  "site_id": "mandarake",
+  "final_url": "https://order.mandarake.co.jp/order/listPage/list?keyword=%E3%83%89%E3%83%A9%E3%81%88%E3%82%82%E3%82%93&lang=en",
+  "page_title": "Mandarake | ドラえもん",
+  "live_status": "live_secondhand_multi_store_with_delayed_invoice",
+  "depth": "commit_ready",
+  "account_requirement": "registration and login are explicit; checkout requirement not pressed",
+  "account_entrypoint": "Registration or Login",
+  "auth_methods": ["Mandarake_account"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown_likely_no",
+  "payment_methods": ["payment_link_after_availability_confirmation", "PayPal_with_trackable_shipping_requirement", "other_methods_not_inspected"],
+  "pricing_behavior": "each Japanese store handles orders separately; stock may also be on a physical shop floor, price can change, shipping is quoted later, and destination regulations can suspend shipment or ordering",
+  "inventory_hold": "order is checked for availability, then invoice/payment link is sent within three days and held for five days after invoicing",
+  "irreversible_boundary": "submitting a store-specific order creates a pending commitment; later payment of confirmed invoice is the financial boundary",
+  "human_gates": ["account", "store_specific_stock_confirmation", "destination_shipping_eligibility", "customs_and_product_compliance", "accept_secondhand_condition_and_no_returns", "shipping_choice", "invoice_payment"],
+  "automation_signals": ["store_filter", "stock_and_storefront_item_distinction", "sold_out_alert", "separate_store_orders", "delayed_invoice", "international_carrier_matrix", "customs_declaration_rules"],
+  "terms_signals": ["no_returns_or_exchanges", "secondhand_items_may_have_damage", "sample_images_may_differ", "prices_subject_to_change", "cannot_undervalue_customs", "country_and_product_specific_shipping_restrictions"],
+  "post_purchase": ["availability_confirmation", "invoice_and_payment_link", "five_day_payment_window", "store_specific_shipping", "customs_clearance", "no_returns"],
+  "underlying_stack": ["Mandarake_account", "independent_branch_inventory", "Japan_Post", "DHL", "UPS", "PayPal", "customs_systems"],
+  "autonomy_ceiling": "discover_and_submit_only_under_pending_order_mandate_then_reapprove_final_invoice_if_shipping_or_total_exceeds_tolerance",
+  "preflight_opportunities": ["destination_country", "branch", "in_stock_vs_storefront", "condition_tolerance", "sample_image_acceptance", "no_return_acceptance", "shipping_methods", "customs_rules", "max_item_and_landed_total", "invoice_expiry"],
+  "required_brokers": ["collector_account_broker", "branch_order_orchestrator", "condition_and_image_evidence_ledger", "shipping_eligibility_monitor", "customs_compliance_resolver", "pending_invoice_state_machine", "payment_broker", "shipment_reconciler"],
+  "observed_facts": ["Doraemon search returned 4,908 items across named branches with in-stock, storefront and sold-out states.", "Mandarake states orders from different branches are handled separately.", "Items are second-hand, returns/exchanges are disallowed, images can be samples and prices can change.", "After an order, Mandarake confirms availability and sends an invoice/payment link within three days, retaining it for five days.", "Shipping and even order acceptance change by country, carrier, product regulation and current route disruptions."],
+  "inferences": ["This is a two-phase commit: submit pending order, then receive store-confirmed invoice.", "A single user intent may fan out into multiple branch orders and shipping charges.", "Dynamic geopolitical and customs rules require a live eligibility service, not static profile fields."],
+  "unknowns": ["registration fields", "checkout fields", "all payment methods", "whether pending order is cancellable", "shipping quote timing and consolidation rules"],
+  "notes": "Inspected live international storefront, Doraemon stock, ordering policy and current shipping notices. No cart, order or account was created.",
+  "evidence": [
+    {"stage": "international_policy", "method": "live_browser", "source_url": "https://order.mandarake.co.jp/order/?lang=en", "claim": "Orders split by branch and international eligibility changes with carrier, country and product regulations."},
+    {"stage": "collector_search", "method": "live_browser", "source_url": "https://order.mandarake.co.jp/order/listPage/list?keyword=%E3%83%89%E3%83%A9%E3%81%88%E3%82%82%E3%82%93&lang=en", "claim": "Doraemon inventory exposes branch, stock state, used-condition caveats, no returns and delayed availability-confirmed invoicing."}
+  ]
+}

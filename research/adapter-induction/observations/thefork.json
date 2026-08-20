@@ -1,0 +1,36 @@
+{
+  "observation_version": "1.0",
+  "target_id": "thefork",
+  "observed_at": "2026-08-17T14:25:00Z",
+  "requested_url": "https://www.thefork.com/",
+  "final_url": "https://www.thefork.com/",
+  "page_title": "thefork.com",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Reserve a restaurant table",
+  "region": "european_marketplace",
+  "visible_text": [
+    "The live root exposed no stable transaction DOM in the browser session.",
+    "TheFork connects diners to restaurants; the reservation agreement is with the restaurant while TheFork's digital and payment services are separate.",
+    "A reservation contains restaurant, date, time, party size, diner identity, and confirmation state.",
+    "Special Offers can be constrained by time slot, date, party size, and booking channel, and can lapse if the party arrives more than 15 minutes late.",
+    "Restaurant availability and honoring of reservations or promotions are not guaranteed by TheFork.",
+    "TheFork PAY, loyalty Yums, loyalty discounts, gift-card conversions, and ordinary pay-at-restaurant behavior are distinct capability families."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["restaurant", "date", "time", "party size", "diner contact", "special offer", "payment mode", "cancellation or no-show terms"],
+  "facts": [
+    {"kind": "access", "claim": "The root was script-dependent and yielded no stable controls during live inspection.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "party", "claim": "Reservation and dining are agreements with the restaurant; TheFork's platform and payment services are distinct.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "allocation", "claim": "Offer validity and restaurant availability depend on exact date, time, party size, restaurant, and booking path.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Booking confirmation records a reservation request or agreement but does not guarantee restaurant fulfillment.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Cancellation, lateness, no-show, restaurant cancellation, loyalty credit, and payment disputes must be handled separately.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "proof", "claim": "Proof must preserve the confirmed slot, party, restaurant, offer terms, payment state, and restaurant-specific policy.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["live search controls", "selected city and restaurant", "slot inventory", "account requirement", "contact fields", "card hold or deposit", "restaurant cancellation terms", "whether TheFork PAY is offered", "offer exclusions", "confirmation delivery"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.thefork.com/", "claim": "The browser reached TheFork but the root exposed no stable booking DOM."},
+    {"stage": "terms", "method": "official_documentation", "source_url": "https://www.thefork.com/legal", "claim": "Current official terms define platform, restaurant, reservation, availability, special offers, lateness, confirmation, loyalty, and payment roles."}
+  ],
+  "notes": "No restaurant or slot was selected. The adapter must not infer that all restaurant reservations require payment or that a platform confirmation guarantees fulfillment."
+}

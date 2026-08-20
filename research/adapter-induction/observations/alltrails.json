@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "alltrails",
+  "observed_at": "2026-08-17T16:05:00Z",
+  "requested_url": "https://www.alltrails.com/",
+  "final_url": "https://www.alltrails.com/",
+  "page_title": "AllTrails: Trail Guides & Maps for Hiking, Camping, and Running | AllTrails",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Start a trail subscription and save trail activity",
+  "region": "outdoors",
+  "visible_text": [
+    "The live root exposes Explore, Saved, Shop, Get app, Log in, trail search, Explore nearby, Create route, and individual trail links.",
+    "The public product surface describes route creation, activity recording, live tracking, recaps, sharing, offline maps, route conversion, and gift membership.",
+    "AllTrails offers free Base plus annual Plus and Peak plans, with offline content in Plus and mobile custom-route creation in Peak.",
+    "All members can create and save routes on the website; a route has geometry, name, description, routing options, statistics, and a privacy setting.",
+    "Subscription billing separately supports trial, renewal, auto-renew control, payment update, decline handling, and refund requests.",
+    "Downloaded trail, park, and area maps are mobile entitlements and require Plus or Peak membership."
+  ],
+  "visible_controls": [
+    {"label": "Trail search", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Explore nearby", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Create route", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Saved", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Gift membership", "kind": "link", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Log in", "kind": "link", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["trail or place", "location", "activity type", "route geometry", "route name", "route privacy", "membership tier", "billing cadence", "payment method", "renewal"],
+  "facts": [
+    {"kind": "allocation", "claim": "Trail discovery and custom-route creation allocate a route by location, geometry, activity, statistics, routing options, and privacy.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Plus and Peak are annual subscription entitlements with renewal controls distinct from saving a free route or activity.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "fulfillment", "claim": "Offline trails, parks, and map areas are downloadable mobile artifacts available only to Plus and Peak members.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Route edit, delete, privacy change, map download, auto-renew off, refund request, and membership change are separate servicing operations.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Saved routes, recorded activity, downloads, and paid entitlements require an authenticated member identity.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "proof", "claim": "Proof should distinguish subscription receipt and renewal state from the saved route or activity artifact itself.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["selected trail or route", "activity type", "route privacy", "Base, Plus, or Peak", "subscription price", "trial availability", "renewal date", "download target", "location permission", "gift recipient"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.alltrails.com/", "claim": "The live public root exposed discovery, saved items, route creation, activity, maps, membership, and authentication surfaces."},
+    {"stage": "route_creation", "method": "official_web", "source_url": "https://support.alltrails.com/hc/en-gb/articles/37270479773204-How-to-create-custom-routes", "claim": "Official help defines route geometry, routing options, statistics, naming, privacy, saving, and web-versus-mobile entitlements."},
+    {"stage": "membership", "method": "official_web", "source_url": "https://support.alltrails.com/hc/en-gb/articles/37186483585556-AllTrails-Plans", "claim": "Official help defines Base, annual Plus, annual Peak, and their distinct feature entitlements."},
+    {"stage": "offline_fulfillment", "method": "official_web", "source_url": "https://support.alltrails.com/hc/en-us/articles/37212750759956-Downloading-parks-for-offline-use", "claim": "Official help defines offline park artifacts, membership eligibility, mobile channel, and download prerequisites."},
+    {"stage": "billing", "method": "official_web", "source_url": "https://support.alltrails.com/hc/en-us/sections/37203987246868-Subscription-billing", "claim": "The official billing section exposes trial, renewal, payment update, auto-renew, decline, and refund operations."}
+  ],
+  "notes": "No account, route, trial, gift, or subscription was created. Route persistence and subscription commitment are modeled as separate effects."
+}

@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "fiverr",
+  "observed_at": "2026-08-17T16:52:00Z",
+  "requested_url": "https://www.fiverr.com/",
+  "final_url": "https://www.fiverr.com/",
+  "page_title": "Fiverr | Freelance services marketplace | Find top global talent",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Order a scoped freelance service",
+  "region": "services_marketplace",
+  "visible_text": [
+    "The live root exposes service search, categories, popular services, Fiverr Pro, sign in, join, India locale, and INR pricing context.",
+    "A client selects a Gig package or custom offer, optional extras, scope and timing, reviews total and service fee, then confirms payment.",
+    "After purchase, required project information must be submitted before the order normally enters In Progress.",
+    "The freelancer delivers work; the client can accept, request revisions, or extend review, and inaction can auto-complete the order.",
+    "Acceptance or timed auto-completion releases payment; revision count and scope depend on the package or offer.",
+    "Mutual cancellation, late-order cancellation, partial refund, milestones, and post-completion support have different rules."
+  ],
+  "visible_controls": [
+    {"label": "Search services", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Service categories", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Fiverr Pro", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign in", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Join", "kind": "button", "href": null, "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["service", "freelancer", "package", "custom offer", "extras", "requirements", "files", "scope", "delivery time", "revisions", "total", "service fee", "payment", "milestones"],
+  "facts": [
+    {"kind": "allocation", "claim": "The order allocates a named freelancer, package or offer, extras, scope, delivery time, revisions, price, and payment method.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Confirm and Pay creates the paid order, but work normally begins only after client requirements are submitted or explicitly skipped by the freelancer.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "fulfillment", "claim": "Delivery enters a review state where the client can accept, request revisions, or extend time; silence can automatically complete the order.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "payment", "claim": "Payment is confirmed up front and released to the freelancer only when the order completes by acceptance or timeout.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Revision, review extension, delivery extension, mutual cancellation, late cancellation, partial refund, dispute, and milestone stop are separate operations.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "liability", "claim": "Automatic completion after the review deadline is a time-triggered external effect and must be surfaced before autonomous purchase.", "confidence": "inferred", "evidence_index": 2},
+    {"kind": "proof", "claim": "Paid order, requirements submitted, in progress, delivered, revision, accepted or auto-completed, payment release, and refund are distinct proofs.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["service and freelancer", "package or custom offer", "extras", "requirements and files", "scope", "delivery date", "revision allowance", "currency and total", "service fee", "payment", "milestones", "auto-completion deadline", "cancellation eligibility"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.fiverr.com/", "claim": "The live root exposed service discovery, categories, locale and currency context, Pro sourcing, and account entry."},
+    {"stage": "purchase", "method": "official_web", "source_url": "https://help.fiverr.com/hc/en-us/articles/360010558038-How-Fiverr-works-for-clients", "claim": "Official help defines package or custom offer, extras, fee review, Confirm and Pay, acceptance, and payment release."},
+    {"stage": "order_lifecycle", "method": "official_web", "source_url": "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process", "claim": "Official help defines requirements, in-progress, delivery, revision, review extension, timed auto-completion, dispute, late, and completed states."},
+    {"stage": "cancellation", "method": "official_web", "source_url": "https://help.fiverr.com/hc/en-us/articles/37552956376977-Cancellations", "claim": "Official help defines mutual cancellation, pre-requirements and very-late exceptions, partial refund, and post-completion limitations."},
+    {"stage": "milestones", "method": "official_web", "source_url": "https://help.fiverr.com/hc/en-us/articles/360010560178-Working-with-Milestones", "claim": "Official help defines per-milestone payment, approval, revision window, next-payment gate, stopping, and cancellation."}
+  ],
+  "notes": "No account, message, order, requirements, payment, or delivery action was attempted. The timed transition from Delivered to Completed is a scheduler obligation the generated adapter must preserve."
+}

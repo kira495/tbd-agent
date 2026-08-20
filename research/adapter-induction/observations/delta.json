@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "delta",
+  "observed_at": "2026-08-17T14:02:00Z",
+  "requested_url": "https://www.delta.com/",
+  "final_url": "https://www.delta.com/",
+  "page_title": "Delta Air Lines | Flights & Plane Tickets + Hotels & Cars",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Book a flight",
+  "region": "india_english",
+  "visible_text": [
+    "The live booking surface defaults to one passenger and exposes origin, destination, trip type, depart/return dates, flexible dates, miles, refundable-only, and advanced search options.",
+    "Flights, stays, cars, vacations, and cruises are distinct products on the same surface.",
+    "The site exposes separate Check-in, My Trips, Flight Status, and change/cancel servicing paths.",
+    "Delta says changes or cancellations can be initiated before departure, but the applicable consequences depend on the ticket and offer terms.",
+    "The page warns that travel may be on other airlines and that specific offer and SkyMiles terms apply.",
+    "The India-English locale was active, so currency, point of sale, payment, and ticketing restrictions remain itinerary dependent."
+  ],
+  "visible_controls": [
+    {"label": "From Origin", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "To Destination", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Trip Type Round Trip", "kind": "combobox", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Depart - Return", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Passenger Count 1", "kind": "combobox", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Shop with Miles", "kind": "checkbox", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Refundable Only", "kind": "checkbox", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Find Flights", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "My Trips", "kind": "tab", "href": "javascript:void(0);", "observed_effect": "navigation"},
+    {"label": "Start a Change", "kind": "link", "href": "https://www.delta.com/apac/en/travel-planning-center/travel-planning-overview#changeorcancel", "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["origin", "destination", "trip type", "dates", "passenger count", "cash or miles", "flexible dates", "refundable-only", "cabin or fare options"],
+  "facts": [
+    {"kind": "allocation", "claim": "The search is configuration only; inventory and exact fare are unresolved until Find Flights and later itinerary selection.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "price", "claim": "No final price is available at the root because itinerary, passenger, point of sale, fare, taxes, and optional services are unresolved.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "party", "claim": "An itinerary may include another operating or marketing airline even when initiated on Delta.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "Find Flights is non-committing; ticket issuance and payment are later effects that were not reached.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "servicing", "claim": "Check-in, trip retrieval, flight status, and change/cancel are separate post-search or post-purchase capabilities.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "proof", "claim": "A safe completion proof must distinguish reservation, ticket issuance, payment receipt, and operating carrier details.", "confidence": "inferred", "evidence_index": 0}
+  ],
+  "unknowns": ["selected itinerary", "operating carrier", "fare family and rules", "baggage allowance", "seat assignment", "taxes and fees", "payment methods", "3-D Secure", "passenger identity fields", "ticketing deadline", "change or refund consequence", "confirmation versus ticket-issued state"],
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://www.delta.com/", "claim": "The live India-English surface exposed itinerary, passenger, cash-or-miles, refundable-only, search, and servicing controls without selecting any values."}
+  ],
+  "notes": "No route, date, passenger, currency, fare, or payment control was changed. Search, reservation, payment, ticketing, and servicing must not collapse into one transition."
+}

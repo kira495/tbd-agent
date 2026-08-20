@@ -1,0 +1,39 @@
+{
+  "observation_version": "1.0",
+  "target_id": "discogs",
+  "observed_at": "2026-08-17T15:09:00Z",
+  "requested_url": "https://www.discogs.com/",
+  "final_url": "https://www.discogs.com/",
+  "page_title": "Discogs - Music Database and Marketplace",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Buy a collectible record from a marketplace seller",
+  "region": "global_marketplace",
+  "visible_text": [
+    "The live root exposed a title but no stable marketplace controls.",
+    "Discogs connects buyers to independent sellers and does not possess items, verify condition, or control seller shipping.",
+    "Release identity and the exact seller listing are separate: media condition, sleeve condition, grading comments, edition, seller terms, location, and price belong to the listing.",
+    "Placing an order accepts seller terms and creates a four-calendar-day payment obligation.",
+    "Shipping address must match payment-provider requirements or the seller may cancel; customs and import charges can arise after order processing.",
+    "Marketplace availability is jurisdiction-restricted and location circumvention is prohibited.",
+    "Condition, misgrading, damage, and non-delivery disputes are handled with seller and payment provider because Discogs cannot inspect the goods."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["release", "seller listing", "media condition", "sleeve condition", "listing comments", "seller terms", "shipping method", "payment", "matching address", "customs"],
+  "facts": [
+    {"kind": "access", "claim": "The root did not expose a stable transaction DOM during inspection.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "party", "claim": "The independent seller owns and ships the item; Discogs supplies marketplace records and checkout but cannot verify condition or shipping.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "allocation", "claim": "Release identity alone is insufficient; exact seller listing, grading, comments, terms, location, and shipping compose the item offered.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Order placement accepts seller terms and starts a four-day payment obligation before fulfillment.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Jurisdiction and matching service/payment shipping address can gate or cancel the transaction.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "Customs, import tax, and delivery charges can remain outside the processed order total.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Non-delivery, damage, and misgrading require seller communication and possibly payment-provider dispute rather than platform item adjudication.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Proof must preserve release and listing identity, grading, seller terms, address, payment, shipment, received condition, and dispute channel.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["live listing controls", "selected release and pressing", "seller", "condition", "grading evidence", "shipping quote", "payment method", "address match", "customs", "seller acceptance", "tracking", "received condition"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.discogs.com/", "claim": "The browser reached Discogs but the root transaction surface did not render stably."},
+    {"stage": "marketplace_terms", "method": "official_documentation", "source_url": "https://support.discogs.com/hc/en-us/articles/14587773391501-Buyer-Policy", "claim": "Current Buyer Policy defines parties, condition and seller terms, four-day payment, address matching, jurisdiction, customs, protected payment, and disputes."}
+  ],
+  "notes": "No release or listing was opened. A record database entry must never be confused with a specific physical seller listing."
+}

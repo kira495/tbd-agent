@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "ticket_tailor",
+  "observed_at": "2026-08-17T13:10:00Z",
+  "requested_url": "https://www.tickettailor.com/",
+  "final_url": "https://www.tickettailor.com/checkout/view-event/id/8716417/chk/333dc574899d9af009f548e27ca55625/?modal_widget=true&widget=true",
+  "page_title": "Select tickets - Whiz BANG! – Last Best Comedy",
+  "access_status": "live",
+  "depth": "flow",
+  "intent": "Buy or register for a ticket to a listed event",
+  "region": "us_sample_event",
+  "visible_text": [
+    "Checkout presents Tickets, Details, and Review stages.",
+    "General Admission is USD 17.50, shown as USD 15.00 plus USD 2.50 booking fee.",
+    "Reserved Table includes two tickets and is USD 42.50; Front Row Reserved is USD 22.50.",
+    "Every ticket quantity currently displays zero items and the page total is USD 0.00.",
+    "The public event page offers Manage Tickets, organizer contact, and a separate Buy Tickets entry."
+  ],
+  "visible_controls": [
+    {"label": "General Admission quantity 0 to 6", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Reserved Table quantity 0 to 3", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Front Row Reserved quantity 0 to 6", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Next", "kind": "button", "href": null, "observed_effect": "possible_hold"},
+    {"label": "Manage Tickets", "kind": "link", "href": "https://www.tickettailor.com/self-service/lastbestcomedy", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["ticket type", "ticket quantity"],
+  "facts": [
+    {"kind": "allocation", "claim": "Ticket type and quantity are selected before attendee details; reserved seating is also a supported platform capability.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "price", "claim": "The selected event discloses base price and booking fee per ticket before the details stage.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "The visible Next control advances toward Details and Review; the final purchase boundary was not crossed.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "servicing", "claim": "A separate self-service Manage Tickets entry exists.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "proof", "claim": "The platform advertises automatic order confirmations and ticket-holder check-in records.", "confidence": "observed", "evidence_index": 0}
+  ],
+  "unknowns": ["account requirement at attendee details", "payment methods", "inventory hold and TTL after quantity selection", "refund and cancellation terms for the sample event", "final submit control and idempotency"],
+  "evidence": [
+    {"stage": "event", "method": "live_browser", "source_url": "https://www.tickettailor.com/events/lastbestcomedy/2311109", "claim": "A live event page exposed Buy Tickets, Manage Tickets, organizer contact, event time, venue, age limit, and price."},
+    {"stage": "ticket_selection", "method": "live_browser", "source_url": "https://www.tickettailor.com/checkout/view-event/id/8716417/chk/333dc574899d9af009f548e27ca55625/", "claim": "Signed-out checkout exposed ticket types, quantity controls, per-ticket booking fees, zero default quantity, and later Details and Review stages."}
+  ],
+  "notes": "No ticket quantity was changed and Next was not pressed. The event was a current example linked from Ticket Tailor's own discovery surface."
+}

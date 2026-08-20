@@ -1,0 +1,33 @@
+{
+  "site_id": "steam",
+  "final_url": "https://store.steampowered.com/",
+  "page_title": "Welcome to Steam",
+  "live_status": "live_regional_digital_game_marketplace",
+  "depth": "commit_ready",
+  "account_requirement": "Steam account required for licenses, library, gifts and most purchases",
+  "account_entrypoint": "login or Join Steam",
+  "auth_methods": ["Steam_account", "Steam_Guard_if_enabled"],
+  "verification_methods": ["email", "account_security", "billing_address_or_issuer_checks"],
+  "guest_checkout": "no for account-bound game licenses",
+  "payment_methods": ["regional_store_payment_methods", "Steam_Wallet", "gift_purchase_where_supported"],
+  "pricing_behavior": "regional INR pricing, sales, bundles, preorder pricing, subscriptions and free-to-play products; taxes may be included where applicable",
+  "inventory_hold": "digital supply is not scarce; sale price can expire and a failed purchase may leave a pending bank authorization",
+  "irreversible_boundary": "purchase creates an account-bound license; consuming, modifying or transferring some products can reduce refund eligibility",
+  "human_gates": ["account_and_security", "store_country", "product_edition_or_bundle", "hardware_compatibility", "age_or_content", "payment", "gift_recipient_if_any", "subscription_or_preorder_terms"],
+  "automation_signals": ["regional_store", "wishlist", "sale", "bundle", "preorder", "free_to_play", "subscription", "gift", "refund_request"],
+  "terms_signals": ["Steam_Subscription_Agreement", "refund_windows_by_product_type", "DLC_consumption_or_modification_exceptions", "in_game_purchase_rules", "gift_and_preorder_rules"],
+  "post_purchase": ["library_entitlement", "download_and_install", "DLC_or_in_game_content", "playtime_tracking", "refund_eligibility_tracking", "subscription_renewal_or_cancel"],
+  "underlying_stack": ["Steam_identity", "regional_store", "license_entitlements", "Steam_Wallet_and_payments", "downloads_and_client", "refunds"],
+  "autonomy_ceiling": "purchase_only_with_exact_license_edition_compatibility_price_and_refund_mandate; never play_or_consume_to_cross_refund_boundary_without_scope",
+  "preflight_opportunities": ["store_country", "platform_and_hardware", "age_rating", "edition_and_DLC", "bundle_ownership_overlap", "sale_expiry", "max_total", "gift_or_self", "refund_window", "subscription_or_preorder"],
+  "required_brokers": ["gaming_account_broker", "regional_catalog_resolver", "hardware_compatibility_checker", "license_and_bundle_normalizer", "payment_broker", "download_entitlement_manager", "refund_deadline_and_playtime_guard"],
+  "observed_facts": ["The live store showed an India storefront with INR prices, sales, preorders and free-to-play products.", "Steam's official refund policy generally distinguishes games, DLC, in-game purchases, subscriptions, preorders and gifts rather than applying one universal rule.", "Steam documents that a failed purchase can produce a pending bank authorization and may allow retrying the sale price for a limited period."],
+  "inferences": ["A game recommendation is not executable until store region, hardware compatibility, edition and existing-library overlap are resolved.", "Post-purchase automation must avoid consuming an entitlement past its refund boundary unless the user authorized that activity."],
+  "unknowns": ["current India payment methods", "account creation verification", "age gates", "gift region restrictions", "exact product-specific refund exceptions"],
+  "notes": "Inspected the live India storefront and current official refund and billing support pages; no account, cart, purchase, download or refund was initiated.",
+  "evidence": [
+    {"stage": "storefront", "method": "live_browser", "source_url": "https://store.steampowered.com/", "claim": "The store exposes regional INR pricing, sales, preorders and multiple entitlement types."},
+    {"stage": "refunds", "method": "official_web", "source_url": "https://store.steampowered.com/steam_refunds/?curator_clanid=45028425", "claim": "Refund eligibility varies by product type, timing and consumption or transfer state."},
+    {"stage": "payment_failure", "method": "official_web", "source_url": "https://help.steampowered.com/en/faqs/view/002F-D14F-9E51-937B", "claim": "Failed checkout can coexist with a pending bank authorization and a limited sale-price retry window."}
+  ]
+}

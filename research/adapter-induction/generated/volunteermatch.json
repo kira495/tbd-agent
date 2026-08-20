@@ -1,0 +1,442 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "credential",
+      "profile",
+      "reconciliation"
+    ],
+    "capability_id": "volunteermatch.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.listing_type",
+        "provider_field": "listing type",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.keyword",
+        "provider_field": "keyword",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.skill",
+        "provider_field": "skill",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.interest",
+        "provider_field": "interest",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.radius",
+        "provider_field": "radius",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.virtual_or_onsite",
+        "provider_field": "virtual or onsite",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.cause",
+        "provider_field": "cause",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.name",
+        "provider_field": "name",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.email",
+        "provider_field": "email",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.resume",
+        "provider_field": "resume",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.cover_letter",
+        "provider_field": "cover letter",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.portfolio",
+        "provider_field": "portfolio",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.screening_answers",
+        "provider_field": "screening answers",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect",
+      "user_presence_required"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "community"
+    },
+    "ir_digest": "sha256:aa94a3a87fead58d88d332056f6206deb4a73e04b1d8991b2f68a8056dc042a1",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Application submission, manual mark-as-applied state, and organization acceptance are separate evidence states."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.idealist.org"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.volunteermatch.org/",
+        "https://www.idealist.org/volunteermatch"
+      ],
+      "region": "community"
+    },
+    "servicing": [],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:VolunteerMatch is now part of Idealist",
+          "url:https://www.idealist.org/volunteermatch"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Volunteer Opportunities",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Keyword, skill, or interest",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Location",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Radius",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Log In",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Sign Up",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "application channel",
+      "candidate identity",
+      "cover letter",
+      "eligibility",
+      "location and radius",
+      "opportunity",
+      "organization decision",
+      "payment timing not established",
+      "post-commit servicing not observed",
+      "resume",
+      "screening answers",
+      "skills and interests",
+      "virtual or onsite"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:906ca83742a6839cc37922c10d2e54b1340d5592c8bc35ec3cdd8f7735007fb4",
+  "ir": {
+    "allocation": {
+      "hold": "not_applicable",
+      "hold_ttl_seconds": null,
+      "mode": "eligibility"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "volunteermatch.application_case.web.v1",
+      "observed_at": "2026-08-17T16:24:00Z",
+      "operation": "application_case",
+      "provider": "VolunteerMatch",
+      "region": "community",
+      "source_url": "https://www.idealist.org/volunteermatch"
+    },
+    "commitment": {
+      "binding_event": "application submission",
+      "can_bind_offline": false,
+      "cancellation": "unknown",
+      "terms_instance_specific": true,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.3,
+      "intent": 0.9,
+      "overall": 0.69,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "unknown"
+      ],
+      "payment_timing": "unknown",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Express interest in a volunteer opportunity"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [
+        "unpaid_placement_application"
+      ],
+      "mapping": "custom_effect",
+      "new_primitives": [
+        "unpaid_placement_application"
+      ]
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [
+      "legal_attestation"
+    ],
+    "proof": {
+      "artifacts": [
+        "Application submission, manual mark-as-applied state, and organization acceptance are separate evidence states."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [],
+      "status": "unsupported_by_surface"
+    },
+    "subject": {
+      "description": "Express interest in a volunteer opportunity",
+      "fulfillment": "government_issuance",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "community"
+    },
+    "unknowns": [
+      "application channel",
+      "candidate identity",
+      "cover letter",
+      "eligibility",
+      "location and radius",
+      "opportunity",
+      "organization decision",
+      "payment timing not established",
+      "post-commit servicing not observed",
+      "resume",
+      "screening answers",
+      "skills and interests",
+      "virtual or onsite"
+    ]
+  },
+  "target_id": "volunteermatch"
+}

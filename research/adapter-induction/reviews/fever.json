@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:db1797820283113d25a30d8c56945f09763a65588391be31a37b9048b08a433e",
+  "input_observation_hash": "sha256:9aebc53583f60dc43f12431e58382c1d30bbd39536f50aa725e0aa8eb431f3bd",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "unknowable",
+    "financial_semantics": "unknowable",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "unknown_correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "unknowable",
+    "proof_and_reconciliation": "unsupported_by_surface",
+    "required_claims": "unknowable",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "The signed-out surface did not expose enough of the selected experience checkout, proof, or servicing flow to validate a dispatchable adapter."
+  ],
+  "new_primitives": [],
+  "review_notes": "Unknown is the correct outcome for the unobserved commitment boundary. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Keep promotion at preparation only until a recorded, non-purchasing flow establishes fields, price, ticket issuance, and cancellation terms."
+  ],
+  "target_id": "fever"
+}

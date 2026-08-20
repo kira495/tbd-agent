@@ -1,0 +1,423 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "instacart.physical_order.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "delivery address",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.store",
+        "provider_field": "store",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.delivery_or_pickup",
+        "provider_field": "delivery or pickup",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.items",
+        "provider_field": "items",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.quantity_or_weight",
+        "provider_field": "quantity or weight",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.replacement_choice",
+        "provider_field": "replacement choice",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.item_instructions",
+        "provider_field": "item instructions",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.delivery_window",
+        "provider_field": "delivery window",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fees",
+        "provider_field": "fees",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.tip",
+        "provider_field": "tip",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "EBT allocation",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "physical_order",
+      "required_constraints": [],
+      "subject_type": "delivery"
+    },
+    "ir_digest": "sha256:e5326faccc6890bb680c4eeff8b4ec758cf2796687ba677b644293a07c6ea8ac",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "A safe result reconciles ordered, replaced, refunded, delivered, and charged items against the final receipt and released holds."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.instacart.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.instacart.com/",
+        "https://www.instacart.com/"
+      ],
+      "region": "san_francisco_bay_area_default"
+    },
+    "servicing": [
+      "refund",
+      "replace",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Instacart | Grocery Delivery or Pickup from Local Stores Near You",
+          "url:https://www.instacart.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Search",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Search",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "All stores in San Francisco Bay Area",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Pickup",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Sign up",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "Log in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "account requirement at checkout",
+      "actual address",
+      "age-restricted items",
+      "authorization amount",
+      "delivery access",
+      "final total",
+      "final weight",
+      "inventory",
+      "payment methods",
+      "replacement preferences",
+      "selected retailer",
+      "shopper acceptance"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:8b7faa2b628aa6730721d214571f5dc4cdb6a9f421f29f3c5475f04d2c3fd59a",
+  "ir": {
+    "allocation": {
+      "hold": "possible",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "instacart.physical_order.web.v1",
+      "observed_at": "2026-08-17T14:33:00Z",
+      "operation": "physical_order",
+      "provider": "Instacart",
+      "region": "san_francisco_bay_area_default",
+      "source_url": "https://www.instacart.com/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "authorization_hold",
+        "base_price",
+        "deposit",
+        "fee",
+        "tax",
+        "tip"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Order groceries with substitutions and delivery"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "physical_order",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "place_order",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "A safe result reconciles ordered, replaced, refunded, delivered, and charged items against the final receipt and released holds."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.delivery",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "refund",
+        "replace",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Order groceries with substitutions and delivery",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "delivery"
+    },
+    "unknowns": [
+      "account requirement at checkout",
+      "actual address",
+      "age-restricted items",
+      "authorization amount",
+      "delivery access",
+      "final total",
+      "final weight",
+      "inventory",
+      "payment methods",
+      "replacement preferences",
+      "selected retailer",
+      "shopper acceptance"
+    ]
+  },
+  "target_id": "instacart"
+}

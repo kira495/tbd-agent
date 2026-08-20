@@ -1,0 +1,32 @@
+{
+  "site_id": "heritage_auctions",
+  "final_url": "https://entertainment.ha.com/c/search/results.zx?archive_state=5327&auction_name=7435&auction_year=2025&dept=2182&layout=gallery&mode=archive&sb=1&si=2&sold_status=1526~1524",
+  "page_title": "Heritage Auctions Search",
+  "live_status": "live_high_value_auction_and_aftermarket_offer_platform",
+  "depth": "flow_surface",
+  "account_requirement": "sign-in or free registration gates sold prices, wantlists, bidding and owner offers",
+  "account_entrypoint": "Welcome Sign-In | Register or Join free and quick",
+  "auth_methods": ["Heritage_MyHeritage_account"],
+  "verification_methods": ["unknown", "bidder_approval_likely_but_not_observed"],
+  "guest_checkout": "no for bidding or offers",
+  "payment_methods": ["not_inspected"],
+  "pricing_behavior": "hammer/sold price, buyer premium, after-sale owner offer, shipping and tax are separate; high-value objects can be reoffered at explicit thresholds",
+  "inventory_hold": "auction bid is binding; Make Offer to Owner remains contingent",
+  "irreversible_boundary": "placing a bid or an owner offer that can be accepted",
+  "human_gates": ["account_and_bidder_identity", "auction_terms", "high_value_budget", "provenance_and_condition", "shipping_or_collection", "payment_authorization", "possible_source_of_funds_review"],
+  "automation_signals": ["wantlists", "past_sale_prices", "auction_archive", "live_auction_video", "Make_Offer_to_Owner", "free_appraisal", "consignment", "high_value_filters"],
+  "terms_signals": ["Terms_and_Conditions_of_Auction", "website_and_mobile_use_agreement", "SMS_terms", "nonpayment_does_not_necessarily_relieve_bidder_obligation"],
+  "post_purchase": ["invoice_and_payment", "specialist_shipping", "collection", "owner_aftermarket_offer", "consignment_or_resale"],
+  "underlying_stack": ["Heritage_identity", "signature_auction_engine", "live_bidding", "owner_offer_network", "international_offices"],
+  "autonomy_ceiling": "research_and_watchlist_autonomously; high_value_bids_and_owner_offers_require_explicit_asset_specific_mandate",
+  "preflight_opportunities": ["auction_and_session", "lot_and_provenance", "condition", "maximum_hammer", "buyer_premium", "tax", "shipping_or_collection", "aftermarket_offer_policy", "max_landed_total"],
+  "required_brokers": ["high_value_bidder_account_broker", "provenance_and_condition_ledger", "bid_mandate_engine", "premium_tax_and_shipping_calculator", "payment_and_compliance_broker", "custody_and_resale_ledger"],
+  "observed_facts": ["The Walking Dead archive contained hundreds of official props and costumes across three signature-auction sessions.", "Sold prices were hidden until sign-in or free registration.", "Some items allowed Make Offer to Owner at high explicit thresholds after the original sale.", "Wantlists, past-sale prices, live video, appraisals and consignment are first-class workflows."],
+  "inferences": ["Collector ownership continues after purchase: custody, appraisal and resale intent should be modeled.", "High-value auction commitments need asset-specific authority and enhanced payment/compliance checks."],
+  "unknowns": ["registration fields", "bidder limits_or_deposits", "buyer premium", "payment methods", "shipping and tax", "identity or source-of-funds thresholds"],
+  "notes": "Inspected live official Walking Dead auction archive and platform terms surface. No account, offer or bid was created.",
+  "evidence": [
+    {"stage": "archive", "method": "live_browser", "source_url": "https://entertainment.ha.com/c/search/results.zx?archive_state=5327&auction_name=7435&auction_year=2025&dept=2182&layout=gallery&mode=archive&sb=1&si=2&sold_status=1526~1524", "claim": "Archive gates prices behind account identity and supports post-sale Make Offer to Owner workflows."},
+    {"stage": "terms", "method": "official_web", "source_url": "https://www.ha.com/c/ref/terms-and-conditions.zx?view=hbo-terms", "claim": "Official auction terms state nonpayment does not necessarily relieve a bidder of the obligation."}
+  ]
+}

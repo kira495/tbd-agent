@@ -1,0 +1,57 @@
+{
+  "site_id": "bookmyshow",
+  "final_url": "https://in.bookmyshow.com/movies/mumbai/seat-layout/ET00439318/CSWO/15410/20260817",
+  "page_title": "Movie Tickets, Plays, Sports, Events & Cinemas nearby - BookMyShow",
+  "live_status": "live",
+  "depth": "flow",
+  "account_requirement": "optional_before_seat_selection; unknown_at_payment",
+  "account_entrypoint": "Header exposes a Sign in button, but city, title, cinema, showtime, ticket quantity, price class, row and available seats were reachable signed out.",
+  "auth_methods": ["sign_in_entry_observed", "specific_methods_unknown"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown; signed-out preparation reaches seat selection",
+  "payment_methods": ["card_offers_observed", "checkout_methods_unknown"],
+  "pricing_behavior": "Ticket base price varies by cinema format and seat class; observed classes ranged from INR 340 to INR 1,140. Final convenience fee and taxes were not exposed before selecting seats.",
+  "inventory_hold": "unknown; selecting seats may create a temporary hold and was deliberately not performed",
+  "irreversible_boundary": "payment confirmation after seat selection; exact checkout boundary not crossed",
+  "human_gates": ["possible_login_or_contact_verification_at_checkout", "possible_card_authentication", "payment_confirmation"],
+  "automation_signals": ["structured URLs for title/date/cinema", "semantic buttons for showtimes", "accessible seat-selection alternative", "no CAPTCHA observed before seat selection"],
+  "terms_signals": ["Terms and Conditions linked globally", "cinema-level cancellation available and non-cancellable labels differ"],
+  "post_purchase": ["24/7 customer care link", "resend booking confirmation surface"],
+  "underlying_stack": ["BookMyShow first-party web flow", "seat map plus accessible list representation"],
+  "autonomy_ceiling": "prepare_to_seat_selection_without_login_observed",
+  "preflight_opportunities": ["city", "title", "date", "cinema", "showtime", "format", "ticket_count", "seat_class", "cancellation_requirement", "maximum_base_price"],
+  "required_brokers": ["profile_and_preferences", "account_broker_at_checkout_unknown", "payment_broker", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": [
+    "The signed-out homepage exposes city selection and a Sign in button.",
+    "A live movie flow reached cinema and showtime selection without authentication.",
+    "Venues are explicitly labelled cancellation available or non-cancellable.",
+    "The flow defaults to two tickets but exposes one through ten.",
+    "The accessible flow exposes ticket class, row and individual seat availability."
+  ],
+  "inferences": [
+    "A provider adapter can deterministically prepare a candidate through seat choice.",
+    "Cancellation preference must be a hard predicate because it varies by venue within one listing."
+  ],
+  "unknowns": ["account requirement at checkout", "checkout contact fields", "final fee calculation", "payment methods", "hold duration", "3DS behavior"],
+  "notes": "Observed live from homepage through the accessible seat-selection list. No seat was selected, so no inventory was held and no personal data was transmitted.",
+  "evidence": [
+    {
+      "stage": "account_entry",
+      "method": "live_browser",
+      "source_url": "https://in.bookmyshow.com/",
+      "claim": "Signed-out homepage exposes city selection and Sign in while allowing discovery."
+    },
+    {
+      "stage": "inventory",
+      "method": "live_browser",
+      "source_url": "https://in.bookmyshow.com/movies/mumbai/awarapan-2/buytickets/ET00439318/20260817?etCodes=ET00439318&language=hindi&refEventCode=ET00439318",
+      "claim": "Live showtimes and cinema-specific cancellation status are available before login."
+    },
+    {
+      "stage": "configuration",
+      "method": "live_browser",
+      "source_url": "https://in.bookmyshow.com/movies/mumbai/seat-layout/ET00439318/CSWO/15410/20260817",
+      "claim": "Signed-out flow exposes quantity, price class, row and seat availability through an accessibility interface."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "site_id": "nintendo_store",
+  "final_url": "https://www.nintendo.com/us/store/",
+  "page_title": "My Nintendo Store - Nintendo Official Site",
+  "live_status": "live_us_mixed_digital_and_physical_store",
+  "depth": "flow_surface",
+  "account_requirement": "Nintendo Account required for digital entitlements; physical checkout account or guest behavior not inspected",
+  "account_entrypoint": "Log in / Sign up",
+  "auth_methods": ["Nintendo_Account"],
+  "verification_methods": ["email_or_account_security", "age_or_parental_controls", "shipping_and_payment_checks_for_physical_goods"],
+  "guest_checkout": "unknown for physical merchandise; no for account-bound digital games and memberships",
+  "payment_methods": ["store_payment", "Nintendo_eShop_balance_or_supported_methods_unknown"],
+  "pricing_behavior": "US-region store mixes digital games and DLC, hardware, merchandise and memberships; physical shipping and taxes differ from instant digital delivery",
+  "inventory_hold": "physical items can have stock and shipping constraints; digital offers and sales can expire",
+  "irreversible_boundary": "digital entitlement purchase or physical order placement; these have different cancellation, fulfillment and return behavior",
+  "human_gates": ["country_and_account_region", "Nintendo_account", "digital_or_physical_format", "console_compatibility", "edition_or_DLC", "shipping_address_for_physical", "age_or_parental_control", "payment", "membership_renewal_if_any"],
+  "automation_signals": ["games", "DLC", "hardware", "merchandise", "membership", "free_shipping_threshold", "account_bound_downloads"],
+  "terms_signals": ["refunds_and_returns", "Nintendo_Account_terms", "shipping_restrictions", "digital_purchase_terms", "membership_terms"],
+  "post_purchase": ["digital_library_or_download", "physical_fulfillment", "shipment_tracking", "return_or_refund", "membership_renewal_or_cancel"],
+  "underlying_stack": ["Nintendo_Account", "US_storefront", "digital_entitlements", "physical_inventory_and_fulfillment", "payments", "memberships"],
+  "autonomy_ceiling": "purchase_only_after_classifying_digital_physical_or_recurring_and_resolving_region_compatibility_delivery_and_refund_terms",
+  "preflight_opportunities": ["user_and_account_country", "console_model", "digital_or_physical", "base_game_ownership", "edition_and_DLC", "inventory", "shipping_destination", "tax_and_total", "membership_renewal", "returnability"],
+  "required_brokers": ["console_account_broker", "regional_catalog_resolver", "format_and_compatibility_checker", "digital_license_broker", "physical_fulfillment_broker", "payment_broker", "returns_and_subscription_manager"],
+  "observed_facts": ["The US store combines games, DLC, hardware, merchandise and memberships rather than one homogeneous transaction type.", "It advertises free shipping above a threshold with restrictions and exposes Nintendo Account and refund/return surfaces."],
+  "inferences": ["A domain-level adapter is too coarse because digital licenses, physical goods and recurring memberships have different commitment boundaries.", "The agent must prevent a region or format mismatch even when the title name is identical."],
+  "unknowns": ["physical guest checkout", "payment methods", "digital refund finality", "US shipping restrictions", "family and child account approvals"],
+  "notes": "Inspected the live US store surface; no account, cart, digital download, membership or physical order was created.",
+  "evidence": [
+    {"stage": "storefront", "method": "live_browser", "source_url": "https://www.nintendo.com/us/store/", "claim": "One storefront mixes digital licenses, physical fulfillment and recurring memberships, each needing a different execution contract."}
+  ]
+}

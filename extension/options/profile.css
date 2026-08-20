@@ -1,0 +1,20 @@
+:root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #f2efe7; color: #121815; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; }
+main { width: min(100%, 560px); margin: 0 auto; padding: 24px; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 38px; }
+header div { display: grid; }
+header strong { font: 800 20px Georgia, serif; }
+header small { font-size: 9px; letter-spacing: .18em; }
+.mark { color: #d8ff58; -webkit-text-stroke: 1px #121815; font-size: 26px; }
+h1 { font: 500 38px/1.02 Georgia, serif; letter-spacing: -.04em; margin: 0 0 14px; }
+.intro { color: #53605a; line-height: 1.55; margin-bottom: 28px; }
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+input { width: 100%; border: 1px solid #121815; background: #faf8f1; border-radius: 0; padding: 13px 12px; font: 500 15px/1.2 inherit; text-transform: none; letter-spacing: 0; }
+button { border: 1px solid #121815; background: #121815; color: white; min-height: 46px; padding: 10px 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+button.secondary { background: transparent; color: #121815; }
+#message { min-height: 20px; margin: 0; color: #8d2f24; font-size: 13px; }
+#message.ok { color: #31580e; }
+section { border-top: 1px solid #b7b1a5; margin-top: 30px; padding-top: 18px; }
+section p { color: #53605a; font-size: 13px; line-height: 1.5; }

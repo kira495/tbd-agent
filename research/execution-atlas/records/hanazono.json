@@ -1,0 +1,32 @@
+{
+  "site_id": "hanazono",
+  "final_url": "https://book.hanazononiseko.com/public/booking/order02.jsf?mv=1&vs=winter&slcid=2c9990187184e3a901719b62403949ec",
+  "page_title": "Niseko Hanazono Resort",
+  "live_status": "live",
+  "depth": "commit_ready",
+  "account_requirement": "unknown; product configuration is public and account or guest decision occurs later",
+  "account_entrypoint": "No login requirement appeared before the lesson-configuration dialog.",
+  "auth_methods": ["unknown"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown; public flow collects guest-specific fields before cart",
+  "payment_methods": ["unknown"],
+  "pricing_behavior": "Multi-currency display with date-dependent confirmation; tested full-day private ski lesson displayed JPY 93,000 and JPY 87,000 values and warned to select a date to confirm pricing.",
+  "inventory_hold": "unknown; no required fields were filled and item was not added to cart",
+  "irreversible_boundary": "cart checkout and payment submission; not reached",
+  "human_gates": ["guest_names_and_ages", "ability_level", "meeting_point", "meet_time", "date_specific_availability", "payment_authorization"],
+  "automation_signals": ["PrimeFaces JSF postback workflow with ViewState", "public catalog routes across vendors categories types and products", "RoomBoss system-provider privacy link", "currency and language selectors", "required fields are product-specific"],
+  "terms_signals": ["season-specific winter and summer booking terms", "product-specific peak-season blackout dates", "age and group distinctions", "privacy consent disclosure"],
+  "post_purchase": ["unknown"],
+  "underlying_stack": ["Hanazono marketing site", "RoomBoss-hosted PrimeFaces/JSF booking engine", "multiple resort vendors"],
+  "autonomy_ceiling": "populate_product_specific_configuration_before_cart",
+  "preflight_opportunities": ["vendor", "lesson_discipline", "private_or_group", "date", "days", "guest_names", "guest_ages", "ability_level", "meeting_point", "lesson_goals", "notes", "guest_count", "meet_time", "language", "currency", "maximum_confirmed_price"],
+  "required_brokers": ["traveler_profile_vault", "skill_and_eligibility_profile", "schema_on_read_form_filler", "account_broker_if_required_later", "payment_broker", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": ["The booking engine aggregates activities, rentals, ski schools and guiding from multiple vendors.", "A public path reached NISS private ski lesson products without login.", "Products distinguish full-day, kids, early-season, morning, afternoon and twilight offers with blackout windows.", "The selected private lesson requested date, days, names, ages, ability, meeting point, goals, notes, guest count and meet time.", "Displayed price remains provisional until a date is selected.", "No item was added to cart."],
+  "inferences": ["The form contract is product-specific even inside one provider and must be discovered after product selection.", "A generic traveler profile can prefill names and ages, but subjective ability, meeting point and goals need intent-scoped values or approval."],
+  "unknowns": ["account requirement after cart", "guest checkout", "hold semantics", "final fees", "payments", "3DS", "cancellation and refund terms for selected lesson"],
+  "notes": "Deep public trace to product configuration; no fields were filled and no cart or inventory hold was created.",
+  "evidence": [
+    {"stage": "channel_handoff", "method": "live_browser", "source_url": "https://hanazononiseko.com/en", "claim": "Marketing site routes winter products to a separate multi-vendor booking engine and links season-specific terms."},
+    {"stage": "configuration", "method": "live_browser", "source_url": "https://book.hanazononiseko.com/public/booking/order02.jsf?mv=1&vs=winter&slcid=2c9990187184e3a901719b62403949ec", "claim": "Public NISS private-lesson flow exposes product-specific participant, skill, meeting, schedule and price-confirmation fields before cart."}
+  ]
+}

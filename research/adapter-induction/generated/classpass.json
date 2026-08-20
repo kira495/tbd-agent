@@ -1,0 +1,373 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "classpass.subscription_trial.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.membership_plan",
+        "provider_field": "membership plan",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.monthly_credits",
+        "provider_field": "monthly credits",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.class_or_appointment",
+        "provider_field": "class or appointment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "reservation time",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_payment",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "subscription_trial",
+      "required_constraints": [],
+      "subject_type": "fitness"
+    },
+    "ir_digest": "sha256:77425b2e0aa0c6cf8b985784e3ce642ebae017f0bc2639da5dfe5de1f6ffb489",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Account membership, remaining credits, and individual reservation status are distinct proof objects."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://classpass.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://classpass.com/",
+        "https://classpass.com/plans"
+      ],
+      "region": "jaipur_india"
+    },
+    "servicing": [
+      "cancel",
+      "check_in"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:ClassPass | Plans & Pricing",
+          "url:https://classpass.com/plans"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Get 14 days free",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Try for INR 0",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Log in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Change location",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "What happens if I cancel a reservation?",
+        "effect_class": "none",
+        "execution": "read_only",
+        "transition_id": "control_5"
+      },
+      {
+        "control_signal": "What is your membership cancellation policy?",
+        "effect_class": "none",
+        "execution": "read_only",
+        "transition_id": "control_6"
+      }
+    ],
+    "unknowns": [
+      "check-in proof",
+      "credit price of a chosen class",
+      "late fee amounts",
+      "reservation inventory hold",
+      "signup fields and payment methods",
+      "trial conversion price and exact first charge date",
+      "venue-specific cancellation cutoff"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:569c41cbe4d2d353ceb268977f2cf4625a23449f1bb7d5d08b996e0ad485e0cf",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "classpass.subscription_trial.web.v1",
+      "observed_at": "2026-08-17T13:24:00Z",
+      "operation": "subscription_trial",
+      "provider": "ClassPass",
+      "region": "jaipur_india",
+      "source_url": "https://classpass.com/plans"
+    },
+    "commitment": {
+      "binding_event": "trial or subscription activation and scheduled renewal",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": true,
+      "timing": "recurring"
+    },
+    "confidence": {
+      "boundary": 0.64,
+      "financial": 0.64,
+      "intent": 0.9,
+      "overall": 0.7,
+      "proof": 0.6
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "INR",
+      "exposures": [
+        "base_price",
+        "credit",
+        "fee",
+        "overtime",
+        "recurring_charge",
+        "tax"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a fitness class using a membership or credits"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "subscription_trial",
+      "composed_with": [
+        "allocation:finite",
+        "entitlement_or_booking_overlay"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "scheduled",
+          "kind": "scheduled_liability",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize_subscription",
+          "operation": "authorize_recurring_charge",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "activate",
+          "operation": "activate_trial_or_subscription",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "scheduled",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "provider",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "scheduled",
+          "id": "verify_entitlement",
+          "operation": "verify_entitlement_and_schedule",
+          "reversibility": "conditional",
+          "side_effect": false,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Account membership, remaining credits, and individual reservation status are distinct proof objects."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "check_in"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a fitness class using a membership or credits",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "fitness"
+    },
+    "unknowns": [
+      "check-in proof",
+      "credit price of a chosen class",
+      "late fee amounts",
+      "reservation inventory hold",
+      "signup fields and payment methods",
+      "trial conversion price and exact first charge date",
+      "venue-specific cancellation cutoff"
+    ]
+  },
+  "target_id": "classpass"
+}

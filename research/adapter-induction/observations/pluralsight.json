@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "pluralsight",
+  "observed_at": "2026-08-17T17:43:00Z",
+  "requested_url": "https://www.pluralsight.com/",
+  "final_url": "https://www.pluralsight.com/",
+  "page_title": "Pluralsight | Technology workforce development",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Start a learning subscription or trial",
+  "region": "education",
+  "visible_text": [
+    "The live root exposes learning search, individual plans, team plans, sign in, View plans, content categories, assessments, labs, paths, and demos.",
+    "Individual Skills trials run for 10 days and automatically convert to the selected paid plan on the 11th day unless cancelled.",
+    "Starting a trial requires email, first and last name, country, terms agreement, payment information, order review, and final confirmation.",
+    "Trial entitlements exclude some downloads, offline access, playgrounds, and full lab access that paid plans include.",
+    "Cancelling a trial ends paid access immediately; cancelling a paid monthly or annual plan stops renewal but access continues to term end.",
+    "The free account and learning history remain after entitlement ends, and individual subscriptions generally do not receive refunds."
+  ],
+  "visible_controls": [
+    {"label": "What do you want to learn?", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "For individuals", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "View plans", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign in", "kind": "link", "href": "https://app.pluralsight.com/id", "observed_effect": "navigation"},
+    {"label": "Request a demo", "kind": "link", "href": "https://www.pluralsight.com/demo", "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["individual or team", "plan", "monthly or annual", "trial", "email", "name", "country", "terms", "payment", "promo", "renewal date", "entitlement set"],
+  "facts": [
+    {"kind": "account", "claim": "Trial creation also creates an account keyed by email, name, and country, and the account plus learning history can outlive paid entitlement.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "A 10-day trial carries a scheduled conversion to the chosen paid subscription on day 11 unless cancelled.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "payment", "claim": "Payment information is required before trial start but should not be charged until conversion unless the user upgrades early.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "Trial, paid tier, and free account expose different course, download, lab, playground, assessment, history, and certificate entitlements.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Trial cancellation is immediate, paid cancellation is term-end, billing-cycle change applies at renewal, and third-party subscriptions are serviced by Apple or Google.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "liability", "claim": "Individual payments are generally non-refundable, so the conversion and renewal deadlines require explicit scheduled monitoring.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "proof", "claim": "Account creation, trial entitlement, conversion schedule, reminder, paid receipt, cancellation, expiration, and retained learning record are distinct proofs.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["individual or team", "plan and feature set", "trial eligibility", "monthly or annual cadence", "price and promotion", "account identity", "country", "payment", "terms acceptance", "conversion deadline", "renewal date", "third-party billing channel"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.pluralsight.com/", "claim": "The live root exposed content search, individual and team plan entry, demos, sign-in, skill products, labs, assessments, and view-plan controls."},
+    {"stage": "trial", "method": "official_web", "source_url": "https://help.pluralsight.com/hc/en-us/articles/24425968776724-Free-trial-for-individuals", "claim": "Official help defines account fields, terms, payment, 10-day trial, day-11 conversion, entitlement differences, reminder, early upgrade, immediate trial cancellation, and no refund."},
+    {"stage": "subscription", "method": "official_web", "source_url": "https://help.pluralsight.com/hc/en-us/articles/24357221837588-Individual-subscriptions-billing-and-renewal-questions", "claim": "Official help defines monthly and annual auto-renewal, renewal date, payment charge, term-end access after cancellation, receipts, and refund policy."},
+    {"stage": "cancel_and_residual_state", "method": "official_web", "source_url": "https://help.pluralsight.com/hc/en-us/articles/24357203231508-Canceling-an-individual-subscription", "claim": "Official help distinguishes cancellation from deletion and defines retained free account, history, channels, assessments, and certificates."}
+  ],
+  "notes": "No plan, account, trial, terms, or payment was created. The adapter must schedule conversion and renewal controls as first-class future effects and preserve the difference between ending entitlement and deleting identity data."
+}

@@ -1,0 +1,49 @@
+{
+  "observation_version": "1.0",
+  "target_id": "sothebys",
+  "observed_at": "2026-08-17T15:12:00Z",
+  "requested_url": "https://www.sothebys.com/",
+  "final_url": "https://www.sothebys.com/en/",
+  "page_title": "Fine Art, Jewels, Watches, Wine Auctions & Sales | Sotheby's",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Register and bid in an auction",
+  "region": "global_hong_kong_featured",
+  "visible_text": [
+    "The live root clearly separates Auctions, Buy Now, Private Sales, Sell, Finance, and account capabilities.",
+    "Auction lots display estimates and sale location or time; fixed-price retail products display posted prices in currencies such as USD.",
+    "Auction registration is required to receive bidding credentials, and Sotheby's can act as agent for the seller.",
+    "A bid can become an unconditional purchase at the hammer, with payment due immediately and no final user confirmation at auction close.",
+    "Final auction price is not the estimate or hammer alone: buyer's premium, overhead premium where applicable, tax, resale royalty, duties, shipping, and clearance can compose the invoice.",
+    "Successful bidders receive an invoice, and Sotheby's may reject third-party payment or require cleared funds and identity checks before release.",
+    "Collection deadlines, storage fees, risk transfer, export/import permits, and possible resale of uncollected property create long-lived post-sale obligations."
+  ],
+  "visible_controls": [
+    {"label": "AUCTIONS", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "BUY NOW", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "PRIVATE SALES", "kind": "link", "href": "https://www.sothebys.com/en/buy-sell/private-sales", "observed_effect": "navigation"},
+    {"label": "LOG IN", "kind": "link", "href": "https://www.sothebys.com/api/auth0login?lang=en&fromHeader=Y", "observed_effect": "navigation"},
+    {"label": "Search Sotheby's", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Auction lot estimate 600,000–1,200,000 HKD", "kind": "link", "href": "https://www.sothebys.com/en/buy/auction/2026/masterpieces-of-asian-art-from-the-okada-museum-of-art-ii/a-fine-copper-red-decorated-dragon-bowl-mark-and", "observed_effect": "navigation"},
+    {"label": "Retail Birkin 25 — 32,000 USD", "kind": "link", "href": "https://www.sothebys.com/en/buy/_hermes-bleu-celeste-epsom-birkin-25-gold-hardware-2022", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["sale and lot", "bid method", "maximum bid", "bidder identity", "principal or agent", "payment method", "sale currency", "premium and tax", "collection or shipping", "permits"],
+  "facts": [
+    {"kind": "allocation", "claim": "Sale location, lot, auction versus buy-now channel, bidder status, and collection destination determine applicable terms and costs.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "principal_gate", "claim": "Auction bidding requires registration and can require identity, buyer-of-record, agent/principal, payment, and compliance verification.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "An accepted auction bid creates a purchase without a later checkout approval; standing or live bid authorization must therefore include a hard maximum and sale terms.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "price", "claim": "Estimate, hammer, purchase price, invoice, shipping, duties, and collection costs are distinct values; buyer's premium is added to every auction hammer price.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "payment", "claim": "Payment is due after the sale, may be scheduled below thresholds, and can require the buyer-of-record's cleared funds before release.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "liability", "claim": "Storage, late collection, risk transfer, permits, duties, and resale of uncollected property can survive long after bidding and payment.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Completion requires auction result, invoice, cleared payment, title status, collection or delivery, condition, permits, and risk-transfer record.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "party", "claim": "Sotheby's generally acts as agent for the seller, while bidder, buyer of record, principal, and payer may be separately constrained roles.", "confidence": "observed", "evidence_index": 1}
+  ],
+  "unknowns": ["selected sale and lot", "sale-location conditions", "registration approval", "identity and financial checks", "reserve", "bid increment", "maximum bid", "live competing bids", "final hammer", "premiums and taxes", "payment acceptance", "shipping and permits", "condition inspection"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.sothebys.com/en/", "claim": "The live root exposed distinct sale families, current auction estimates, sale locations/times, fixed retail prices, account, and buyer guidance."},
+    {"stage": "auction_terms", "method": "official_documentation", "source_url": "https://help.sothebys.com/en/support/solutions/articles/44002518078-guide-for-buyers-global", "claim": "Current buyer guide defines seller agency, investigation duty, bidding, immediate payment, invoice, premiums, identity, shipping, and collection."},
+    {"stage": "price", "method": "official_documentation", "source_url": "https://help.sothebys.com/en/support/solutions/articles/44002686902-what-is-a-buyer-s-premium-", "claim": "Official help defines hammer price plus mandatory buyer's premium and sale-location rates."},
+    {"stage": "scheduled_payment", "method": "official_documentation", "source_url": "https://help.sothebys.com/en/support/solutions/articles/44002526443-how-do-scheduled-payments-work-", "claim": "Official help defines saved-method charging below thresholds and separate shipping, tax, or expense payment."}
+  ],
+  "notes": "No lot, registration, or bid was opened. Auctions require pre-authorized bounded agency because the irreversible effect occurs when a bid is accepted, not when the user later sees an invoice."
+}

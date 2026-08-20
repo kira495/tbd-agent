@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "rover",
+  "observed_at": "2026-08-17T16:38:00Z",
+  "requested_url": "https://www.rover.com/",
+  "final_url": "https://www.rover.com/",
+  "page_title": "Book Dog Boarding, Cat Sitting, Walking & Training - Rover.com",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Request and book a pet-care provider",
+  "region": "services_marketplace",
+  "visible_text": [
+    "The live root exposes Boarding, House Sitting, Drop-In Visits, Doggy Day Care, Dog Walking, address, search, login, and signup.",
+    "Discovery combines service type, location, dates and times, pet profile, care needs, provider-set rates, reviews, and availability.",
+    "Rover recommends a meet and greet, messaging, and checking fit before commitment.",
+    "The client submits dates, pets, booking details, payment and billing information, then sends Request to Book.",
+    "The service is not booked until the provider accepts; both client and sitter acceptance are required.",
+    "Cancellation refund depends on the sitter's configured policy, service type, recurrence, and cancellation time."
+  ],
+  "visible_controls": [
+    {"label": "Service type", "kind": "select", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Address", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Search", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Log in", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign up", "kind": "link", "href": null, "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["service type", "address", "dates", "times", "pets", "pet profile", "care needs", "provider", "rate and add-ons", "payment", "promo", "cancellation policy"],
+  "facts": [
+    {"kind": "allocation", "claim": "A pending request specifies provider, service, dates and times, pets, care details, and computed price but does not yet allocate care.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "payment", "claim": "The client enters payment and sends Request to Book before provider acceptance; replaced pending requests can leave a temporary prior bank authorization.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "commitment", "claim": "The booking becomes confirmed only after both the client and sitter accept the request.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "party", "claim": "Client, pet-care provider, Rover, and payment issuer can each independently block or change the transaction state.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Modification requires provider agreement, and cancellation or refund is evaluated under the provider-selected policy and service rules.", "confidence": "documented", "evidence_index": 3},
+    {"kind": "liability", "claim": "Off-platform payment can remove eligibility for Rover Guarantee and platform support.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "proof", "claim": "Pending request, payment authorization, provider acceptance, email confirmation, upcoming booking, completed care, and refund are separate proofs.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["service type", "provider", "address", "dates and times", "pet profiles", "care needs", "meet-and-greet outcome", "rate", "holiday and add-on charges", "payment authorization", "provider acceptance", "cancellation policy"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://www.rover.com/", "claim": "The live public root exposed service categories, location search, provider discovery, rates, reviews, pet-profile guidance, guarantee, and account access."},
+    {"stage": "payment_and_request", "method": "official_web", "source_url": "https://support.rover.com/hc/en-us/articles/205980546-How-do-I-pay-for-a-booking", "claim": "Official help defines review, payment entry, Request to Book, provider acceptance, confirmation, temporary prior charges, and the on-platform payment requirement."},
+    {"stage": "mutual_acceptance", "method": "official_web", "source_url": "https://support.rover.com/hc/en-us/articles/360058671352-How-do-I-send-a-booking-request-to-a-pet-care-provider", "claim": "Official help states the service is not booked until both client and provider accept."},
+    {"stage": "cancellation", "method": "official_web", "source_url": "https://support.rover.com/hc/en-us/articles/201173720-What-are-the-sitter-cancellation-policies", "claim": "Official help defines provider-selected cancellation policies, service-specific timing, recurring-service exceptions, and refund rules."}
+  ],
+  "notes": "No provider was contacted, no pet profile or request was created, and no payment was entered. Payment submission precedes but does not equal confirmed allocation."
+}

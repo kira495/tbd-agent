@@ -1,0 +1,33 @@
+{
+  "site_id": "crunchyroll",
+  "final_url": "https://www.crunchyroll.com/",
+  "page_title": "Crunchyroll",
+  "live_status": "root_rendered_empty_in_browser_but_current_official_subscription_docs_available",
+  "depth": "flow_surface",
+  "account_requirement": "Crunchyroll account required for trial and Premium",
+  "account_entrypoint": "Premium trial or account signup",
+  "auth_methods": ["Crunchyroll_account"],
+  "verification_methods": ["email_or_account_verification", "payment_method_verification"],
+  "guest_checkout": "no",
+  "payment_methods": ["recurring_subscription_payment", "country_limited_installment_methods"],
+  "pricing_behavior": "trial and paid tiers are region-dependent; a 7-day trial requires payment and automatically converts to paid unless cancelled",
+  "inventory_hold": "none",
+  "irreversible_boundary": "trial enrollment creates a scheduled charge; paid subscription begins automatically after the trial unless cancelled",
+  "human_gates": ["account", "country", "plan", "trial_eligibility", "payment", "automatic_renewal", "immediate_loss_of_Premium_if_trial_cancelled"],
+  "automation_signals": ["seven_day_trial", "automatic_paid_conversion", "once_per_user_trial", "temporary_payment_verification_charge", "region_limited_installments"],
+  "terms_signals": ["trial_eligibility", "automatic_conversion", "cancellation_effect", "temporary_verification_charge", "installment_country_limit"],
+  "post_purchase": ["Premium_entitlement", "renewal_tracking", "cancel_or_change_plan", "regional_catalog_access", "billing_support"],
+  "underlying_stack": ["Crunchyroll_identity", "regional_catalog", "subscription_billing", "payment_verification", "device_entitlements"],
+  "autonomy_ceiling": "trial_or_subscribe_only_with_scheduled_charge_cancellation_effect_and_renewal_mandate",
+  "preflight_opportunities": ["country", "trial_history", "plan", "trial_end_timestamp", "first_charge", "renewal_price", "cancellation_effect", "payment_verification_charge", "catalog_and_device_need"],
+  "required_brokers": ["digital_account_broker", "regional_plan_resolver", "trial_eligibility_checker", "subscription_payment_broker", "renewal_and_cancellation_manager", "entitlement_monitor"],
+  "observed_facts": ["The root page rendered empty during live inspection, while current official help pages remained available.", "The official trial documentation describes a seven-day trial requiring payment that automatically converts to paid, is limited to once per user, and may place a temporary verification charge.", "Cancelling during the trial immediately removes Premium access rather than merely preventing the future charge.", "An official installment page currently limits that feature to Brazil and Mexico."],
+  "inferences": ["A free trial is a future-payment mandate plus a time-sensitive entitlement, not a zero-value alert.", "Cancellation policy needs both billing effect and entitlement-effect fields."],
+  "unknowns": ["current India plans and prices", "accepted payment methods", "refund policy", "device limits", "catalog portability"],
+  "notes": "Root rendering was unavailable, so current official help documentation was used. No account, payment method, trial or subscription was created.",
+  "evidence": [
+    {"stage": "entry", "method": "live_browser", "source_url": "https://www.crunchyroll.com/", "claim": "The public root rendered empty during inspection."},
+    {"stage": "trial", "method": "official_web", "source_url": "https://help.crunchyroll.com/hc/en-us/articles/18502118032660-How-do-free-trials-on-Crunchyroll-work", "claim": "The trial requires payment, auto-converts, is limited to once per user, may verify the payment method, and ends Premium immediately if cancelled during the trial."},
+    {"stage": "payment", "method": "official_web", "source_url": "https://help.crunchyroll.com/hc/en-us/articles/40622821530644-How-to-Pay-in-Installments-on-Crunchyroll", "claim": "Installment availability is country-specific and currently documented for Brazil and Mexico."}
+  ]
+}

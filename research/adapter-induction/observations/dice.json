@@ -1,0 +1,40 @@
+{
+  "observation_version": "1.0",
+  "target_id": "dice",
+  "observed_at": "2026-08-17T13:12:00Z",
+  "requested_url": "https://dice.fm/",
+  "final_url": "https://dice.fm/event/3o7pn8-fimiguerrero-prague-headline-9th-oct-distrikt-prague-tickets",
+  "page_title": "FIMIGUERRERO : Prague Headline Tickets | EUR 25.77 | DICE",
+  "access_status": "app_gate",
+  "depth": "surface",
+  "intent": "Buy a ticket to a music event",
+  "region": "prague_sample_event",
+  "visible_text": [
+    "The sample ticket price is EUR 25.77 and is described as the full price with no later checkout surprises.",
+    "Tickets are securely stored in the DICE app.",
+    "The event is 16+ and the venue doors open at 19:00 GMT+2.",
+    "The event states refunds are available within 24 hours of buying or when rescheduled/cancelled, but not within 24 hours of event start.",
+    "The platform says tickets can be transferred to a friend or returned to a wait list."
+  ],
+  "visible_controls": [
+    {"label": "BUY NOW", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Log in / Sign up", "kind": "link", "href": "https://dice.fm/login", "observed_effect": "navigation"},
+    {"label": "GET THE APP", "kind": "link", "href": "https://dice.fm/download_the_app", "observed_effect": "navigation"},
+    {"label": "Request a refund", "kind": "link", "href": "https://dice.fm/help/event_refund", "observed_effect": "navigation"}
+  ],
+  "visible_fields": [],
+  "facts": [
+    {"kind": "price", "claim": "The event page presents EUR 25.77 as the full purchase price.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "channel", "claim": "Purchased tickets are stored in the mobile app and the page strongly routes users to the app.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "eligibility", "claim": "The sample event has a 16+ age rule.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "BUY NOW begins purchase, but the account/payment boundary was not crossed.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Refund, friend transfer, and wait-list return are advertised with event-specific timing restrictions.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "The ticket entitlement is stored in the account-linked DICE app.", "confidence": "observed", "evidence_index": 1}
+  ],
+  "unknowns": ["whether web checkout can complete without app", "account fields and verification", "payment methods", "quantity and inventory hold", "ticket activation or QR timing", "purchase submission and reconciliation"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://dice.fm/browse/prague-6a31802fc6a6e60001690ff4", "claim": "The signed-out site displayed current Prague event inventory and full prices."},
+    {"stage": "event", "method": "live_browser", "source_url": "https://dice.fm/event/3o7pn8-fimiguerrero-prague-headline-9th-oct-distrikt-prague-tickets", "claim": "The event page exposed Buy Now, upfront price, age rule, refund window, app ticket storage, transfer, and wait-list return."}
+  ],
+  "notes": "BUY NOW was not pressed. The app dependency is an observed fulfillment/servicing constraint, not evidence that purchase is impossible on web."
+}

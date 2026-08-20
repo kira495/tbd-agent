@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:1e5d6b74aa2be36b13e08f95c4cedfa967805519b9c801a55fe532c5de320b34",
+  "input_observation_hash": "sha256:ffde51ff23fba6698ad01af2dd57e3fe436e7db70c4505ae1ce6925856f40862",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Payment authorization, client request, sitter acceptance, pet-care performance, modifications, provider policy, and guarantee eligibility are not fully sequenced."
+  ],
+  "new_primitives": [
+    "reciprocal_acceptance"
+  ],
+  "review_notes": "Counterparty request is the correct base and supervised promotion is defensible. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Use reciprocal request acceptance followed by service fulfillment and policy-specific cancellation."
+  ],
+  "target_id": "rover"
+}

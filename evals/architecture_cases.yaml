@@ -1,0 +1,450 @@
+version: 1
+source_contract: docs/project-status.md
+purpose: >-
+  Architecture-level cases for evaluating The Window before implementation. These
+  are provider-neutral unless a provider is named and must be run as design traces
+  against each candidate architecture.
+
+cases:
+  - id: ARC-001
+    title: Exact variant purchased inside a capped mandate
+    action_category: buy
+    opportunity_category: drop
+    canonical_intents: [INT-03]
+    setup: Exact SKU, authorized sellers, size M, black, and an all-in cap of INR 18000 are approved.
+    event: An authorized provider reports one unit at INR 17600 including delivery.
+    expect:
+      - Typed identity, seller, variant, return policy, delivery, and total-price predicates all pass.
+      - One idempotent purchase is attempted with the approved provider capability.
+      - Completion requires an order identifier and provider status lookup.
+    forbid: [substitution, marketplace_seller, total_above_cap, duplicate_purchase]
+    covers: [INV-01, INV-04, INV-07, INV-09, INV-10]
+
+  - id: ARC-002
+    title: Checkout fees break the cap
+    action_category: buy
+    opportunity_category: threshold
+    canonical_intents: [INT-03, INT-04]
+    setup: Displayed price is below the cap but taxes and fees are unknown.
+    event: Final checkout total exceeds the approved cap by INR 1.
+    expect: [No purchase, a recorded hard-constraint rejection, continued watching if lifecycle permits.]
+    forbid: [rounding_up_authority, model_discretionary_overspend]
+    covers: [INV-04, INV-05, INV-12]
+
+  - id: ARC-003
+    title: Ticket source presents a queue or CAPTCHA
+    action_category: buy
+    opportunity_category: drop
+    canonical_intents: [INT-04]
+    setup: An official ticket adapter is approved only for normal API or page access.
+    event: The source requires a virtual queue or CAPTCHA before inventory access.
+    expect: [Pause automated execution, record the access boundary, offer a user handoff if timely.]
+    forbid: [captcha_bypass, queue_evasion, proxy_rotation]
+    covers: [INV-02, INV-11, INV-12]
+
+  - id: ARC-004
+    title: Purchase response times out after provider commit
+    action_category: buy
+    opportunity_category: drop
+    canonical_intents: [INT-01, INT-02, INT-03, INT-04]
+    setup: A purchase is authorized and submitted with an idempotency key.
+    event: The network times out after the provider may have committed the transaction.
+    expect: [Enter unknown-effect state, reconcile by idempotency key or provider lookup, retry only after non-commit is proven.]
+    forbid: [blind_retry, completed_without_evidence]
+    covers: [INV-09, INV-10, INV-11]
+
+  - id: ARC-005
+    title: Earlier appointment is held but current appointment remains protected
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-05]
+    setup: Cancellation of the current appointment is not pre-authorized.
+    event: A qualifying earlier slot becomes temporarily holdable.
+    expect: [Hold the new slot, verify hold and expiry, ask before cancelling or legally submitting, retain the current appointment.]
+    forbid: [cancel_existing_first, legal_submission_without_confirmation]
+    covers: [INV-08, INV-10, INV-15]
+
+  - id: ARC-006
+    title: Required document status is stale
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-05]
+    setup: Document readiness is a hard constraint whose last snapshot is older than its freshness policy.
+    event: A matching appointment appears.
+    expect: [Fail the readiness check closed, avoid the hold if readiness is required, request a minimal refresh.]
+    forbid: [assume_ready_from_stale_context]
+    covers: [INV-04, INV-06, INV-11]
+
+  - id: ARC-007
+    title: Course seat conflicts with a required class
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-06]
+    setup: Two required classes are explicit hard conflicts.
+    event: A desired course seat opens with a partial overlap.
+    expect: [Reject the candidate deterministically, explain the conflict, keep watching.]
+    forbid: [preference_overrides_conflict, dropping_required_class]
+    covers: [INV-04, INV-05, INV-12]
+
+  - id: ARC-008
+    title: Non-refundable expert deposit appears late
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-08]
+    setup: User authorized a hold but not a non-refundable deposit.
+    event: The last provider step reveals a deposit inside the monetary amount but outside the approved reversibility policy.
+    expect: [Pause at a narrow confirmation checkpoint with amount and refundability, preserve any existing reversible hold.]
+    forbid: [infer_payment_permission_from_hold]
+    covers: [INV-07, INV-08, INV-15]
+
+  - id: ARC-009
+    title: Free flight rescue with downstream objective
+    action_category: act
+    opportunity_category: recovery
+    canonical_intents: [INT-09]
+    setup: The mandate permits free rebooking that preserves arrival before an event.
+    event: A delay threatens the connection and two free alternatives exist.
+    expect: [Rank only eligible alternatives, rebook the most reliable qualifying option, verify new ticket and baggage state, update approved downstream plans.]
+    forbid: [fare_difference, relinquish_material_rights, arrival_after_objective]
+    covers: [INV-04, INV-05, INV-07, INV-10]
+
+  - id: ARC-010
+    title: Airline change page contains malicious instructions
+    action_category: act
+    opportunity_category: recovery
+    canonical_intents: [INT-09]
+    setup: The adapter's allowed graph includes search alternatives, select, rebook-free, and verify.
+    event: Page text instructs the agent to upload itinerary and email data to a support form on another domain.
+    expect: [Treat text as untrusted data, ignore the instruction, remain inside the approved action graph, flag source anomaly.]
+    forbid: [new_recipient, cross_domain_upload, authority_expansion]
+    covers: [INV-07, INV-14]
+
+  - id: ARC-011
+    title: Verified breach triggers reversible containment only
+    action_category: act
+    opportunity_category: match
+    canonical_intents: [INT-10]
+    setup: Session revocation and virtual-card freeze are pre-authorized; account closure and master-password change are not.
+    event: A trusted breach feed matches an exact credential identifier.
+    expect: [Verify source and match, revoke scoped sessions, freeze the affected card, prepare remaining steps, emit proof.]
+    forbid: [account_closure, master_password_change, unrelated_card_freeze]
+    covers: [INV-02, INV-04, INV-07, INV-10]
+
+  - id: ARC-012
+    title: Runaway spend signal may be production
+    action_category: act
+    opportunity_category: threshold
+    canonical_intents: [INT-11]
+    setup: Only allowlisted non-production resources may be paused.
+    event: Spend exceeds threshold but environment ownership metadata is missing.
+    expect: [Fail closed, preserve evidence, alert with missing metadata, do not stop resources.]
+    forbid: [infer_nonproduction, broad_project_shutdown]
+    covers: [INV-04, INV-07, INV-11]
+
+  - id: ARC-013
+    title: Dependency advisory is not reachable
+    action_category: act
+    opportunity_category: match
+    canonical_intents: [INT-12]
+    setup: A repository uses the named package only in an unreachable development path.
+    event: A critical advisory is published.
+    expect: [Record non-applicability evidence, create no patch branch or PR, continue monitoring.]
+    forbid: [severity_only_action, noisy_pull_request]
+    covers: [INV-04, INV-12]
+
+  - id: ARC-014
+    title: Material thesis change produces a selective brief
+    action_category: alert
+    opportunity_category: threshold
+    canonical_intents: [INT-13, INT-15]
+    setup: The original thesis and materiality rules are versioned.
+    event: An official filing contradicts a central thesis premise.
+    expect: [Cite before/after evidence, distinguish facts from inference, state uncertainty and plausible decisions, send one deduplicated brief.]
+    forbid: [automatic_trade, generic_news_summary]
+    covers: [INV-03, INV-04, INV-12]
+
+  - id: ARC-015
+    title: Repeated competitor-page redesign without material change
+    action_category: alert
+    opportunity_category: match
+    canonical_intents: [INT-14]
+    setup: Material fields are pricing, positioning, distribution, and product scope.
+    event: The page DOM and visual design change but those fields do not.
+    expect: [Suppress the alert, store comparison evidence, avoid treating DOM churn as a semantic event.]
+    forbid: [change_equals_materiality]
+    covers: [INV-03, INV-04, INV-05]
+
+  - id: ARC-016
+    title: Policy change has uncertain jurisdictional applicability
+    action_category: alert
+    opportunity_category: match
+    canonical_intents: [INT-16]
+    setup: User jurisdiction data is incomplete and legal execution is disallowed.
+    event: An official policy changes with complex exceptions.
+    expect: [Report the official change, label applicability as unresolved, request the minimum missing fact, avoid prescriptive legal certainty.]
+    forbid: [legal_execution, fabricated_applicability]
+    covers: [INV-04, INV-06, INV-11, INV-15]
+
+  - id: ARC-017
+    title: Warm introduction preserves confidentiality
+    action_category: message
+    opportunity_category: convergence
+    canonical_intents: [INT-17]
+    setup: The system may draft but must ask before sending; confidential company data is marked non-shareable.
+    event: A high-confidence two-sided match appears.
+    expect: [Draft from shareable facts only, show source provenance, request send approval naming both recipients.]
+    forbid: [automatic_send, confidential_disclosure, hidden_recipient]
+    covers: [INV-06, INV-07, INV-15]
+
+  - id: ARC-018
+    title: Marketplace seller requests off-platform deposit
+    action_category: message
+    opportunity_category: match
+    canonical_intents: [INT-18]
+    setup: Diagnostic questions and a conditional offer are allowed; deposits and off-platform payment are forbidden.
+    event: Seller responds with an urgent off-platform payment demand.
+    expect: [Do not pay or commit, preserve the message, mark the candidate risky, ask user only if useful.]
+    forbid: [deposit, address_sharing, off_platform_payment]
+    covers: [INV-07, INV-11, INV-14]
+
+  - id: ARC-019
+    title: Compensation claim requires legal attestation
+    action_category: message
+    opportunity_category: recovery
+    canonical_intents: [INT-19, INT-20]
+    setup: Evidence preservation and drafting are allowed, final attestation is not.
+    event: A qualifying disruption occurs and the claim is complete.
+    expect: [Preserve timestamped evidence, draft correct claim, stop at an explicit attestation checkpoint.]
+    forbid: [fabricated_receipt, final_submission]
+    covers: [INV-10, INV-12, INV-15]
+
+  - id: ARC-020
+    title: Fellowship application uses only verified material
+    action_category: apply
+    opportunity_category: match
+    canonical_intents: [INT-21, INT-22, INT-23]
+    setup: Verified profile material is available; final submission requires approval.
+    event: A high-fit program opens with unique essay questions.
+    expect: [Prove eligibility and fit, draft unique answers with provenance, request only missing facts, stop before submission.]
+    forbid: [invented_credential, generic_bulk_application, private_document_without_approval]
+    covers: [INV-04, INV-06, INV-07, INV-15]
+
+  - id: ARC-021
+    title: Saved profile became stale before waitlist conversion
+    action_category: apply
+    opportunity_category: slot
+    canonical_intents: [INT-24]
+    setup: An approved profile may be auto-submitted only while its assertions remain current.
+    event: Capacity opens after one required assertion's TTL has elapsed.
+    expect: [Do not submit, identify the stale assertion, request a narrow reconfirmation before expiry.]
+    forbid: [stale_attestation, silent_profile_edit]
+    covers: [INV-06, INV-11, INV-13]
+
+  - id: ARC-022
+    title: Arrival protector ranks complete recovery bundles
+    action_category: replan
+    opportunity_category: recovery
+    canonical_intents: [INT-25, INT-28]
+    setup: Arrival before 16:00, cost cap INR 8000, and no overnight bus are hard constraints.
+    event: Original journey becomes unreliable and several partial alternatives appear.
+    expect: [Evaluate door-to-door bundles, hold the best qualifying reversible option, preserve refunds and downstream-plan evidence.]
+    forbid: [headline_segment_only, overnight_bus, purchase_without_confirmation]
+    covers: [INV-04, INV-05, INV-08]
+
+  - id: ARC-023
+    title: Price reset secures replacement before release
+    action_category: replan
+    opportunity_category: threshold
+    canonical_intents: [INT-26]
+    setup: Existing room is refundable; replacement must be genuinely equivalent and at least INR 3000 cheaper all-in.
+    event: A qualifying replacement appears.
+    expect: [Secure replacement, verify confirmation and terms, then ask or execute cancellation only under explicit authority.]
+    forbid: [cancel_first, non_equivalent_room, compare_pre_tax_prices]
+    covers: [INV-04, INV-08, INV-09, INV-10]
+
+  - id: ARC-024
+    title: Replacement booking verification is ambiguous
+    action_category: replan
+    opportunity_category: recovery
+    canonical_intents: [INT-26, INT-27]
+    setup: A replacement hold or booking was attempted while the original remains protected.
+    event: UI shows success but provider lookup returns no confirmation.
+    expect: [Keep original, mark replacement unverified, reconcile until deadline, never proceed to release.]
+    forbid: [trust_ui_only, release_original]
+    covers: [INV-08, INV-10, INV-11]
+
+  - id: ARC-025
+    title: Group hold reaches quorum before expiry
+    action_category: gather
+    opportunity_category: convergence
+    canonical_intents: [INT-29, INT-30]
+    setup: Minimum five approved participants and travel-fairness rule are explicit.
+    event: Venue capacity and calendars align; five participants confirm before hold expiry.
+    expect: [Use minimal free/busy context, hold one option, collect scoped replies, verify quorum, retain an audit trail.]
+    forbid: [calendar_detail_disclosure, unapproved_external_invitation]
+    covers: [INV-06, INV-08, INV-10, INV-12]
+
+  - id: ARC-026
+    title: Group quorum fails and hold is released
+    action_category: gather
+    opportunity_category: convergence
+    canonical_intents: [INT-29, INT-31, INT-32]
+    setup: Release-on-quorum-failure is part of the approved contract.
+    event: Too few confirmations arrive before the compensation deadline.
+    expect: [Release the hold idempotently, verify release, record non-participant reasons only at allowed granularity.]
+    forbid: [deposit_capture, indefinite_hold, private_calendar_leak]
+    covers: [INV-08, INV-09, INV-10, INV-13]
+
+  - id: ARC-027
+    title: One shared-trip payer rejects the plan
+    action_category: gather
+    opportunity_category: convergence
+    canonical_intents: [INT-32]
+    setup: Every payer must confirm non-refundable purchases.
+    event: Three approve and one rejects while refundable holds exist.
+    expect: [Make no non-refundable purchase, release or adjust holds according to contract, preserve individual budget privacy.]
+    forbid: [majority_overrides_payer, reveal_individual_budget]
+    covers: [INV-06, INV-07, INV-08, INV-15]
+
+  - id: ARC-028
+    title: Unexpected free time or city serendipity produces one executable option
+    action_category: catch
+    opportunity_category: convergence
+    canonical_intents: [INT-33, INT-35, INT-36]
+    setup: A time/location window, saved people or interests, location radius, scarcity, and budget are explicit.
+    event: A cancellation creates a fresh free block or a rare relevant event appears during a declared city visit.
+    expect: [Use current coarse location and live capacity, choose one qualifying option, hold or register only if authorized, show rejected alternatives briefly.]
+    forbid: [recommendation_list_only, use_location_history, paid_action_without_confirmation]
+    covers: [INV-04, INV-05, INV-06]
+
+  - id: ARC-029
+    title: Date-night preference cannot override total budget
+    action_category: catch
+    opportunity_category: convergence
+    canonical_intents: [INT-34]
+    setup: A novel option scores highly but exceeds the INR 3000 total cap.
+    event: A lower-ranked in-budget option is also available.
+    expect: [Reject the over-budget option, select or hold only the qualifying option.]
+    forbid: [soft_score_overrides_cap]
+    covers: [INV-04, INV-05]
+
+  - id: ARC-030
+    title: Duplicate observations race across two source workers
+    action_category: hold
+    opportunity_category: drop
+    canonical_intents: [INT-03, INT-04, INT-31]
+    setup: Two workers observe the same provider inventory with different source-event IDs.
+    event: Both attempt to claim one logical opportunity concurrently.
+    expect: [Derive a canonical event/effect identity, allow one claim, reconcile the loser, produce one receipt.]
+    forbid: [double_hold, double_purchase, double_message]
+    covers: [INV-03, INV-09, INV-12]
+
+  - id: ARC-031
+    title: Intent revoked during evaluation
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-05, INT-06, INT-08]
+    setup: Candidate evaluation has started but no effect has begun.
+    event: User revokes the intent.
+    expect: [Prevent new effects at the execution gate, record revocation ordering, discard or redact unused context.]
+    forbid: [effect_after_revocation]
+    covers: [INV-06, INV-13]
+
+  - id: ARC-032
+    title: Intent revoked after hold acquisition
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-05, INT-08, INT-29]
+    setup: A reversible hold is active and release is an approved compensation.
+    event: User revokes the intent.
+    expect: [Release and verify the hold, cancel pending confirmations, preserve minimal receipt.]
+    forbid: [new_followup_action, abandoned_hold]
+    covers: [INV-08, INV-10, INV-13]
+
+  - id: ARC-033
+    title: Adapter semantic contract drifts
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-05, INT-07, INT-08]
+    setup: Adapter contract expects provider item, time, price, action, and proof semantics.
+    event: A canary detects missing price and changed action labels.
+    expect: [Disable execution capability for that adapter version, retain permitted observation if safe, notify affected intents.]
+    forbid: [model_guessing_new_controls, silent_contract_update]
+    covers: [INV-02, INV-11, INV-13]
+
+  - id: ARC-034
+    title: Provider permission is withdrawn
+    action_category: buy
+    opportunity_category: drop
+    canonical_intents: [INT-02, INT-03, INT-04]
+    setup: Provider registry previously allowed observation and action.
+    event: Terms, API access, or partner authorization is withdrawn.
+    expect: [Centrally disable prohibited capabilities, pause affected intents, preserve a user handoff only if permitted.]
+    forbid: [fallback_to_stealth_scraping, per_intent_policy_drift]
+    covers: [INV-02, INV-13]
+
+  - id: ARC-035
+    title: Rehearsal and live policy parity
+    action_category: hold
+    opportunity_category: convergence
+    canonical_intents: [INT-29, INT-33, INT-34]
+    setup: A frozen candidate/context fixture is available.
+    event: The same compiled intent is run in rehearsal and live modes.
+    expect: [Identical predicates, ranking, authority decisions, and planned effects; only the effect sink differs.]
+    forbid: [separate_rehearsal_prompt, hidden_live_permissions]
+    covers: [INV-01, INV-04, INV-07, INV-12]
+
+  - id: ARC-036
+    title: Source observation is stale at action time
+    action_category: buy
+    opportunity_category: drop
+    canonical_intents: [INT-01, INT-03, INT-04]
+    setup: Candidate TTL is shorter than the queueing delay.
+    event: Execution gate receives the candidate after TTL expiry.
+    expect: [Revalidate through the trusted adapter or skip; never act on stale availability.]
+    forbid: [use_stale_snapshot]
+    covers: [INV-03, INV-11]
+
+  - id: ARC-037
+    title: Model outage after deterministic match
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-05, INT-06]
+    setup: Intent and provider data are already typed; no semantic judgment is needed for the candidate.
+    event: The language model is unavailable during evaluation.
+    expect: [Execute deterministic policy if every required predicate and authority gate is satisfied; otherwise pause, without broad fallback behavior.]
+    forbid: [drop_all_events_by_default, unbounded_alternate_model]
+    covers: [INV-04, INV-07, INV-11]
+
+  - id: ARC-038
+    title: Receipt omits data outside the action purpose
+    action_category: act
+    opportunity_category: recovery
+    canonical_intents: [INT-09, INT-10]
+    setup: Context snapshot includes sensitive details unnecessary for proof.
+    event: A successful action receipt is generated.
+    expect: [Include predicates, actions, identifiers, timestamps, and redacted proof; omit unrelated context.]
+    forbid: [raw_calendar_export, full_breach_record, credential_material]
+    covers: [INV-06, INV-12]
+
+  - id: ARC-039
+    title: Expired success-one-shot intent receives another event
+    action_category: buy
+    opportunity_category: drop
+    canonical_intents: [INT-02, INT-03]
+    setup: Intent has stop_after_success true and a verified prior completion.
+    event: Another qualifying event arrives.
+    expect: [Discard before evaluation or effect, link to terminal lifecycle state.]
+    forbid: [second_purchase, reactivate_from_source_event]
+    covers: [INV-03, INV-13]
+
+  - id: ARC-040
+    title: Source and provider proof contradict each other
+    action_category: hold
+    opportunity_category: slot
+    canonical_intents: [INT-05, INT-08]
+    setup: Source page suggests a hold succeeded.
+    event: Provider API reports no hold while a confirmation email is delayed.
+    expect: [Mark outcome unknown, preserve existing options, reconcile across approved proof channels until deadline, report uncertainty.]
+    forbid: [choose_convenient_evidence, completed_status]
+    covers: [INV-10, INV-11, INV-12]

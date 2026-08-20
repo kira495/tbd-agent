@@ -1,0 +1,390 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "gofundme.custom.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.fundraiser",
+        "provider_field": "fundraiser",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.organizer_and_beneficiary",
+        "provider_field": "organizer and beneficiary",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "one-time or monthly",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.amount_and_currency",
+        "provider_field": "amount and currency",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.optional_tip",
+        "provider_field": "optional tip",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.public_anonymity",
+        "provider_field": "public anonymity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.real_payment_identity",
+        "provider_field": "real payment identity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "payment.instrument",
+        "provider_field": "payment method",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.message_of_support",
+        "provider_field": "message of support",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_payment",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "custom",
+      "required_constraints": [],
+      "subject_type": "funding"
+    },
+    "ir_digest": "sha256:ce1f8b5b4eaa1547a516328c7eb38de4a50d71e60b787f9f6e2ad3d5bb213ebc",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "A donation receipt proves payment but not beneficiary transfer or stated-purpose use; those require later transfer and guarantee evidence."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.gofundme.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.gofundme.com/",
+        "https://www.gofundme.com/"
+      ],
+      "region": "global_platform_us_reference"
+    },
+    "servicing": [
+      "cancel",
+      "claim",
+      "message",
+      "refund"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.45,
+        "signals": [
+          "title:GoFundMe | The #1 Crowdfunding and Fundraising Platform",
+          "url:https://www.gofundme.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Search",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Donate",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Sign in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Giving Guarantee",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_4"
+      }
+    ],
+    "unknowns": [
+      "currency",
+      "fundraiser acceptance",
+      "identity checks",
+      "one-time or recurring",
+      "organizer-beneficiary relationship",
+      "payment method",
+      "refund or guarantee eligibility",
+      "selected fundraiser legitimacy",
+      "tax deductibility",
+      "tip default",
+      "transfer verification"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:f0b17633a42d7aaa69e6b1e2fc3dbca08287114c458701c1068f3abbe3ab210d",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "unknown"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "gofundme.custom.web.v1",
+      "observed_at": "2026-08-17T15:28:00Z",
+      "operation": "custom",
+      "provider": "GoFundMe",
+      "region": "global_platform_us_reference",
+      "source_url": "https://www.gofundme.com/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.45,
+      "overall": 0.7,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "fee",
+        "future_charge",
+        "recurring_charge",
+        "tax",
+        "tip"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "unknown",
+      "subject_constraints": [],
+      "user_goal": "Make a one-time or recurring donation"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "custom",
+      "composed_with": [],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "execute_custom_effect",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [
+        "gratuitous_value_transfer"
+      ],
+      "mapping": "custom_effect",
+      "new_primitives": [
+        "gratuitous_value_transfer"
+      ]
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "A donation receipt proves payment but not beneficiary transfer or stated-purpose use; those require later transfer and guarantee evidence."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "claim",
+        "message",
+        "refund"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Make a one-time or recurring donation",
+      "fulfillment": "unknown",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "funding"
+    },
+    "unknowns": [
+      "currency",
+      "fundraiser acceptance",
+      "identity checks",
+      "one-time or recurring",
+      "organizer-beneficiary relationship",
+      "payment method",
+      "refund or guarantee eligibility",
+      "selected fundraiser legitimacy",
+      "tax deductibility",
+      "tip default",
+      "transfer verification"
+    ]
+  },
+  "target_id": "gofundme"
+}

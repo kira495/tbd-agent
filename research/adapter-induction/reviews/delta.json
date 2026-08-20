@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:dd9dcecd173b213dd520e22be26f1c2fd5c12257d0599eb0881419881d5a5952",
+  "input_observation_hash": "sha256:c651ff28f69d0fda653dcc00e4a9eef65bfa7daece40709add3760028973d698",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "complete",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Fare rules, ancillaries, ticketing deadline, schedule change, no-show, and residual travel credit are not represented as linked obligations."
+  ],
+  "new_primitives": [],
+  "review_notes": "Travel itinerary is correct; the remaining gap is instance-specific fare liability. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Bind fare-rule snapshot and post-ticket servicing graph to the itinerary before payment."
+  ],
+  "target_id": "delta"
+}

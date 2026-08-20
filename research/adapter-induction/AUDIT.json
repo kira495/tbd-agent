@@ -1,0 +1,33 @@
+{
+  "artifact_hashes": {
+    "research/adapter-induction/EXPERIMENT_CONTRACT.md": "sha256:230584fb60ba99298d287133c2fe4a72e86411fc192fc006cea9b3aa8f760227",
+    "research/adapter-induction/RESULTS.md": "sha256:4e087e8dd5ec53722add6d9c407aa67bdd8c27973c797d2a1f112064bb1738ec",
+    "research/adapter-induction/events.jsonl": "sha256:eb47717bf30c615e57ab95c684d4a4dfe14bfc5fe4d02ea922b30d459054dc58",
+    "research/adapter-induction/experiment.sqlite": "sha256:3913b6464a7e3a7957ae532bafdc557564fcc17369a18823d78608cfc3dba176",
+    "research/adapter-induction/gold/capabilities.json": "sha256:61f8beed14ea470d59e612c1daf3bb32f1ad22d2cb6292749e63cc5cc6790d05",
+    "research/adapter-induction/manifests/gold.tsv": "sha256:4edb309a4c7fec59cb827670b8fea50c0e8702f8a0ca00fcb8520536cf3a80d8",
+    "research/adapter-induction/manifests/unseen.tsv": "sha256:79274c2d3ccc247e3217600bf3b0d282e6fd38912a92383277d103167f4fcf42",
+    "research/adapter-induction/metrics.json": "sha256:dc5046f4cf7ba4a53758cf6f036865ceb17f85d1937023764e03b03f6f4f78b1",
+    "research/adapter-induction/per_target_results.tsv": "sha256:6bc6dd3cf256c07c6ce4719bbde50e0f06290a2eeefc43c5ab23791dc49e8d4b",
+    "research/adapter-induction/review_assessments.json": "sha256:d7023185d462c9feb11659713ba1ca3cf1e50dc952c7cac38f198fcd8923f380"
+  },
+  "counts": {
+    "compilations": 50,
+    "gold": 25,
+    "observations": 50,
+    "reviews": 50,
+    "targets": 50
+  },
+  "errors": [],
+  "event_counts": {
+    "gold_imported": 1,
+    "initialized": 1,
+    "observation_ingested": 50,
+    "review_ingested": 50,
+    "target_compiled": 50
+  },
+  "integrity": "ok",
+  "states": {
+    "reviewed": 50
+  }
+}

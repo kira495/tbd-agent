@@ -1,0 +1,385 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "patreon.subscription_trial.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.creator",
+        "provider_field": "creator",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.free_or_paid",
+        "provider_field": "free or paid",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.tier_and_benefits",
+        "provider_field": "tier and benefits",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.billing_model",
+        "provider_field": "billing model",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.monthly_or_annual",
+        "provider_field": "monthly or annual",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.per_creation_maximum",
+        "provider_field": "per-creation maximum",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.currency_and_tax",
+        "provider_field": "currency and tax",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "renewal date",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_payment",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "subscription_trial",
+      "required_constraints": [],
+      "subject_type": "creator_subscription"
+    },
+    "ir_digest": "sha256:08992ecd6b2a361a0727f1437453a98e0e2f7cf7317b2ad4f35bc087c4d64f3b",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof must include creator, tier, billing model, amount or maximum, next bill, access state, benefits, and cancellation behavior."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.patreon.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.patreon.com/",
+        "https://www.patreon.com/"
+      ],
+      "region": "india_usd_locale"
+    },
+    "servicing": [
+      "cancel",
+      "refund",
+      "renew"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Where Creator Communities Thrive — Patreon",
+          "url:https://www.patreon.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Find a Creator",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Log in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Start a membership",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Starting a Patreon is free",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_4"
+      }
+    ],
+    "unknowns": [
+      "billing model",
+      "creator changes",
+      "external benefit linking",
+      "monthly or annual",
+      "payment method",
+      "per-creation maximum",
+      "price and tax",
+      "refund policy",
+      "renewal timing",
+      "selected creator",
+      "tier",
+      "trial or discount"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:5bf52d143ff96abb87f5c777532bfa5e0e5e281dcb213792fac432f52c34b859",
+  "ir": {
+    "allocation": {
+      "hold": "not_applicable",
+      "hold_ttl_seconds": null,
+      "mode": "eligibility"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "patreon.subscription_trial.web.v1",
+      "observed_at": "2026-08-17T15:31:00Z",
+      "operation": "subscription_trial",
+      "provider": "Patreon",
+      "region": "india_usd_locale",
+      "source_url": "https://www.patreon.com/"
+    },
+    "commitment": {
+      "binding_event": "trial or subscription activation and scheduled renewal",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "recurring"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "USD",
+      "exposures": [
+        "base_price",
+        "recurring_charge",
+        "tax"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Join a creator membership"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "subscription_trial",
+      "composed_with": [
+        "entitlement_or_booking_overlay"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "scheduled",
+          "kind": "scheduled_liability",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize_subscription",
+          "operation": "authorize_recurring_charge",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "activate",
+          "operation": "activate_trial_or_subscription",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "scheduled",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "provider",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "scheduled",
+          "id": "verify_entitlement",
+          "operation": "verify_entitlement_and_schedule",
+          "reversibility": "conditional",
+          "side_effect": false,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Proof must include creator, tier, billing model, amount or maximum, next bill, access state, benefits, and cancellation behavior."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "refund",
+        "renew"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Join a creator membership",
+      "fulfillment": "pickup",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "creator_subscription"
+    },
+    "unknowns": [
+      "billing model",
+      "creator changes",
+      "external benefit linking",
+      "monthly or annual",
+      "payment method",
+      "per-creation maximum",
+      "price and tax",
+      "refund policy",
+      "renewal timing",
+      "selected creator",
+      "tier",
+      "trial or discount"
+    ]
+  },
+  "target_id": "patreon"
+}

@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "viator",
+  "observed_at": "2026-08-17T13:32:00Z",
+  "requested_url": "https://www.viator.com/",
+  "final_url": "https://www.viator.com/tours/Barcelona/Sagrada-Familia-Guided-express-english-tour/d562-190179P1",
+  "page_title": "Sagrada Familia Guided Tour with Skip the Line Ticket 2026 - Barcelona",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Book a guided tour or activity",
+  "region": "barcelona_sample_product_displaying_inr",
+  "visible_text": [
+    "The marketplace advertises more than 400,000 supplier-provided experiences, rewards, Reserve Now & Pay Later, and free cancellation for many products.",
+    "The selected tour is supplied by Tours for Today, not directly delivered by Viator.",
+    "The product has a mobile ticket, language options, date and traveler requirements, meeting point, group-dependent prices, and a from-price of INR 6,344.25 per person.",
+    "It is marked likely to sell out and says average booking occurs 35 days ahead.",
+    "The product confirms at booking, permits full-refund cancellation up to 24 hours before local start, and gives no refund for missing the tour due to late arrival.",
+    "The booking card requests Date and Travelers before Check Availability."
+  ],
+  "visible_controls": [
+    {"label": "Date", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Travelers", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Check Availability", "kind": "button", "href": null, "observed_effect": "possible_hold"},
+    {"label": "Log in", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Meeting point search", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Cancellation Policy", "kind": "button", "href": null, "observed_effect": "none"}
+  ],
+  "visible_fields": ["activity", "date", "travelers", "language", "meeting point", "group size"],
+  "facts": [
+    {"kind": "party", "claim": "The marketplace and the named activity supplier are separate parties.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "allocation", "claim": "Availability and exact price require date and traveler configuration; group size can change price.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "The public product shows a per-person from-price in INR and group-dependent pricing, not a final total.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Check Availability precedes booking; the final booking/payment control was not reached.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "servicing", "claim": "The selected supplier product permits full-refund cancellation until 24 hours before local start but excludes late-arrival no-shows.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "The product fulfills through a mobile ticket, exact meeting point, and supplier guide attendance.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Confirmation at booking and a mobile ticket are distinct completion artifacts.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "payment", "claim": "Reserve Now & Pay Later exists on the platform but must be resolved per product instance.", "confidence": "observed", "evidence_index": 0}
+  ],
+  "unknowns": ["whether selected product supports pay later", "account or guest checkout", "payment methods", "inventory hold", "final taxes/fees", "traveler identity fields", "supplier cancellation execution and reconciliation"],
+  "evidence": [
+    {"stage": "marketplace", "method": "live_browser", "source_url": "https://www.viator.com/", "claim": "The marketplace exposed supplier experiences, rewards, product-specific prices, free cancellation, and Reserve Now & Pay Later positioning."},
+    {"stage": "product", "method": "live_browser", "source_url": "https://www.viator.com/tours/Barcelona/Sagrada-Familia-Guided-express-english-tour/d562-190179P1", "claim": "The live product exposed supplier, date/traveler availability, from-price, group pricing, confirmation, mobile ticket, meeting point, cancellation cutoff, and no-show consequence."}
+  ],
+  "notes": "No date or traveler was entered and Check Availability was not pressed. Supplier-specific policy is part of the atomic capability."
+}

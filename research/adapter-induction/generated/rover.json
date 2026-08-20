@@ -1,0 +1,440 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "rover.counterparty_request.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.service_type",
+        "provider_field": "service type",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "address",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "dates",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "times",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "service.pet_profile",
+        "provider_field": "pets",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "service.pet_profile",
+        "provider_field": "pet profile",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.care_needs",
+        "provider_field": "care needs",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.provider",
+        "provider_field": "provider",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.rate_and_add_ons",
+        "provider_field": "rate and add-ons",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.promo",
+        "provider_field": "promo",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.cancellation_policy",
+        "provider_field": "cancellation policy",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "counterparty_request",
+      "required_constraints": [],
+      "subject_type": "services_marketplace"
+    },
+    "ir_digest": "sha256:8a20cc5e049ca436ed2a08cb00fed5af3c3fcad4bac2c6e5592c73074b9499df",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Pending request, payment authorization, provider acceptance, email confirmation, upcoming booking, completed care, and refund are separate proofs."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.rover.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.rover.com/",
+        "https://www.rover.com/"
+      ],
+      "region": "services_marketplace"
+    },
+    "servicing": [
+      "cancel",
+      "refund",
+      "replace"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Book Dog Boarding, Cat Sitting, Walking & Training - Rover.com",
+          "url:https://www.rover.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Service type",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Address",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Search",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Log in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Sign up",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_5"
+      }
+    ],
+    "unknowns": [
+      "address",
+      "cancellation policy",
+      "care needs",
+      "dates and times",
+      "holiday and add-on charges",
+      "meet-and-greet outcome",
+      "payment authorization",
+      "pet profiles",
+      "provider",
+      "provider acceptance",
+      "rate",
+      "service type"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:ffde51ff23fba6698ad01af2dd57e3fe436e7db70c4505ae1ce6925856f40862",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "counterparty"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "rover.counterparty_request.web.v1",
+      "observed_at": "2026-08-17T16:38:00Z",
+      "operation": "counterparty_request",
+      "provider": "Rover",
+      "region": "services_marketplace",
+      "source_url": "https://www.rover.com/"
+    },
+    "commitment": {
+      "binding_event": "counterparty acceptance",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "delayed"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Request and book a pet-care provider"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "counterparty_request",
+      "composed_with": [
+        "allocation:counterparty",
+        "payment_on_request_or_acceptance"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize",
+          "operation": "request_authorization",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "possible",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "request",
+          "operation": "submit_request",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "counterparty",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "accept",
+          "operation": "counterparty_accept",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "counterparty",
+        "role": "service_counterparty"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Pending request, payment authorization, provider acceptance, email confirmation, upcoming booking, completed care, and refund are separate proofs."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "service.pet_profile",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "refund",
+        "replace"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Request and book a pet-care provider",
+      "fulfillment": "accommodation",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "services_marketplace"
+    },
+    "unknowns": [
+      "address",
+      "cancellation policy",
+      "care needs",
+      "dates and times",
+      "holiday and add-on charges",
+      "meet-and-greet outcome",
+      "payment authorization",
+      "pet profiles",
+      "provider",
+      "provider acceptance",
+      "rate",
+      "service type"
+    ]
+  },
+  "target_id": "rover"
+}

@@ -1,0 +1,46 @@
+{
+  "observation_version": "1.0",
+  "target_id": "stockx",
+  "observed_at": "2026-08-17T15:03:00Z",
+  "requested_url": "https://stockx.com/",
+  "final_url": "https://stockx.com/",
+  "page_title": "StockX: Sneakers, Streetwear, Trading Cards, Handbags, Watches",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Place a bid or buy an authenticated collectible",
+  "region": "united_states_display",
+  "visible_text": [
+    "The live root exposes search, category, Sell, account, product tiles, current Lowest Ask, and Xpress Ship labels.",
+    "Verified Marketplace and Listings Marketplace have different condition, seller, verification, and fulfillment paths.",
+    "An Offer creates a standing price commitment that completes when matched; Buy Now immediately purchases at the lowest Ask for the selected variant.",
+    "Standard verified orders route seller to StockX verification and then buyer, while Xpress items may already be verified or ship from a verified seller.",
+    "Used or unique Listings items may ship directly, and verification can be an optional paid add-on for eligible items.",
+    "Shipping depends on item, size, type, carrier, and destination and is shown before Offer or purchase.",
+    "An order has confirmation, seller shipment, verification, buyer shipment, delivery, and possible cancellation or claim states."
+  ],
+  "visible_controls": [
+    {"label": "Search", "kind": "searchbox", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Sell", "kind": "link", "href": "/sell", "observed_effect": "navigation"},
+    {"label": "Sign Up | Login", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "YZY YS-01 Black — Lowest Ask $44 — Xpress Ship", "kind": "link", "href": "/yzy-ys-01-black", "observed_effect": "navigation"},
+    {"label": "Follow", "kind": "button", "href": null, "observed_effect": "possible_external_effect"}
+  ],
+  "visible_fields": ["marketplace type", "product", "variant or size", "condition", "Offer or Buy Now", "maximum price", "verification", "shipping speed", "destination", "payment"],
+  "facts": [
+    {"kind": "allocation", "claim": "Exact product, size or variant, marketplace, condition, fulfillment path, and destination determine available Ask, fees, and shipping.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "commitment", "claim": "Offer and Buy Now are different effect types: a matchable standing commitment versus immediate purchase.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "party", "claim": "Seller, StockX verification, verified seller, carrier, and buyer can occupy distinct fulfillment roles.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "Lowest Ask is not the complete total; shipping and other checkout charges are resolved before Offer submission or purchase.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "proof", "claim": "Order confirmation is not completion; verification status, shipment path, tracking, delivery, and condition outcome must reconcile.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Verification failure, seller non-shipment, direct-listing dispute, and delivery issue follow different servicing paths.", "confidence": "inferred", "evidence_index": 3},
+    {"kind": "preference", "claim": "An Offer requires an explicit price, expiration or persistence policy, variant, and approval because it may execute later without another checkout moment.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["selected product and size", "marketplace type", "condition", "Offer duration and cancellation", "lowest Ask at approval", "taxes and duties", "payment method", "account verification", "verification route", "seller shipment", "return or claim eligibility"],
+  "evidence": [
+    {"stage": "discovery", "method": "live_browser", "source_url": "https://stockx.com/", "claim": "The live root exposed marketplace search, categories, products, Lowest Ask values, Xpress labels, sell, and account controls."},
+    {"stage": "commitment", "method": "official_documentation", "source_url": "https://stockx.com/help/articles/How-do-I-buy-on-StockX", "claim": "Official help distinguishes Offer matching from Buy Now and Verified from Listings fulfillment."},
+    {"stage": "shipping_price", "method": "official_documentation", "source_url": "https://stockx.com/help/articles/How-much-does-shipping-cost-for-Buyers", "claim": "Official help defines variable shipping and pre-commit disclosure."},
+    {"stage": "fulfillment", "method": "official_documentation", "source_url": "https://stockx.com/help/articles/how-does-shipping-on-stockx-work-for-buyers", "claim": "Official help defines seller, verification, Xpress, direct-listing, tracking, and cancellation states."}
+  ],
+  "notes": "No product, Offer, or Buy Now control was activated. Standing bids need durable authorization limits and a revocation mechanism."
+}

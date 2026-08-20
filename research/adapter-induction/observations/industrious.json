@@ -1,0 +1,44 @@
+{
+  "observation_version": "1.0",
+  "target_id": "industrious",
+  "observed_at": "2026-08-17T17:36:00Z",
+  "requested_url": "https://www.industriousoffice.com/",
+  "final_url": "https://www.industriousoffice.com/",
+  "page_title": "Coworking & Private Office Space | Industrious",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Book a tour or obtain workspace",
+  "region": "workspace",
+  "visible_text": [
+    "The live root exposes workspace type, location, Join Now, member login, meeting-room reservation, and separate membership and on-demand products.",
+    "Coworking and office membership advertise 24/7 access and included meeting-room hours, while meeting rooms are bookable on demand.",
+    "A Join Now or tour path is a sales or availability inquiry, not necessarily an immediately allocated workspace.",
+    "Meeting rooms can be reserved by the hour or day without membership and include workspace access and standard amenities during the reservation.",
+    "On-demand pricing varies by location, duration, purchase time, and promotion, and meeting-room bookings can have a minimum duration.",
+    "The member remains responsible for damage and for acts of employees, agents, and invitees during the reserved access period."
+  ],
+  "visible_controls": [
+    {"label": "Workspaces", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Locations", "kind": "link", "href": "https://www.industriousoffice.com/locations", "observed_effect": "navigation"},
+    {"label": "Join Now", "kind": "link", "href": "https://www.industriousoffice.com/location-form", "observed_effect": "possible_external_effect"},
+    {"label": "Reserve Now", "kind": "link", "href": "https://www.industriousoffice.com/meeting-rooms", "observed_effect": "possible_hold"},
+    {"label": "Login", "kind": "link", "href": "https://portal.industriousoffice.com/", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["workspace product", "location", "team size", "date and time", "duration", "room capacity", "amenities", "membership", "contact details", "payment", "invitees"],
+  "facts": [
+    {"kind": "allocation", "claim": "Workspace intent branches into non-binding lead or tour, on-demand day pass, exclusive meeting-room reservation, and recurring membership.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "commitment", "claim": "A meeting-room purchase grants exclusive access for the reserved duration, whereas Join Now can only initiate sales qualification or availability follow-up.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "price", "claim": "On-demand price depends on product, location, duration, purchase time, and promotions rather than a site-wide fixed price.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "eligibility", "claim": "Meeting rooms are available to non-members, but member benefits and included hours can change the commercial path.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "liability", "claim": "The reserving member assumes responsibility for damage and invitee conduct during access.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "Fulfillment is timed physical access to a named location and space plus amenities, not shipment or a generic subscription entitlement.", "confidence": "inferred", "evidence_index": 2},
+    {"kind": "proof", "claim": "Inquiry sent, tour scheduled, reservation confirmed, access credential, check-in, membership contract, and invoice are separate proofs.", "confidence": "inferred", "evidence_index": 0}
+  ],
+  "unknowns": ["workspace or tour intent", "location", "team size", "availability", "room or membership", "date and duration", "capacity", "price and tax", "membership credit", "cancellation rules", "access method", "invitees", "liability acceptance"],
+  "evidence": [
+    {"stage": "product_discovery", "method": "live_browser", "source_url": "https://www.industriousoffice.com/", "claim": "The live root exposed location, tour or join, membership products, on-demand meeting rooms, account, access claims, and reservation entry."},
+    {"stage": "on_demand_terms", "method": "official_web", "source_url": "https://www.industriousoffice.com/locations/3100-clarendon-blvd-200/on-demand-terms", "claim": "Official on-demand terms define exclusive room access, hour or day duration, minimum duration, variable price, workspace access, member term, and damage responsibility."},
+    {"stage": "meeting_room_product", "method": "official_web", "source_url": "https://www.industriousoffice.com/solutions/conference-and-meeting-rooms?origin=tgr", "claim": "Official product guidance defines member and non-member eligibility, location inventory, hour or day reservation, and included amenities."}
+  ],
+  "notes": "No inquiry, account, tour, room, hold, or membership was created. The capability detector must ask whether the user wants information, a scheduled tour, an on-demand allocation, or a recurring workspace contract."
+}

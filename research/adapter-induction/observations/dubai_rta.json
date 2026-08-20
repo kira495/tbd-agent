@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "dubai_rta",
+  "observed_at": "2026-08-17T17:27:00Z",
+  "requested_url": "https://www.rta.ae/",
+  "final_url": "https://www.rta.ae/wps/portal/rta/ae/home?lang=ar",
+  "page_title": "Roads & Transport Authority - Home",
+  "access_status": "redirected",
+  "depth": "safe_boundary",
+  "intent": "Complete a driver or vehicle service",
+  "region": "government",
+  "visible_text": [
+    "The live root redirected to Arabic and exposes an English switch, login, driver and vehicle services, public transport, business services, and accessibility services.",
+    "High-use links include vehicle ownership renewal, traffic-fine payment, e-wallet, journey planning, certificates, permits, and identity verification.",
+    "Execution endpoints span RTA portal pages, open-access UMS, login-protected UMS, permit systems, NOC systems, mobile apps, and physical centers.",
+    "Vehicle renewal illustrates a prerequisite chain: technical safety test when required, valid insurance, traffic-fine settlement, fees, temporary card, then courier or collection.",
+    "The renewal service accepts login via account, UAE Pass, or vehicle-linked identity details and changes rules based on inspection need, expiry, location, and representation.",
+    "In-person application can require the owner or legal representative, while some no-inspection renewals are online-only."
+  ],
+  "visible_controls": [
+    {"label": "English", "kind": "link", "href": "https://www.rta.ae/wps/portal/rta/ae/home?lang=en", "observed_effect": "reversible_configuration"},
+    {"label": "Login", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Renew and amend vehicle ownership", "kind": "link", "href": "https://ums.rta.ae/open-access", "observed_effect": "possible_external_effect"},
+    {"label": "Pay vehicle fines", "kind": "link", "href": "https://ums.rta.ae/violations/public-fines/fines-search", "observed_effect": "possible_external_effect"},
+    {"label": "Electric scooter permit", "kind": "link", "href": "https://ums.rta.ae/identity-verification", "observed_effect": "possible_external_effect"},
+    {"label": "Journey planner", "kind": "link", "href": null, "observed_effect": "reversible_configuration"}
+  ],
+  "visible_fields": ["service ID", "customer type", "UAE Pass or account", "Emirates ID", "driving licence", "plate and traffic file", "technical inspection", "insurance", "fines", "fees", "legal representative", "delivery or collection", "service-specific documents"],
+  "facts": [
+    {"kind": "allocation", "claim": "RTA is a capability catalog whose service ID selects a different prerequisite, identity, executor, payment, and fulfillment graph.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "authentication", "claim": "Services can use UAE Pass, RTA credentials, or open-access identity tuples such as Emirates ID, driving licence, or plate details.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "eligibility", "claim": "Vehicle renewal requires valid insurance, traffic-safety inspection when applicable, fine settlement, and timing or location-specific documents.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "payment", "claim": "Fines, renewal fees, late fees, delivery charges, and service-specific charges can accumulate at separate prerequisite or commitment stages.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "principal_gate", "claim": "Owner presence, legal-representative authority, UAE Pass authentication, physical testing, and service-specific attestations are distinct gates.", "confidence": "documented", "evidence_index": 2},
+    {"kind": "fulfillment", "claim": "Vehicle renewal can issue a printable temporary registration followed by courier delivery or physical collection of the permanent card.", "confidence": "documented", "evidence_index": 1},
+    {"kind": "proof", "claim": "Prerequisite test and insurance proofs, fine receipts, fee receipt, submitted request, temporary card, delivery tracking, and permanent credential must remain distinct.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["selected RTA service", "customer role", "identity channel", "vehicle or licence", "inspection requirement", "insurance validity", "outstanding fines", "eligibility documents", "representation authority", "fees", "payment challenge", "fulfillment channel", "physical visit"],
+  "evidence": [
+    {"stage": "catalog_discovery", "method": "live_browser", "source_url": "https://www.rta.ae/", "claim": "The live root exposed multiple customer domains, high-use services, several executor origins, identity verification, payment, permits, apps, and physical or digital channels."},
+    {"stage": "vehicle_renewal_flow", "method": "official_web", "source_url": "https://rta.ae/wpsv5/links/vehicle-renewal/en/vehicle-renewal.html", "claim": "Official RTA guidance defines test, insurance, login, fines and fees, temporary registration, and courier or collection."},
+    {"stage": "service_requirements", "method": "official_web", "source_url": "https://rta.ae/wps/portal/rta/ae/home/rta-services/service-details?lang=en&serviceId=582", "claim": "Official service details define identity alternatives, validity, insurance and safety prerequisites, late fees, online-only cases, legal representation, and foreign-inspection documents."}
+  ],
+  "notes": "No login, service, identity verification, permit, fine search, or payment was attempted. The architecture must discover a service descriptor first; a single site-level adapter is too coarse for the RTA catalog."
+}

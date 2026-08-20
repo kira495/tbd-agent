@@ -1,0 +1,390 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "substack.subscription_trial.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.publication",
+        "provider_field": "publication",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.free_or_paid",
+        "provider_field": "free or paid",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.monthly_or_annual",
+        "provider_field": "monthly or annual",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.founding_gift_donation_or_trial",
+        "provider_field": "founding, gift, donation, or trial",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.price",
+        "provider_field": "price",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.email",
+        "provider_field": "email/account",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.renewal",
+        "provider_field": "renewal",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.benefits",
+        "provider_field": "benefits",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_payment",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "subscription_trial",
+      "required_constraints": [],
+      "subject_type": "creator_subscription"
+    },
+    "ir_digest": "sha256:940cd98c348b0093d12547f3091d86cfb13656961cf68593f10ed25dd9ebfafa",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof must include publication, account, plan, payment channel, amount, next renewal, cancellation or pause state, and benefit access."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://substack.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://substack.com/",
+        "https://substack.com/"
+      ],
+      "region": "global_feed"
+    },
+    "servicing": [
+      "cancel",
+      "claim",
+      "refund",
+      "renew"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Substack",
+          "url:https://substack.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Subscriptions",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Global search",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Subscribe",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Sign in",
+        "effect_class": "identity_or_account",
+        "execution": "principal_only",
+        "transition_id": "control_4"
+      }
+    ],
+    "unknowns": [
+      "account email",
+      "founding or gift option",
+      "free or paid plan",
+      "monthly or annual price",
+      "pause support",
+      "payment channel",
+      "publisher benefits",
+      "refund eligibility",
+      "renewal reminder",
+      "selected publication",
+      "trial or discount"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:eafcf16dc50318b1da8473f3198711b48b79655dd4ba71f7e282bfe5a45939e5",
+  "ir": {
+    "allocation": {
+      "hold": "not_applicable",
+      "hold_ttl_seconds": null,
+      "mode": "eligibility"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "substack.subscription_trial.web.v1",
+      "observed_at": "2026-08-17T15:34:00Z",
+      "operation": "subscription_trial",
+      "provider": "Substack",
+      "region": "global_feed",
+      "source_url": "https://substack.com/"
+    },
+    "commitment": {
+      "binding_event": "trial or subscription activation and scheduled renewal",
+      "can_bind_offline": true,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "recurring"
+    },
+    "confidence": {
+      "boundary": 0.8,
+      "financial": 0.8,
+      "intent": 0.9,
+      "overall": 0.81,
+      "proof": 0.75
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "fee",
+        "recurring_charge"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Subscribe to a free or paid publication"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "subscription_trial",
+      "composed_with": [
+        "entitlement_or_booking_overlay"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "scheduled",
+          "kind": "scheduled_liability",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "authorize_subscription",
+          "operation": "authorize_recurring_charge",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "activate",
+          "operation": "activate_trial_or_subscription",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "scheduled",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "provider",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "scheduled",
+          "id": "verify_entitlement",
+          "operation": "verify_entitlement_and_schedule",
+          "reversibility": "conditional",
+          "side_effect": false,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [
+        "gratuitous_value_transfer"
+      ],
+      "mapping": "custom_effect",
+      "new_primitives": [
+        "gratuitous_value_transfer"
+      ]
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Proof must include publication, account, plan, payment channel, amount, next renewal, cancellation or pause state, and benefit access."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "claim",
+        "refund",
+        "renew"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Subscribe to a free or paid publication",
+      "fulfillment": "attendance",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": false,
+      "type": "creator_subscription"
+    },
+    "unknowns": [
+      "account email",
+      "founding or gift option",
+      "free or paid plan",
+      "monthly or annual price",
+      "pause support",
+      "payment channel",
+      "publisher benefits",
+      "refund eligibility",
+      "renewal reminder",
+      "selected publication",
+      "trial or discount"
+    ]
+  },
+  "target_id": "substack"
+}

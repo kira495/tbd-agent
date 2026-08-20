@@ -1,0 +1,31 @@
+{
+  "site_id": "lawson_ticket",
+  "final_url": "https://l-tike.com/",
+  "page_title": "ローチケチケット情報・販売・購入・予約 | ローチケ（ローソンチケット）",
+  "live_status": "live",
+  "depth": "surface",
+  "account_requirement": "account entry is prominent; purchase-stage requirement not yet verified",
+  "account_entrypoint": "New registration and login are both exposed in the header.",
+  "auth_methods": ["Lawson_Web_member_account"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown",
+  "payment_methods": ["au_PAY_promotion_observed", "specific_checkout_methods_unknown"],
+  "pricing_behavior": "event-specific; ticket insurance and paid membership may add optional costs",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "ticket application or purchase completion",
+  "human_gates": ["account_creation_or_login", "payment_confirmation", "possible_electronic_ticket_device_binding"],
+  "automation_signals": ["structured search forms", "first-class new registration and login", "electronic-ticket and travel subflows", "no CAPTCHA observed on landing page"],
+  "terms_signals": ["web member terms linked", "ticket-sales provisions linked", "official-route purchase warning", "ticket insurance offered"],
+  "post_purchase": ["event cancellation and refund guide", "electronic ticket guide", "support and inquiry surfaces"],
+  "underlying_stack": ["Lawson Ticket catalog", "Lawson member account", "Loppi/convenience-store ecosystem", "electronic ticket subsystem"],
+  "autonomy_ceiling": "discover_and_prepare; application_not_yet_traced",
+  "preflight_opportunities": ["create_account", "decide_electronic_vs_store_ticket", "device_compatibility", "insurance_preference", "payment_method"],
+  "required_brokers": ["account_broker", "verification_broker_unknown", "device_binding_manager", "payment_broker", "mandate_engine", "post_purchase_manager"],
+  "observed_facts": ["The site supports tickets, participatory sports, fan clubs and travel.", "New registration and login are prominent.", "Electronic-ticket guidance, cancellation/refund guidance and ticket insurance are linked."],
+  "inferences": ["Electronic-ticket device binding may create a separate readiness requirement from account readiness.", "Insurance preference should be preauthorized rather than decided during scarce checkout."],
+  "unknowns": ["account requirement at purchase", "registration fields", "phone/device verification", "payment methods", "fees", "timeouts", "refundability per event"],
+  "notes": "Live landing surface inspected. A specific purchase application was not entered in this pass.",
+  "evidence": [
+    {"stage": "surface", "method": "live_browser", "source_url": "https://l-tike.com/", "claim": "Live site exposes member registration/login, electronic-ticket guidance, refund guidance, ticket insurance and convenience-store ecosystem signals."}
+  ]
+}

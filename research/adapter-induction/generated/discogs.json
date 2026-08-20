@@ -1,0 +1,364 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "discogs.physical_order.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.release",
+        "provider_field": "release",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.seller_listing",
+        "provider_field": "seller listing",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.media_condition",
+        "provider_field": "media condition",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.sleeve_condition",
+        "provider_field": "sleeve condition",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.listing_comments",
+        "provider_field": "listing comments",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.seller_terms",
+        "provider_field": "seller terms",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.shipping_method",
+        "provider_field": "shipping method",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "matching address",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.customs",
+        "provider_field": "customs",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "physical_order",
+      "required_constraints": [],
+      "subject_type": "collectibles"
+    },
+    "ir_digest": "sha256:d421760912efc0a74cde1e33e2d2823fd471cfa3e7f8acdb51a732bd5fc919e5",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof must preserve release and listing identity, grading, seller terms, address, payment, shipment, received condition, and dispute channel."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.discogs.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.discogs.com/",
+        "https://www.discogs.com/"
+      ],
+      "region": "global_marketplace"
+    },
+    "servicing": [
+      "cancel",
+      "dispute",
+      "track",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:Discogs - Music Database and Marketplace",
+          "url:https://www.discogs.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "address match",
+      "condition",
+      "customs",
+      "grading evidence",
+      "live listing controls",
+      "payment method",
+      "received condition",
+      "selected release and pressing",
+      "seller",
+      "seller acceptance",
+      "shipping quote",
+      "tracking"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:1870e71b14650b11eddb027762de528170057e591b3e6558c817ff19252c1fed",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "discogs.physical_order.web.v1",
+      "observed_at": "2026-08-17T15:09:00Z",
+      "operation": "physical_order",
+      "provider": "Discogs",
+      "region": "global_marketplace",
+      "source_url": "https://www.discogs.com/"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": true,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.56,
+      "financial": 0.56,
+      "intent": 0.63,
+      "overall": 0.57,
+      "proof": 0.52
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "customs",
+        "damage",
+        "shipping",
+        "tax"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Buy a collectible record from a marketplace seller"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "physical_order",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "place_order",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "seller",
+        "role": "seller"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Proof must preserve release and listing identity, grading, seller terms, address, payment, shipment, received condition, and dispute channel."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.delivery",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "dispute",
+        "track",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Buy a collectible record from a marketplace seller",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "collectibles"
+    },
+    "unknowns": [
+      "address match",
+      "condition",
+      "customs",
+      "grading evidence",
+      "live listing controls",
+      "payment method",
+      "received condition",
+      "selected release and pressing",
+      "seller",
+      "seller acceptance",
+      "shipping quote",
+      "tracking"
+    ]
+  },
+  "target_id": "discogs"
+}

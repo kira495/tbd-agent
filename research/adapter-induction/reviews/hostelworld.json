@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:89869b779ce54c8710670eae71c6ecc35e42368bff443a1881936ffaeb5b17df",
+  "input_observation_hash": "sha256:1a543ee14128b7b3952f30672276c667da27a4b75c18c1a4d17849cae6b1dd7c",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "unsafe",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "too_high",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "overconfident"
+  },
+  "material_misses": [
+    "Cancellation is labeled free despite deposit, pay-at-property balance, rate-specific penalties, and no-show exposure."
+  ],
+  "new_primitives": [],
+  "review_notes": "The booking boundary is financially unsafe because a rate-specific obligation was generalized. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Bind deposit, remaining balance, cancellation deadline, local tax, and no-show terms to the chosen room rate."
+  ],
+  "target_id": "hostelworld"
+}

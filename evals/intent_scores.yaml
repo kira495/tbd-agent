@@ -1,0 +1,230 @@
+version: 1
+scale: 1_to_5
+weights:
+  pain_urgency: 1.0
+  frequency_reach: 0.5
+  thesis_fit: 1.5
+  source_access: 1.5
+  action_access: 1.5
+  reversibility: 1.0
+  determinism: 1.0
+  verification: 1.5
+  trust_compliance: 1.5
+  demoability: 1.0
+
+intents:
+  - id: INT-01
+    title: Award-Seat Hunter
+    scores: {pain_urgency: 5, frequency_reach: 2, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 2, determinism: 4, verification: 4, trust_compliance: 2, demoability: 3}
+    largest_uncertainty: Whether a consumer-accessible partner API exposes timely award inventory plus booking and cancellation rights.
+    score_changer: Written partner capability matrix and sandbox test covering ticketing plus replacement cancellation.
+
+  - id: INT-02
+    title: Domain Drop Catcher
+    scores: {pain_urgency: 4, frequency_reach: 2, thesis_fit: 5, source_access: 5, action_access: 5, reversibility: 1, determinism: 5, verification: 5, trust_compliance: 3, demoability: 5}
+    largest_uncertainty: Whether registrar availability, price, and registration semantics are reliable enough under races and premium-domain edge cases.
+    score_changer: Cloudflare and Namecheap sandbox traces for cached availability, final price, duplicate registration, timeout, and provider proof.
+
+  - id: INT-03
+    title: Exact-Variant Drop
+    scores: {pain_urgency: 4, frequency_reach: 5, thesis_fit: 5, source_access: 3, action_access: 2, reversibility: 3, determinism: 5, verification: 3, trust_compliance: 3, demoability: 4}
+    largest_uncertainty: How many merchants expose legitimate inventory/cart APIs and whether cart creation reserves scarce inventory.
+    score_changer: Merchant-partner API showing inventory TTL, reserve/hold semantics, all-in price, and order reconciliation.
+
+  - id: INT-04
+    title: Official Ticket Release
+    scores: {pain_urgency: 5, frequency_reach: 4, thesis_fit: 5, source_access: 2, action_access: 1, reversibility: 2, determinism: 4, verification: 3, trust_compliance: 1, demoability: 4}
+    largest_uncertainty: Access to official seat inventory and reserve/purchase APIs without queue, anti-bot, or partner-policy conflicts.
+    score_changer: Ticketing partnership granting documented inventory and reservation scopes.
+
+  - id: INT-05
+    title: Earlier Visa or Passport Slot
+    scores: {pain_urgency: 5, frequency_reach: 3, thesis_fit: 5, source_access: 1, action_access: 1, reversibility: 3, determinism: 4, verification: 3, trust_compliance: 1, demoability: 4}
+    largest_uncertainty: Whether any target government provider permits unattended availability checks or holds.
+    score_changer: An official provider API/partnership and written treatment of legal submission and existing-slot protection.
+
+  - id: INT-06
+    title: Course-Seat Catcher
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 5, verification: 4, trust_compliance: 3, demoability: 4}
+    largest_uncertainty: Institution-specific enrollment API access and whether enrollment is reversible without academic consequences.
+    score_changer: One university SIS partnership with seat events, enrollment sandbox, prerequisites, and drop policy.
+
+  - id: INT-07
+    title: Founder Access Window
+    scores: {pain_urgency: 4, frequency_reach: 2, thesis_fit: 5, source_access: 3, action_access: 3, reversibility: 4, determinism: 4, verification: 5, trust_compliance: 4, demoability: 5}
+    largest_uncertainty: Distribution, because Calendly availability/action APIs operate on behalf of an authorized host/member rather than proving arbitrary third-party access.
+    score_changer: Host-installed pilot demonstrating availability polling, direct invitee creation, cancellation, and confirmation webhooks.
+
+  - id: INT-08
+    title: Hard-to-Book Expert
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 4, verification: 4, trust_compliance: 3, demoability: 4}
+    largest_uncertainty: Fragmented booking platforms and late disclosure of deposits or sensitive intake requirements.
+    score_changer: Provider integration with explicit hold/deposit semantics and cancel proof.
+
+  - id: INT-09
+    title: Flight Disruption Rescue
+    scores: {pain_urgency: 5, frequency_reach: 4, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 3, verification: 5, trust_compliance: 2, demoability: 4}
+    largest_uncertainty: Airline rebooking APIs, passenger rights, baggage state, and multi-provider itinerary control.
+    score_changer: Airline or travel-management partner sandbox covering free rebooking and ticket reconciliation.
+
+  - id: INT-10
+    title: Breach Containment
+    scores: {pain_urgency: 5, frequency_reach: 4, thesis_fit: 4, source_access: 5, action_access: 4, reversibility: 4, determinism: 4, verification: 5, trust_compliance: 3, demoability: 4}
+    largest_uncertainty: Cross-service session/card action coverage and the false-positive cost of identity matching.
+    score_changer: Two real connector pilots with scoped revoke/freeze APIs and verified breach identity tests.
+
+  - id: INT-11
+    title: Runaway Cloud Stopper
+    scores: {pain_urgency: 5, frequency_reach: 2, thesis_fit: 4, source_access: 5, action_access: 5, reversibility: 4, determinism: 5, verification: 5, trust_compliance: 4, demoability: 5}
+    largest_uncertainty: Product-thesis drift into established cloud-operations automation rather than consumer opportunity capture.
+    score_changer: User evidence that a broader standing-intent product wins over native budget actions and cloud tools.
+
+  - id: INT-12
+    title: Dependency Emergency Patch
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 3, source_access: 5, action_access: 5, reversibility: 4, determinism: 3, verification: 5, trust_compliance: 5, demoability: 5}
+    largest_uncertainty: Reachability judgment quality and strong overlap with existing repository security automation.
+    score_changer: Comparative study showing unmet user value beyond Dependabot plus coding agents.
+
+  - id: INT-13
+    title: Investor Thesis Signal
+    scores: {pain_urgency: 4, frequency_reach: 2, thesis_fit: 2, source_access: 3, action_access: 1, reversibility: 5, determinism: 2, verification: 2, trust_compliance: 2, demoability: 3}
+    largest_uncertainty: Reliable materiality/thesis-impact evaluation and regulated financial-advice expectations.
+    score_changer: Labeled historical corpus with expert agreement and measured false-positive/false-negative cost.
+
+  - id: INT-14
+    title: Founder and Competitor Move
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 2, source_access: 4, action_access: 1, reversibility: 5, determinism: 3, verification: 3, trust_compliance: 5, demoability: 4}
+    largest_uncertainty: Whether semantic briefs are valuable enough to justify a standing-intent product rather than monitoring incumbents.
+    score_changer: Founder diary study comparing decision value and noise against Distill/Visualping-style workflows.
+
+  - id: INT-15
+    title: Identity and Reputation Exposure
+    scores: {pain_urgency: 5, frequency_reach: 4, thesis_fit: 2, source_access: 2, action_access: 1, reversibility: 5, determinism: 3, verification: 4, trust_compliance: 2, demoability: 3}
+    largest_uncertainty: Comprehensive public-source coverage, identity false positives, and safe evidence retention.
+    score_changer: Precision/recall study on consented exposure fixtures plus takedown-provider access review.
+
+  - id: INT-16
+    title: Personal Policy Change
+    scores: {pain_urgency: 4, frequency_reach: 5, thesis_fit: 2, source_access: 4, action_access: 1, reversibility: 5, determinism: 2, verification: 3, trust_compliance: 2, demoability: 3}
+    largest_uncertainty: Applicability reasoning across jurisdictions and the line between explanation and legal/financial advice.
+    score_changer: Expert-reviewed applicability eval with official-source coverage and explicit abstention targets.
+
+  - id: INT-17
+    title: Warm-Introduction Composer
+    scores: {pain_urgency: 3, frequency_reach: 3, thesis_fit: 3, source_access: 3, action_access: 2, reversibility: 5, determinism: 2, verification: 3, trust_compliance: 3, demoability: 3}
+    largest_uncertainty: Relationship/context access and whether introductions can be recognized without broad private-data ingestion.
+    score_changer: Consent-based network pilot measuring acceptance and confidentiality errors.
+
+  - id: INT-18
+    title: Used-Item Negotiator
+    scores: {pain_urgency: 4, frequency_reach: 4, thesis_fit: 4, source_access: 3, action_access: 2, reversibility: 4, determinism: 3, verification: 3, trust_compliance: 2, demoability: 4}
+    largest_uncertainty: Marketplace messaging/offer permissions and adversarial seller content.
+    score_changer: Marketplace partnership with official search, message, offer, and anti-fraud interfaces.
+
+  - id: INT-19
+    title: Rent-Renewal Negotiator
+    scores: {pain_urgency: 4, frequency_reach: 4, thesis_fit: 2, source_access: 4, action_access: 2, reversibility: 5, determinism: 3, verification: 3, trust_compliance: 2, demoability: 3}
+    largest_uncertainty: Comparable-listing quality and jurisdiction-specific legal/negotiation boundaries.
+    score_changer: Local-market corpus and tenant-law review with measured comparable accuracy.
+
+  - id: INT-20
+    title: Compensation Claim Builder
+    scores: {pain_urgency: 4, frequency_reach: 4, thesis_fit: 3, source_access: 4, action_access: 2, reversibility: 5, determinism: 4, verification: 4, trust_compliance: 3, demoability: 4}
+    largest_uncertainty: Provider/jurisdiction rule coverage and evidence completeness.
+    score_changer: Expert-validated claims corpus across one narrow jurisdiction/provider class.
+
+  - id: INT-21
+    title: High-Conviction Opportunity Application
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 4, source_access: 4, action_access: 2, reversibility: 5, determinism: 2, verification: 3, trust_compliance: 2, demoability: 4}
+    largest_uncertainty: Fit scoring, private-document handling, and anti-spam/application-platform rules.
+    score_changer: Labeled fit/application-quality corpus and one official submission integration.
+
+  - id: INT-22
+    title: Ideal Role Interceptor
+    scores: {pain_urgency: 4, frequency_reach: 5, thesis_fit: 4, source_access: 4, action_access: 2, reversibility: 5, determinism: 3, verification: 4, trust_compliance: 4, demoability: 4}
+    largest_uncertainty: Whether application preparation before saturation materially improves outcomes without becoming bulk automation.
+    score_changer: Candidate pilot measuring qualified-role precision, time saved, and interview conversion.
+
+  - id: INT-23
+    title: Conference Speaker Gap
+    scores: {pain_urgency: 3, frequency_reach: 2, thesis_fit: 4, source_access: 3, action_access: 2, reversibility: 5, determinism: 3, verification: 4, trust_compliance: 4, demoability: 4}
+    largest_uncertainty: Reliable detection of genuine agenda gaps and low base-rate opportunity frequency.
+    score_changer: Historical conference corpus with known late calls/cancellations and organizer feedback.
+
+  - id: INT-24
+    title: Waitlist Conversion
+    scores: {pain_urgency: 4, frequency_reach: 4, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 4, verification: 4, trust_compliance: 2, demoability: 4}
+    largest_uncertainty: Fragmented program portals and whether saved-profile submission is permitted and current.
+    score_changer: One program-platform partnership with capacity events and approved-profile submission.
+
+  - id: INT-25
+    title: Arrival Protector
+    scores: {pain_urgency: 5, frequency_reach: 3, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 3, verification: 4, trust_compliance: 2, demoability: 5}
+    largest_uncertainty: Complete multi-modal inventory, reliability prediction, and replacement/cancellation access.
+    score_changer: Travel partner sandbox with disruption events and door-to-door recovery booking.
+
+  - id: INT-26
+    title: Price Reset
+    scores: {pain_urgency: 4, frequency_reach: 4, thesis_fit: 5, source_access: 3, action_access: 3, reversibility: 4, determinism: 5, verification: 5, trust_compliance: 3, demoability: 5}
+    largest_uncertainty: Access to the exact existing booking, truly equivalent live inventory, and safe cancellation across providers.
+    score_changer: Hotel partner integration proving equivalence, replacement booking, confirmation, and cancellation status.
+
+  - id: INT-27
+    title: Better Seat After Booking
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 4, verification: 4, trust_compliance: 2, demoability: 5}
+    largest_uncertainty: Seat-quality semantics and partner-only inventory/exchange access.
+    score_changer: Ticketing partner sandbox with atomic or safe seat-swap behavior.
+
+  - id: INT-28
+    title: Family Travel Recomposer
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 4, source_access: 2, action_access: 2, reversibility: 3, determinism: 2, verification: 3, trust_compliance: 2, demoability: 4}
+    largest_uncertainty: Multi-traveler consent, communication permissions, and fragmented reservation control.
+    score_changer: Family travel diary/pilot plus one integrated itinerary provider.
+
+  - id: INT-29
+    title: Group-Convergence Planner
+    scores: {pain_urgency: 4, frequency_reach: 4, thesis_fit: 5, source_access: 3, action_access: 3, reversibility: 4, determinism: 3, verification: 4, trust_compliance: 3, demoability: 5}
+    largest_uncertainty: Consent and privacy model for multiple calendars plus a provider-backed venue hold.
+    score_changer: Five-person pilot using free/busy-only data and a real reversible reservation API.
+
+  - id: INT-30
+    title: Investor–Founder Meeting Window
+    scores: {pain_urgency: 3, frequency_reach: 2, thesis_fit: 4, source_access: 3, action_access: 2, reversibility: 5, determinism: 3, verification: 3, trust_compliance: 3, demoability: 4}
+    largest_uncertainty: Whether location/calendar coincidence is enough to justify outreach without social overreach.
+    score_changer: Opt-in network pilot measuring accepted proposals and unwanted-contact rate.
+
+  - id: INT-31
+    title: Gaming Squad Window
+    scores: {pain_urgency: 4, frequency_reach: 3, thesis_fit: 5, source_access: 3, action_access: 3, reversibility: 4, determinism: 4, verification: 4, trust_compliance: 3, demoability: 5}
+    largest_uncertainty: Tournament-platform APIs and public roster/identifier consent.
+    score_changer: Tournament organizer integration with team-slot holds and confirmation lifecycle.
+
+  - id: INT-32
+    title: Shared Trip Convergence
+    scores: {pain_urgency: 5, frequency_reach: 3, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 2, verification: 3, trust_compliance: 2, demoability: 5}
+    largest_uncertainty: Multi-payer consent, budget privacy, and complete refundable inventory across origins.
+    score_changer: Four-person concierge pilot and travel partner with real refundable holds.
+
+  - id: INT-33
+    title: Unexpected Free-Time Deployer
+    scores: {pain_urgency: 3, frequency_reach: 4, thesis_fit: 5, source_access: 3, action_access: 3, reversibility: 4, determinism: 2, verification: 4, trust_compliance: 4, demoability: 5}
+    largest_uncertainty: Recommendation quality and whether live local inventory supports meaningful holds.
+    score_changer: City-level pilot with saved-list behavior and two provider integrations.
+
+  - id: INT-34
+    title: Date-Night Window
+    scores: {pain_urgency: 3, frequency_reach: 5, thesis_fit: 5, source_access: 3, action_access: 3, reversibility: 4, determinism: 2, verification: 4, trust_compliance: 3, demoability: 5}
+    largest_uncertainty: Partner consent/contact policy and subjective plan-quality evaluation.
+    score_changer: Two-person opt-in pilot with explicit preferences and real reservation holds.
+
+  - id: INT-35
+    title: Personal Travel-Opportunity Convergence
+    scores: {pain_urgency: 5, frequency_reach: 4, thesis_fit: 5, source_access: 2, action_access: 2, reversibility: 3, determinism: 2, verification: 3, trust_compliance: 2, demoability: 5}
+    largest_uncertainty: Total-trip search, eligibility/safety judgment, and genuinely refundable holds.
+    score_changer: Travel-provider pilot with complete trip bundles and provider-confirmed refundability.
+
+  - id: INT-36
+    title: City Serendipity Mode
+    scores: {pain_urgency: 3, frequency_reach: 4, thesis_fit: 5, source_access: 3, action_access: 3, reversibility: 4, determinism: 2, verification: 4, trust_compliance: 3, demoability: 5}
+    largest_uncertainty: Broad event-source coverage, authenticity/scarcity judgment, and whether free registration or holds are available through permitted provider paths.
+    score_changer: One-city pilot with a bounded interest set, official event sources, and at least one provider-backed registration or hold.

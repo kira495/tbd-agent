@@ -1,0 +1,408 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "lemonade.contract_membership.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.insurance_product",
+        "provider_field": "insurance product",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.jurisdiction",
+        "provider_field": "jurisdiction",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.applicant_identity",
+        "provider_field": "applicant identity",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "address.primary",
+        "provider_field": "risk address or subject",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.household_or_property_facts",
+        "provider_field": "household or property facts",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.prior_claims",
+        "provider_field": "prior claims",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.coverage_limits",
+        "provider_field": "coverage limits",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.deductible",
+        "provider_field": "deductible",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.add_ons",
+        "provider_field": "add-ons",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "effective date",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.carrier",
+        "provider_field": "carrier",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.quote",
+        "provider_field": "quote",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment_cadence",
+        "provider_field": "payment cadence",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.payment",
+        "provider_field": "payment",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.consent_and_declarations",
+        "provider_field": "consent and declarations",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "contract_membership",
+      "required_constraints": [],
+      "subject_type": "insurance"
+    },
+    "ir_digest": "sha256:9fa219814e27229dd33e570366c2dbab7ad74f86fd861765b018b523684afe21",
+    "promotion": {
+      "maximum_level": "unsupported",
+      "reason": "Public capability surface was inaccessible in the observed session.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Quote, bindable offer, applicant acceptance, premium receipt, declarations page, effective policy, renewal notice, cancellation confirmation, and claim are distinct evidence states."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.lemonade.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.lemonade.com/",
+        "https://www.lemonade.com/"
+      ],
+      "region": "insurance"
+    },
+    "servicing": [
+      "cancel",
+      "claim",
+      "renew"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.41,
+        "signals": [
+          "title:Security Verification | Lemonade",
+          "url:https://www.lemonade.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "additional documents",
+      "applicant and insureds",
+      "coverage and deductible",
+      "declarations and consent",
+      "effective date",
+      "insurance product",
+      "jurisdiction and carrier",
+      "payment",
+      "premium cadence",
+      "prior claims",
+      "quote validity",
+      "renewal and cancellation rules",
+      "risk facts",
+      "underwriting questions"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:af1cbbedb36b03cccdff402f060808b30618316814965520338fe31568131bf9",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "lemonade.contract_membership.web.v1",
+      "observed_at": "2026-08-17T18:13:00Z",
+      "operation": "contract_membership",
+      "provider": "Lemonade",
+      "region": "insurance",
+      "source_url": "https://www.lemonade.com/"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.31,
+      "financial": 0.31,
+      "intent": 0.41,
+      "overall": 0.33,
+      "proof": 0.29
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "credit",
+        "insurance",
+        "recurring_charge",
+        "tip"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Obtain a quote and buy an insurance policy"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "contract_membership",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "enter_contract_or_membership",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [
+        "risk_underwriting_policy"
+      ],
+      "mapping": "custom_effect",
+      "new_primitives": [
+        "risk_underwriting_policy"
+      ]
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Quote, bindable offer, applicant acceptance, premium receipt, declarations page, effective policy, renewal notice, cancellation confirmation, and claim are distinct evidence states."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "address.primary",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "service.pet_profile",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "claim",
+        "renew"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Obtain a quote and buy an insurance policy",
+      "fulfillment": "counterparty_service",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "insurance"
+    },
+    "unknowns": [
+      "additional documents",
+      "applicant and insureds",
+      "coverage and deductible",
+      "declarations and consent",
+      "effective date",
+      "insurance product",
+      "jurisdiction and carrier",
+      "payment",
+      "premium cadence",
+      "prior claims",
+      "quote validity",
+      "renewal and cancellation rules",
+      "risk facts",
+      "underwriting questions"
+    ]
+  },
+  "target_id": "lemonade"
+}

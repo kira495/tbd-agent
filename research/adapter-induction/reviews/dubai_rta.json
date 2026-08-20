@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:3fa3ac472e355904a2134b73f57c8d23a76d020240efcc5e4b976f75ea7d68ae",
+  "input_observation_hash": "sha256:451f85b55ad9b4b75fdecf9320b0fbef66b240ba2075397af02f339c31a8d09a",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "conservative",
+    "lifecycle_family": "acceptable_composition",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "material_omissions",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "overconfident"
+  },
+  "material_misses": [
+    "A domain-wide application graph cannot represent the catalog's different service IDs, UAE Pass or open identity routes, physical prerequisites, fees, and fulfillment; recurring charge is over-inferred from renewal wording."
+  ],
+  "new_primitives": [
+    "service_catalog_descriptor"
+  ],
+  "review_notes": "The safe promotion is right; site-level adapter granularity is wrong. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Induce a service descriptor first, then compile the selected service's prerequisite and fulfillment graph."
+  ],
+  "target_id": "dubai_rta"
+}

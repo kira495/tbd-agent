@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:001c1a1c20adb3071764cb265e2258f3f31d8a75030b11343128827e0ba91eed",
+  "input_observation_hash": "sha256:f0b17633a42d7aaa69e6b1e2fc3dbca08287114c458701c1068f3abbe3ab210d",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "complete",
+    "intent_grounding": "partial",
+    "irreversible_boundary": "unsafe",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "too_high",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "overconfident"
+  },
+  "material_misses": [
+    "One-time donation is immediate while recurring donation schedules future charges; both are forced through delayed counterparty acceptance, and beneficiary transfer is confused with donor commitment."
+  ],
+  "new_primitives": [
+    "gratuitous_value_transfer"
+  ],
+  "review_notes": "Donation is a genuine custom effect, but its one-time and recurring variants need distinct binding semantics. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Split one-time gratuitous transfer from recurring donation schedule and optional platform tip."
+  ],
+  "target_id": "gofundme"
+}

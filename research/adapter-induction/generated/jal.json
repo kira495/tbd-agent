@@ -1,0 +1,360 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "jal.travel_itinerary.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.origin",
+        "provider_field": "origin",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "destination",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "dates",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.passengers",
+        "provider_field": "passengers",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.fare",
+        "provider_field": "fare",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "payment.instrument",
+        "provider_field": "payment method",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.email",
+        "provider_field": "email",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.ticket_number",
+        "provider_field": "ticket number",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_payment",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "travel_itinerary",
+      "required_constraints": [],
+      "subject_type": "travel"
+    },
+    "ir_digest": "sha256:a07cf7220b0f9aa99f654b004a1990ffca360bb9a668c8ab7c12b023ef23cc4e",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Confirmation email and e-ticket itinerary/receipt are explicit post-purchase artifacts and may be retrieved separately."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.jal.co.jp"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.jal.co.jp/jp/en/",
+        "https://www.jal.co.jp/en-jp/"
+      ],
+      "region": "japan_english"
+    },
+    "servicing": [
+      "cancel",
+      "refund"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:JAL | Domestic and International Flight Tickets/Flight Ticket Bookings",
+          "url:https://www.jal.co.jp/en-jp/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "authentication or 3-D Secure",
+      "codeshare servicing",
+      "current search widget controls",
+      "exact refundability",
+      "fare products",
+      "passenger fields",
+      "payment methods for the selected point of sale",
+      "route inventory",
+      "ticketing time limit"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:a30e2de50ae36e9474816eba6702689baf9073aa475d29ce4d1c1f03310d27c2",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "jal.travel_itinerary.web.v1",
+      "observed_at": "2026-08-17T14:04:00Z",
+      "operation": "travel_itinerary",
+      "provider": "Japan Airlines",
+      "region": "japan_english",
+      "source_url": "https://www.jal.co.jp/en-jp/"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "nonrefundable",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.56,
+      "financial": 0.56,
+      "intent": 0.63,
+      "overall": 0.57,
+      "proof": 0.52
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "fee",
+        "refund_penalty"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book an international flight"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "travel_itinerary",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "issue_ticket",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [
+      "3ds"
+    ],
+    "proof": {
+      "artifacts": [
+        "Confirmation email and e-ticket itinerary/receipt are explicit post-purchase artifacts and may be retrieved separately."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "identity.traveler",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "profile_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "refund"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book an international flight",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "travel"
+    },
+    "unknowns": [
+      "authentication or 3-D Secure",
+      "codeshare servicing",
+      "current search widget controls",
+      "exact refundability",
+      "fare products",
+      "passenger fields",
+      "payment methods for the selected point of sale",
+      "route inventory",
+      "ticketing time limit"
+    ]
+  },
+  "target_id": "jal"
+}

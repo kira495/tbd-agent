@@ -1,0 +1,102 @@
+{
+  "audit_digest": "sha256:779b9fce0a953df0033efb9591309a8395a435fe27f61de99862b14fbcb6d67f",
+  "audit_version": "1.0",
+  "corpus": "research/adapter-induction/observations",
+  "corpus_size": 50,
+  "effect_frequency": {
+    "accept_revised_value": 1,
+    "bind_regulated_contract": 3,
+    "book_service": 23,
+    "capture_payment": 11,
+    "complete_after_timer": 1,
+    "create_account": 6,
+    "extension.unclassified_consequential_boundary": 3,
+    "observe_public_state": 50,
+    "place_standing_offer": 1,
+    "record_variable_invoice": 1,
+    "schedule_future_collection": 1,
+    "start_recurring_entitlement": 6,
+    "submit_application": 4,
+    "transfer_asset_custody": 1
+  },
+  "effect_registry_frozen": true,
+  "effect_registry_size": 20,
+  "exceptions": [],
+  "finding_frequency": {
+    "NO_RECONCILIATION": 2,
+    "PROMOTION_OVERCLAIM": 5,
+    "UNKNOWN_EFFECT": 3
+  },
+  "generated_at": "2026-08-17T17:01:59.227719Z",
+  "invariants": {
+    "all_inputs_processed": true,
+    "novel_effects_quarantined": true,
+    "unknowns_never_promoted_past_observed": true
+  },
+  "promotion_ceilings": {
+    "observed": 45,
+    "unsupported": 5
+  },
+  "quarantined": [
+    {
+      "effects": [
+        "observe_public_state",
+        "extension.unclassified_consequential_boundary"
+      ],
+      "findings": [
+        "UNKNOWN_EFFECT",
+        "PROMOTION_OVERCLAIM"
+      ],
+      "target_id": "dubai_rta"
+    },
+    {
+      "effects": [
+        "observe_public_state",
+        "book_service"
+      ],
+      "findings": [
+        "NO_RECONCILIATION",
+        "PROMOTION_OVERCLAIM"
+      ],
+      "target_id": "fever"
+    },
+    {
+      "effects": [
+        "observe_public_state",
+        "book_service"
+      ],
+      "findings": [
+        "NO_RECONCILIATION",
+        "PROMOTION_OVERCLAIM"
+      ],
+      "target_id": "mindbody"
+    },
+    {
+      "effects": [
+        "observe_public_state",
+        "extension.unclassified_consequential_boundary"
+      ],
+      "findings": [
+        "UNKNOWN_EFFECT",
+        "PROMOTION_OVERCLAIM"
+      ],
+      "target_id": "parkrun"
+    },
+    {
+      "effects": [
+        "observe_public_state",
+        "extension.unclassified_consequential_boundary"
+      ],
+      "findings": [
+        "UNKNOWN_EFFECT",
+        "PROMOTION_OVERCLAIM"
+      ],
+      "target_id": "trusted_traveler"
+    }
+  ],
+  "statuses": {
+    "quarantined": 5,
+    "registered": 45
+  },
+  "unsafe_unknown_promotions": []
+}

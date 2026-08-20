@@ -1,0 +1,33 @@
+{
+  "site_id": "amazon_india",
+  "final_url": "https://www.amazon.in/ap/signin",
+  "page_title": "Amazon Sign-In",
+  "live_status": "live_checkout_requires_identity",
+  "depth": "commit_ready",
+  "account_requirement": "required at checkout; cart creation is anonymous",
+  "account_entrypoint": "enter mobile number or email; Amazon decides whether to sign in or create an account",
+  "auth_methods": ["mobile_or_email", "Amazon_account"],
+  "verification_methods": ["not_observed_beyond_identifier_entry"],
+  "guest_checkout": "no; Proceed to Buy redirected to Sign in or create account",
+  "payment_methods": ["Amazon_Pay", "card_incentives", "EMI", "gift_card_or_promo_code"],
+  "pricing_behavior": "discounts, delivery eligibility, stock, installation, cashback and delivery dates vary by item and delivery postcode; cart warns price and availability may change",
+  "inventory_hold": "cart is explicitly temporary and does not promise price or availability",
+  "irreversible_boundary": "order placement after identity, delivery address, fulfillment and payment review",
+  "human_gates": ["account_identity", "delivery_address", "phone_or_email_verification", "payment_authorization", "possible_3DS", "variant_and_installation_choice"],
+  "automation_signals": ["anonymous_add_to_cart", "checkout_identity_gate", "postcode_scoped_catalog", "seller_and_service_variation", "stock_scarcity", "preorder_price_guarantee_on_some_items"],
+  "terms_signals": ["Conditions_of_Use_acceptance_on_continue", "Privacy_Notice", "cart_price_and_availability_disclaimer"],
+  "post_purchase": ["orders", "returns", "delivery_tracking", "installation_service_if_selected"],
+  "underlying_stack": ["Amazon_marketplace", "Amazon_identity", "Amazon_Pay", "third_party_sellers", "installation_providers"],
+  "autonomy_ceiling": "discover_compare_and_cart_autonomously_then_require_scoped_identity_address_and_payment_mandate",
+  "preflight_opportunities": ["delivery_postcode", "product_variant", "seller", "installation_preference", "delivery_deadline", "max_total", "payment_method", "cashback_or_EMI_preference", "substitution_policy"],
+  "required_brokers": ["commerce_account_broker", "address_vault", "payment_broker", "price_and_inventory_revalidator", "fulfillment_option_resolver", "commitment_ledger", "order_reconciler"],
+  "observed_facts": ["Search was personalized to Jaipur 302002 before login.", "An office chair could be added to an anonymous cart.", "The cart showed seller price, stock, delivery, variant, installation and EMI signals and warned price and availability can change.", "Proceed to Buy redirected to a mobile-or-email identity page that also creates accounts."],
+  "inferences": ["A retail intent cannot be quoted without an explicit destination because location changes the feasible set.", "The checkout adapter needs a mutable quote object, not a single price field.", "Account creation can be deferred until commit while discovery and cart preparation remain autonomous."],
+  "unknowns": ["identifier verification flow", "address fields", "payment instruments at final checkout", "3DS behavior", "final tax and fees"],
+  "notes": "Live browser trace from search through anonymous cart to the identity gate. The temporary test item was removed.",
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://www.amazon.in/s?k=ergonomic+office+chair", "claim": "Catalog, stock, delivery dates and services were scoped to Jaipur 302002 before login."},
+    {"stage": "cart", "method": "live_browser", "source_url": "https://www.amazon.in/gp/cart/view.html", "claim": "Anonymous cart exposed mutable price and availability plus installation, delivery and EMI choices."},
+    {"stage": "checkout", "method": "live_browser", "source_url": "https://www.amazon.in/ap/signin", "claim": "Proceed to Buy required mobile/email identity and combined sign-in with account creation."}
+  ]
+}

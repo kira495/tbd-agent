@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:15e97375e1ce9265b3a96072f32915d8ab3923fc942be2b5adc132eefac3dfeb",
+  "input_observation_hash": "sha256:0a7b9aba16ff6100e2677973f639a9b9ebbec12a25e5da99f7fedc21bf7adad8",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "unsafe",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "too_high",
+    "principal_only_gates": "complete",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Carrier-specific ticketing, split itineraries, fulfillment channels, connection protection, and servicing authority are collapsed into one provider confirmation."
+  ],
+  "new_primitives": [
+    "multi_provider_itinerary_case"
+  ],
+  "review_notes": "Cross-provider fulfillment creates liabilities that the generic itinerary graph does not preserve. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Represent each carrier segment and identify which party owns change, cancellation, and refund servicing."
+  ],
+  "target_id": "omio"
+}

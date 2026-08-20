@@ -1,0 +1,35 @@
+{
+  "site_id": "ticketmaster_us",
+  "final_url": "https://www.ticketmaster.com/",
+  "page_title": "Tickets for Concerts, Sports, Arts, Theater, Family, Events, more. Official Ticketmaster site",
+  "live_status": "live",
+  "depth": "surface",
+  "account_requirement": "sign-in and registration are prominent; transactional requirement not traced",
+  "account_entrypoint": "Header exposes Sign In/Register and My Account before discovery.",
+  "auth_methods": ["Ticketmaster_account", "specific_methods_unknown"],
+  "verification_methods": ["Google_enterprise_reCAPTCHA_signal", "other_methods_unknown"],
+  "guest_checkout": "unknown",
+  "payment_methods": ["PayPal_global_link_signal_only", "checkout_methods_unknown"],
+  "pricing_behavior": "not traced beyond catalog surface",
+  "inventory_hold": "unknown",
+  "irreversible_boundary": "unknown; expected purchase submission was not inspected",
+  "human_gates": ["possible_account_login", "enterprise_reCAPTCHA", "payment_authorization"],
+  "automation_signals": ["search and account controls are semantic", "Google enterprise reCAPTCHA script"],
+  "terms_signals": ["Terms of Use and Privacy Policy linked globally"],
+  "post_purchase": ["My Tickets/account surface", "help", "sell surface"],
+  "underlying_stack": ["Ticketmaster US platform", "Google enterprise reCAPTCHA"],
+  "autonomy_ceiling": "discover_and_prepare_only_at_observed_depth",
+  "preflight_opportunities": ["event", "location", "date_window", "quantity", "price_limit", "seat_preferences", "account_readiness"],
+  "required_brokers": ["account_broker", "inventory_coordinator", "payment_broker", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": [
+    "The public US surface exposes event search and Sign In/Register.",
+    "Google enterprise reCAPTCHA is loaded on the public surface.",
+    "My Account, help and selling entry points are present."
+  ],
+  "inferences": ["A provider-family adapter may share concepts with Ticketmaster UK but must retain region-specific policy and checkout capability records."],
+  "unknowns": ["event configuration", "guest checkout", "account requirement", "fees", "inventory hold", "payment methods", "3DS behavior", "refundability"],
+  "notes": "Surface inspection only; PayPal was observed as a global link and is not asserted as an available method for every checkout.",
+  "evidence": [
+    {"stage": "public_entry", "method": "live_browser", "source_url": "https://www.ticketmaster.com/", "claim": "US homepage exposes discovery, account and post-purchase surfaces and loads enterprise reCAPTCHA."}
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "consent",
+      "document",
+      "payment",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "turo.rental_usage_service.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.date",
+        "provider_field": "trip dates and times",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.vehicle",
+        "provider_field": "vehicle",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.primary_driver",
+        "provider_field": "primary driver",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.email",
+        "provider_field": "email",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.phone",
+        "provider_field": "SMS phone",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.birth_date",
+        "provider_field": "date of birth",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.driver_license",
+        "provider_field": "driver license",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.identity_photos",
+        "provider_field": "identity photos",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "payment.instrument",
+        "provider_field": "payment method",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.protection_plan",
+        "provider_field": "protection plan",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.delivery",
+        "provider_field": "delivery",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.deposit",
+        "provider_field": "deposit",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_payment",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "rental_usage_service",
+      "required_constraints": [],
+      "subject_type": "mobility"
+    },
+    "ir_digest": "sha256:b754d4a1688881f81616b645bf6da36b5d56af777b5e17244a983ff62b593fb0",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof must include host and vehicle, trip window, primary driver, total breakdown, protection state, deposit, cancellation terms, and confirmed booking state."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://turo.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://turo.com/",
+        "https://turo.com/"
+      ],
+      "region": "us_reference_rules"
+    },
+    "servicing": [
+      "cancel",
+      "check_in",
+      "claim",
+      "refund",
+      "track_delivery"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:Turo car rental marketplace | Car rentals, reimagined",
+          "url:https://turo.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "check-in photo flow",
+      "delivery instructions",
+      "deposit amount",
+      "host acceptance versus instant booking",
+      "identity verification result",
+      "live search controls",
+      "payment authentication",
+      "post-trip claim state",
+      "protection availability",
+      "region-specific eligibility",
+      "selected vehicle and host"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:21bd808042a196bf9298e8b050584a856e02668120e82d0848e8be0714667f64",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "turo.rental_usage_service.web.v1",
+      "observed_at": "2026-08-17T14:14:00Z",
+      "operation": "rental_usage_service",
+      "provider": "Turo",
+      "region": "us_reference_rules",
+      "source_url": "https://turo.com/"
+    },
+    "commitment": {
+      "binding_event": "unknown",
+      "can_bind_offline": null,
+      "cancellation": "conditional",
+      "terms_instance_specific": true,
+      "timing": "unknown"
+    },
+    "confidence": {
+      "boundary": 0.56,
+      "financial": 0.56,
+      "intent": 0.63,
+      "overall": 0.57,
+      "proof": 0.52
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "credit",
+        "damage",
+        "deposit",
+        "fee",
+        "insurance",
+        "tax"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": true
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Rent a peer-listed car"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "rental_usage_service",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        },
+        {
+          "id": "servicing",
+          "kind": "servicing",
+          "terminal": false
+        },
+        {
+          "id": "completed",
+          "kind": "completed",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "unknown",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "confirm_rental",
+          "reversibility": "unknown",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        },
+        {
+          "actor": "provider",
+          "binding": "conditional",
+          "conditions": [],
+          "evidence": [],
+          "from": "success",
+          "id": "begin_service",
+          "operation": "begin_usage",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "servicing",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "conditional",
+          "conditions": [],
+          "evidence": [],
+          "from": "servicing",
+          "id": "close_service",
+          "operation": "return_and_reconcile",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "completed",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "seller",
+        "role": "seller"
+      }
+    ],
+    "principal_gates": [
+      "identity_document",
+      "sms_otp"
+    ],
+    "proof": {
+      "artifacts": [
+        "Proof must include host and vehicle, trip window, primary driver, total breakdown, protection state, deposit, cancellation terms, and confirmed booking state."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "contact.phone",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "sms"
+      },
+      {
+        "claim": "identity.birth_date",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "identity.driver_license",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "payment.instrument",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "payment_broker",
+        "verification": "payment"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "check_in",
+        "claim",
+        "refund",
+        "track_delivery"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Rent a peer-listed car",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "mobility"
+    },
+    "unknowns": [
+      "check-in photo flow",
+      "delivery instructions",
+      "deposit amount",
+      "host acceptance versus instant booking",
+      "identity verification result",
+      "live search controls",
+      "payment authentication",
+      "post-trip claim state",
+      "protection availability",
+      "region-specific eligibility",
+      "selected vehicle and host"
+    ]
+  },
+  "target_id": "turo"
+}

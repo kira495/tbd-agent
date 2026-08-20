@@ -1,0 +1,32 @@
+{
+  "site_id": "vfs_global",
+  "final_url": "https://visa.vfsglobal.com/ind/en/jpn/book-an-appointment",
+  "page_title": "Book an appointment | vfsglobal",
+  "live_status": "live_route_specific_visa_intake_and_appointment_broker",
+  "depth": "commit_ready",
+  "account_requirement": "route-specific appointment portal account typically required; exact fields vary by country pair",
+  "account_entrypoint": "choose applying-from and destination, then route to Book an appointment",
+  "auth_methods": ["route_specific_VFS_account"],
+  "verification_methods": ["email_or_OTP_varies", "CAPTCHA_or_bot_controls_possible", "in_person_biometrics_or_document_check"],
+  "guest_checkout": "not applicable",
+  "payment_methods": ["visa_and_service_fees_vary_by_route", "optional_premium_lounge_form_filling_SMS_and_courier"],
+  "pricing_behavior": "government fee, VFS service fee and optional convenience services are separate and route-specific",
+  "inventory_hold": "appointment slot is scarce and may only appear after applicant details; booking creates an attendance obligation",
+  "irreversible_boundary": "appointment confirmation and any fee payment; legal application submission occurs later and government retains decision authority",
+  "human_gates": ["jurisdiction_and_residency", "passport_identity", "visa_type", "route_specific_account", "slot_availability", "CAPTCHA_or_OTP", "document_checklist", "physical_presence_and_biometrics", "fee_payment", "legal_declarations"],
+  "automation_signals": ["country_pair_routing", "appointment_booking_reschedule_and_validation", "application_tracking", "optional_upsells", "physical_center_handoff"],
+  "terms_signals": ["VFS_is_administrative_intermediary_not_decision_maker", "route_specific_rules", "optional_services_do_not_guarantee_decision", "privacy_and_sensitive_documents"],
+  "post_purchase": ["appointment_letter_with_ARN", "in_person_submission", "biometrics", "tracking", "passport_collection_or_courier", "government_decision"],
+  "underlying_stack": ["VFS_portal", "route_specific_appointment_system", "embassy_or_consulate", "visa_application_center", "courier_and_SMS_services"],
+  "autonomy_ceiling": "eligibility_document_prep_and_slot_monitoring_autonomous; legal_declarations_biometrics_and_final_submission_require_applicant",
+  "preflight_opportunities": ["applying_country_and_legal_residency", "destination", "visa_type", "consular_jurisdiction", "passport", "applicant_count", "documents", "appointment_location", "biometric_need", "fee_and_upsell_policy", "travel_deadline"],
+  "required_brokers": ["immigration_eligibility_rules_engine", "government_identity_vault", "document_provenance_and_expiry_engine", "appointment_slot_monitor", "CAPTCHA_and_OTP_handoff", "fee_and_upsell_policy", "legal_declaration_consent_ledger", "case_status_reconciler"],
+  "observed_facts": ["VFS begins with applying-from and destination because every flow is route-specific.", "Public services separate application, appointment, center attendance, fees, tracking and passport collection.", "Japan-from-India instructions say appointment rules differ by center and earliest slot appears only after applicant details.", "Optional form filling, lounge, SMS and courier services are separately marketed."],
+  "inferences": ["VFS cannot be one universal adapter; country-pair and visa-type configuration is the unit of integration.", "The agent may prepare and monitor but cannot replace in-person biometrics or personally attest legal facts.", "Optional convenience services must never be auto-selected as if required."],
+  "unknowns": ["current portal signup fields", "specific CAPTCHA", "slot hold duration", "payment timing", "reschedule limits for each route"],
+  "notes": "Inspected live global routing and current official Japan-from-India appointment instructions. No account, slot or application was created.",
+  "evidence": [
+    {"stage": "routing", "method": "live_browser", "source_url": "https://www.vfsglobal.com/en/individuals/index.html", "claim": "VFS routes execution by applying country and destination and separates optional services."},
+    {"stage": "appointment", "method": "official_web", "source_url": "https://visa.vfsglobal.com/ind/en/jpn/schedule-an-appointment", "claim": "Appointment requirements vary by center and availability appears after applicant details."}
+  ]
+}

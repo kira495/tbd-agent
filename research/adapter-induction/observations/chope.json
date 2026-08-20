@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "chope",
+  "observed_at": "2026-08-17T14:27:00Z",
+  "requested_url": "https://www.chope.co/",
+  "final_url": "https://www.chope.co/",
+  "page_title": "Chope | Discover and Book Restaurants You Love",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Reserve a restaurant table",
+  "region": "singapore_reference_market",
+  "visible_text": [
+    "The live global root yielded a title but no stable controls; current Singapore pages expose restaurant search, party size, date, time, availability, and special requests.",
+    "Chope combines reservations, discounted restaurant deals, vouchers, loyalty currency, and order-and-pay; these are separate capabilities.",
+    "A reservation confirmation email contains the servicing link, and upcoming bookings may require SMS or automated-call acknowledgement.",
+    "Restaurant-specific policies can require a deposit or card authorization for set menus, large groups, dates, times, or special occasions.",
+    "Late cancellation, no-show, or party-size reduction can retain a deposit or trigger a card charge according to the restaurant policy.",
+    "A fulfilled reservation can earn loyalty value, but cancellation and no-show affect that state."
+  ],
+  "visible_controls": [
+    {"label": "Search for something yummy", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Party size", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Date", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Time", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Check Availability", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign Up or Login", "kind": "button", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["restaurant", "location", "party size", "date", "time", "special request", "email", "phone", "deposit or card authorization", "restaurant policy"],
+  "facts": [
+    {"kind": "access", "claim": "The global root was sparse, so current official Singapore discovery and FAQ surfaces supplied the transaction evidence.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Restaurant, party size, date, and time resolve slot inventory; policy and deposit requirements are restaurant-instance dependent.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Some confirmed reservations require a reachable email or phone and explicit acknowledgement by SMS or call.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "A card authorization or deposit can secure the slot and create conditional no-show or late-cancellation liability.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "servicing", "claim": "The confirmation link or app is used to edit or cancel, subject to restaurant-specific notice periods.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Proof must preserve confirmation, restaurant, slot, party, contact, acknowledgement, deposit, and no-show policy.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "liability", "claim": "Party-size reduction can be a charge-triggering event separate from full cancellation or no-show.", "confidence": "observed", "evidence_index": 2}
+  ],
+  "unknowns": ["selected restaurant", "slot availability", "account requirement", "exact contact fields", "deposit amount", "card authentication", "acknowledgement requirement", "special-request acceptance", "restaurant cancellation execution"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.chope.co/", "claim": "The browser reached Chope's current title but no stable global-root controls."},
+    {"stage": "search", "method": "official_surface", "source_url": "https://www.chope.co/singapore-restaurants/category/restaurant?cuisine=Local&restaurant=Local", "claim": "The current Singapore surface exposes party size, date, time, and availability search."},
+    {"stage": "servicing", "method": "official_documentation", "source_url": "https://www.chope.co/singapore-restaurants/pages/dinerfaq", "claim": "The diner FAQ defines confirmation links, app management, phone acknowledgement, deposits, and restaurant-specific cancellation penalties."}
+  ],
+  "notes": "No slot or card flow was opened. Reservation, voucher purchase, loyalty redemption, and order-and-pay must remain separate adapters."
+}

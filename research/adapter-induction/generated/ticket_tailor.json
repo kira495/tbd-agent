@@ -1,0 +1,336 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "ticket_tailor.instant_reservation.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.ticket_type",
+        "provider_field": "ticket type",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.ticket_quantity",
+        "provider_field": "ticket quantity",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_before_submit",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "instant_reservation",
+      "required_constraints": [
+        "intent.date",
+        "intent.time"
+      ],
+      "subject_type": "events"
+    },
+    "ir_digest": "sha256:a668591d7458d15ffbb38365790693ace561642f0bf93f7523410db9b511800f",
+    "promotion": {
+      "maximum_level": "supervised",
+      "reason": "The draft requires a first supervised run and provider reconciliation before bounded autonomy.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "The platform advertises automatic order confirmations and ticket-holder check-in records."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.tickettailor.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.tickettailor.com/",
+        "https://www.tickettailor.com/checkout/view-event/id/8716417/chk/333dc574899d9af009f548e27ca55625/?modal_widget=true&widget=true"
+      ],
+      "region": "us_sample_event"
+    },
+    "servicing": [
+      "cancel",
+      "check_in",
+      "refund"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.9,
+        "signals": [
+          "title:Select tickets - Whiz BANG! – Last Best Comedy",
+          "url:https://www.tickettailor.com/checkout/view-event/id/8716417/chk/333dc574899d9af009f548e27ca55625/?modal_widget=true&widget=true"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "General Admission quantity 0 to 6",
+        "effect_class": "reversible_configuration",
+        "execution": "reversible",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Reserved Table quantity 0 to 3",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Front Row Reserved quantity 0 to 6",
+        "effect_class": "possible_external_effect",
+        "execution": "requires_grant",
+        "transition_id": "control_3"
+      },
+      {
+        "control_signal": "Next",
+        "effect_class": "unknown",
+        "execution": "unknown",
+        "transition_id": "control_4"
+      },
+      {
+        "control_signal": "Manage Tickets",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_5"
+      }
+    ],
+    "unknowns": [
+      "account requirement at attendee details",
+      "final submit control and idempotency",
+      "inventory hold and TTL after quantity selection",
+      "payment methods",
+      "refund and cancellation terms for the sample event"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:74235467516c50d10cb0cb96a0b86469b78fb3d3ec6b224b6b82d92b984385b2",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "ticket_tailor.instant_reservation.web.v1",
+      "observed_at": "2026-08-17T13:10:00Z",
+      "operation": "instant_reservation",
+      "provider": "Ticket Tailor",
+      "region": "us_sample_event",
+      "source_url": "https://www.tickettailor.com/checkout/view-event/id/8716417/chk/333dc574899d9af009f548e27ca55625/?modal_widget=true&widget=true"
+    },
+    "commitment": {
+      "binding_event": "provider confirmation after submit",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.64,
+      "financial": 0.64,
+      "intent": 0.9,
+      "overall": 0.7,
+      "proof": 0.6
+    },
+    "extensions": {},
+    "financial": {
+      "currency": "USD",
+      "exposures": [
+        "base_price",
+        "fee"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Buy or register for a ticket to a listed event"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "instant_reservation",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "confirm_reservation",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "The platform advertises automatic order confirmations and ticket-holder check-in records."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "intent",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "intent",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "check_in",
+        "refund"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Buy or register for a ticket to a listed event",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "events"
+    },
+    "unknowns": [
+      "account requirement at attendee details",
+      "final submit control and idempotency",
+      "inventory hold and TTL after quantity selection",
+      "payment methods",
+      "refund and cancellation terms for the sample event"
+    ]
+  },
+  "target_id": "ticket_tailor"
+}

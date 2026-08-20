@@ -1,0 +1,32 @@
+{
+  "site_id": "uae_icp",
+  "final_url": "https://smartservices.icp.gov.ae/echannels/web/client/default.html#/login",
+  "page_title": "ICP Smart Services",
+  "live_status": "live_federal_identity_residency_and_visa_platform",
+  "depth": "commit_ready",
+  "account_requirement": "service start routes to Smart Services sign-in; UAE PASS is the primary trusted identity with category-limited alternative registration",
+  "account_entrypoint": "Sign in with UAE PASS or other permitted Smart Services login",
+  "auth_methods": ["UAE_PASS", "Smart_Services_account_for_eligible_categories"],
+  "verification_methods": ["UAE_PASS_authentication", "government_file_and_identity_matching", "possible_biometrics_or_center_visit_by_service"],
+  "guest_checkout": "some status checks are public; applications require authenticated identity",
+  "payment_methods": ["government_service_fees_not_inspected"],
+  "pricing_behavior": "fees, fines and delay-fee exemptions vary by legal service and case",
+  "inventory_hold": "not applicable except appointments or case windows",
+  "irreversible_boundary": "submission or cancellation/amendment of an identity, visa or residency application; payment can be a separate boundary",
+  "human_gates": ["UAE_PASS", "legal_status_and_sponsorship", "government_file_number", "supporting_documents", "legal_declarations", "service_fee", "possible_biometrics_or_medical"],
+  "automation_signals": ["public_status_checks", "government_identity_SSO", "individual_family_sponsored_person_and_establishment_roles", "typing_centers_act_on_behalf", "case_tracking"],
+  "terms_signals": ["official_channels_warning", "role_and_sponsorship_authority", "government_terms", "sensitive_identity_data"],
+  "post_purchase": ["application_number", "status_tracking", "requests_for_more_information", "card_or_permit issuance", "appeal_or_fee_exemption"],
+  "underlying_stack": ["ICP_public_site", "ICP_Smart_Services", "UAE_PASS", "government_files", "authorized_typing_centers"],
+  "autonomy_ceiling": "readiness_checks_and_form_prep_autonomous; UAE_PASS_legal_declarations_and_case_submission_require_principal_or_authorized_representative",
+  "preflight_opportunities": ["service_type", "citizen_resident_GCC_or_sponsor_role", "UAE_PASS_readiness", "government_file_numbers", "family_or_sponsored_person_relationship", "documents", "fees_and_fines", "deadline"],
+  "required_brokers": ["government_identity_broker", "UAE_PASS_handoff", "sponsorship_and_role_authority_engine", "document_provenance_vault", "legal_declaration_ledger", "government_payment_broker", "case_reconciler"],
+  "observed_facts": ["ICP exposes identity cards, passports, residency, visa, family and establishment services plus public status checks.", "Start Service routes to Smart Services authentication.", "Sign-in offers UAE PASS as a trusted identity and alternative registration only for listed user categories.", "Individuals may act for themselves, family members or sponsored persons, while typing centers are explicitly authorized intermediaries."],
+  "inferences": ["Delegation must model legal role and sponsorship, not merely access to credentials.", "Authorized typing-center delegation is categorically different from an unrecognized browsing agent.", "UAE PASS authentication should be user-present rather than vault-replayed."],
+  "unknowns": ["service-specific forms", "fees", "document signing", "biometrics", "submission confirmation and reversal"],
+  "notes": "Inspected live ICP public and Smart Services authentication surfaces through service start. No login or application was performed.",
+  "evidence": [
+    {"stage": "services", "method": "live_browser", "source_url": "https://icp.gov.ae/en/", "claim": "ICP offers public checks and authenticated identity/residency/visa services."},
+    {"stage": "identity_gate", "method": "live_browser", "source_url": "https://smartservices.icp.gov.ae/echannels/web/client/default.html#/login", "claim": "Service execution routes to UAE PASS or category-limited Smart Services identity and distinguishes individuals, establishments and authorized typing centers."}
+  ]
+}

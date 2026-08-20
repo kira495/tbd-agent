@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:d6ff8ff66fd259db27cba94072b4449134cf925959b6943215f176a42dd8de60",
+  "input_observation_hash": "sha256:154b9779ce3c3fc32f4c6cc4fa382b5ab159d08ffbae105779fb2f2109e38063",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "complete",
+    "financial_semantics": "complete",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "acceptable_composition",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Subscription, route artifact, route privacy, offline download, and recorded activity are separate capabilities but share one coarse success state."
+  ],
+  "new_primitives": [],
+  "review_notes": "The membership is recognized safely; product artifacts need sub-capability descriptors. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Compose subscription entitlement with user-owned route and activity artifact lifecycles."
+  ],
+  "target_id": "alltrails"
+}

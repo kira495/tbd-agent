@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:dc0816455f7ab21ce1f89aef1bf0a72e11d10cd3fa3791ff64fcf93d1623a1de",
+  "input_observation_hash": "sha256:1a45a82ecd18cf82b435bd2c4eeee15808b4c8ae213b7139cbda7f4dea5b6009",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "unsafe",
+    "lifecycle_family": "acceptable_composition",
+    "maximum_autonomy": "too_high",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "overconfident"
+  },
+  "material_misses": [
+    "Buy-now and offer paths are conflated, financial credit is inferred from ordinary credit wording, and offer acceptance, authentication, shipment, and return eligibility are not sequenced."
+  ],
+  "new_primitives": [
+    "standing_offer_with_budget_and_expiry"
+  ],
+  "review_notes": "The auction family is usable only as a composition, not a complete transaction graph. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Split immediate purchase from standing offer and attach authentication and fulfillment cases."
+  ],
+  "target_id": "goat"
+}

@@ -1,0 +1,43 @@
+{
+  "observation_version": "1.0",
+  "target_id": "classpass",
+  "observed_at": "2026-08-17T13:24:00Z",
+  "requested_url": "https://classpass.com/",
+  "final_url": "https://classpass.com/plans",
+  "page_title": "ClassPass | Plans & Pricing",
+  "access_status": "live",
+  "depth": "flow",
+  "intent": "Book a fitness class using a membership or credits",
+  "region": "jaipur_india",
+  "visible_text": [
+    "The Jaipur plan page offers 5, 16, 30, 50, and 70 monthly credits from INR 649 to INR 7,970 per month.",
+    "The 50-credit INR 5,699 monthly plan is visibly marked DEFAULT.",
+    "The site offers a fourteen-day free trial for new members only and limits trial use to selected gyms and studios.",
+    "Late cancellation and missed-reservation fees apply independently of membership credits.",
+    "Unused credits roll over only up to the amount included in the next month's plan.",
+    "Membership can be changed or cancelled, while individual classes and salon/wellness appointments consume provider-specific credit amounts."
+  ],
+  "visible_controls": [
+    {"label": "Get 14 days free", "kind": "link", "href": "https://classpass.com/walkthrough", "observed_effect": "possible_external_effect"},
+    {"label": "Try for INR 0", "kind": "link", "href": "https://classpass.com/walkthrough", "observed_effect": "possible_external_effect"},
+    {"label": "Log in", "kind": "link", "href": "https://classpass.com/login", "observed_effect": "navigation"},
+    {"label": "Change location", "kind": "link", "href": "https://classpass.com/location?next=/plans", "observed_effect": "reversible_configuration"},
+    {"label": "What happens if I cancel a reservation?", "kind": "button", "href": null, "observed_effect": "none"},
+    {"label": "What is your membership cancellation policy?", "kind": "button", "href": null, "observed_effect": "none"}
+  ],
+  "visible_fields": ["location", "membership plan", "monthly credits", "class or appointment", "reservation time"],
+  "facts": [
+    {"kind": "price", "claim": "Region-specific monthly plans exchange money for a recurring credit allowance; the page visibly defaults to 50 credits.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Starting the free trial creates a membership relationship; individual reservations consume credits and have separate attendance obligations.", "confidence": "inferred", "evidence_index": 0},
+    {"kind": "liability", "claim": "Late cancellation and missed reservations can incur fees in addition to losing or consuming credits.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "eligibility", "claim": "The trial is new-member-only and usable at a restricted subset of providers.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "servicing", "claim": "Membership cancellation/change and reservation cancellation are distinct servicing operations.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Account membership, remaining credits, and individual reservation status are distinct proof objects.", "confidence": "inferred", "evidence_index": 1}
+  ],
+  "unknowns": ["trial conversion price and exact first charge date", "signup fields and payment methods", "credit price of a chosen class", "reservation inventory hold", "late fee amounts", "venue-specific cancellation cutoff", "check-in proof"],
+  "evidence": [
+    {"stage": "entry", "method": "live_browser", "source_url": "https://classpass.com/", "claim": "The public site advertised a new-member trial, provider restrictions, and late-cancel or missed-reservation fees."},
+    {"stage": "plans", "method": "live_browser", "source_url": "https://classpass.com/plans", "claim": "The Jaipur page exposed recurring INR plan tiers, a default tier, rollover cap, global booking, and membership cancellation/change."}
+  ],
+  "notes": "The trial walkthrough and any class booking were not entered. The default plan was recorded as a provider default, never as user intent."
+}

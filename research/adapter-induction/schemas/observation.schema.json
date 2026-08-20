@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://the-window.local/schemas/new-site-observation-v1.json",
+  "title": "Safe New-site Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_version",
+    "target_id",
+    "observed_at",
+    "requested_url",
+    "final_url",
+    "page_title",
+    "access_status",
+    "depth",
+    "intent",
+    "region",
+    "visible_text",
+    "visible_controls",
+    "visible_fields",
+    "facts",
+    "unknowns",
+    "evidence",
+    "notes"
+  ],
+  "properties": {
+    "observation_version": {"const": "1.0"},
+    "target_id": {"type": "string", "minLength": 1},
+    "observed_at": {"type": "string", "minLength": 1},
+    "requested_url": {"type": "string", "minLength": 1},
+    "final_url": {"type": "string", "minLength": 1},
+    "page_title": {"type": "string"},
+    "access_status": {"enum": ["live", "partial", "blocked", "account_gate", "app_gate", "error", "redirected", "unknown"]},
+    "depth": {"enum": ["entry", "surface", "flow", "safe_boundary", "documented"]},
+    "intent": {"type": "string", "minLength": 1},
+    "region": {"type": "string", "minLength": 1},
+    "visible_text": {"type": "array", "items": {"type": "string"}},
+    "visible_controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "kind"],
+        "properties": {
+          "label": {"type": "string"},
+          "kind": {"enum": ["link", "button", "input", "select", "checkbox", "radio", "tab", "unknown"]},
+          "href": {"type": ["string", "null"]},
+          "observed_effect": {"enum": ["none", "navigation", "reversible_configuration", "possible_hold", "possible_external_effect", "unknown"]}
+        }
+      }
+    },
+    "visible_fields": {"type": "array", "items": {"type": "string"}},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "claim", "confidence", "evidence_index"],
+        "properties": {
+          "kind": {"enum": ["account", "authentication", "allocation", "commitment", "payment", "price", "liability", "eligibility", "principal_gate", "proof", "servicing", "party", "fulfillment", "terms", "channel", "other"]},
+          "claim": {"type": "string", "minLength": 1},
+          "confidence": {"enum": ["observed", "documented", "inferred"]},
+          "evidence_index": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "method", "source_url", "claim"],
+        "properties": {
+          "stage": {"type": "string"},
+          "method": {"enum": ["live_browser", "official_web"]},
+          "source_url": {"type": "string"},
+          "claim": {"type": "string"}
+        }
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "site_id": "netflix",
+  "final_url": "https://www.netflix.com/in/",
+  "page_title": "Netflix India - Watch TV Shows Online, Watch Movies Online",
+  "live_status": "live_region_priced_video_subscription",
+  "depth": "flow_surface",
+  "account_requirement": "membership account required",
+  "account_entrypoint": "enter email to create or restart membership",
+  "auth_methods": ["Netflix_account"],
+  "verification_methods": ["email", "payment_verification_unknown", "household_or_device_controls_unknown"],
+  "guest_checkout": "no",
+  "payment_methods": ["recurring_membership_payment"],
+  "pricing_behavior": "India page advertises plans starting at INR 149; final price depends on selected plan and current regional terms",
+  "inventory_hold": "none",
+  "irreversible_boundary": "membership activation and recurring billing authorization",
+  "human_gates": ["email_or_existing_account", "country", "plan", "payment", "recurring_authorization", "profile_and_maturity_preferences"],
+  "automation_signals": ["create_or_restart_membership", "monthly_subscription", "cancel_anytime", "profiles", "multi_device_playback"],
+  "terms_signals": ["monthly_membership", "cancellation", "regional_catalog", "device_and_household_rules_not_inspected"],
+  "post_purchase": ["streaming_entitlement", "profile_management", "maturity_controls", "device_management", "renewal_or_cancel", "plan_change"],
+  "underlying_stack": ["Netflix_identity", "regional_content_entitlements", "subscription_billing", "profiles_and_devices"],
+  "autonomy_ceiling": "subscribe_only_with_plan_recurring_charge_and_household_use_mandate",
+  "preflight_opportunities": ["country", "new_or_returning_account", "video_quality", "simultaneous_device_need", "household_members", "monthly_price", "renewal_cap", "maturity_controls"],
+  "required_brokers": ["digital_account_broker", "regional_catalog_and_plan_resolver", "subscription_payment_broker", "profile_and_household_manager", "renewal_and_cancellation_manager"],
+  "observed_facts": ["The India landing page asks for an email to create or restart membership.", "It advertises plans from INR 149, cancellation at any time, profiles and support across multiple device types."],
+  "inferences": ["Restarting an old account is not equivalent to creating a new one because stored profiles and prior billing context may reappear.", "Plan selection needs usage constraints such as quality and simultaneous devices rather than title preference alone."],
+  "unknowns": ["checkout fields", "India payment methods", "plan matrix", "refund policy", "household enforcement", "stored-payment behavior on restart"],
+  "notes": "Inspected the live India public landing surface; did not enter an email or create or restart a membership.",
+  "evidence": [
+    {"stage": "membership_entry", "method": "live_browser", "source_url": "https://www.netflix.com/in/", "claim": "The entry flow creates or restarts a recurring membership from an email and advertises region-specific starting price."}
+  ]
+}

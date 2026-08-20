@@ -1,0 +1,45 @@
+{
+  "observation_version": "1.0",
+  "target_id": "epic_pass",
+  "observed_at": "2026-08-17T13:28:00Z",
+  "requested_url": "https://www.epicpass.com/",
+  "final_url": "https://www.epicpass.com/Passes/epic-pass.aspx",
+  "page_title": "Epic Pass | Epic Season Pass",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Buy a ski pass and understand protection or refund conditions",
+  "region": "global_usd_product",
+  "visible_text": [
+    "The 2026/27 Epic Pass is USD 1,119 for adults 31+, with separate child, teen, and young-adult products.",
+    "The page currently displays a total of USD 1,119 and quantity controls before Add to Cart.",
+    "An optional checkbox says I want to Auto-Renew next season.",
+    "Epic Coverage is included and advertises refunds for specified personal events or resort closures.",
+    "Some partner resorts require a physical pass because the mobile pass is not accepted.",
+    "Age may be verified automatically after purchase, with additional documentation requested if it fails.",
+    "Epic FlexPay is a separate zero-down credit product subject to eligibility, state availability, and lending partners."
+  ],
+  "visible_controls": [
+    {"label": "Adult quantity", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Child quantity", "kind": "input", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "I want to Auto-Renew next season", "kind": "checkbox", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Compare payment options", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "ADD TO CART", "kind": "button", "href": null, "observed_effect": "possible_external_effect"},
+    {"label": "Cancellation Policy", "kind": "link", "href": "https://www.epicpass.com/policies?tc_1=1", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["pass product", "age category", "quantity", "auto-renew choice", "payment option", "resort access"],
+  "facts": [
+    {"kind": "price", "claim": "Pass price varies by age category and all displayed transactions are USD unless explicitly CAD.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Pass purchase and optional next-season auto-renewal are separate effects; Add to Cart was the last safe observed control.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "liability", "claim": "Epic Coverage is included protection with event-defined refund eligibility, while FlexPay is a separate regulated credit agreement.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Post-purchase age verification can require identity documentation.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "Mobile entitlement is insufficient at specified partner resorts, where a physical pass is required.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "proof", "claim": "Proof must include exact pass product, age category, season, resort entitlements, auto-renew state, and mobile/physical credential state.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "servicing", "claim": "Coverage refund requests, pass support, auto-renewal management, and physical/mobile access are post-purchase operations.", "confidence": "observed", "evidence_index": 1}
+  ],
+  "unknowns": ["account creation fields", "checkout payment methods", "whether displayed adult quantity is a default", "auto-renew checkbox initial state", "coverage exclusions and deadlines", "cart hold", "refund calculation", "identity document retention"],
+  "evidence": [
+    {"stage": "catalog", "method": "live_browser", "source_url": "https://www.epicpass.com/", "claim": "The catalog distinguished season, local, day, regional, and age-specific passes plus separate financing."},
+    {"stage": "configuration", "method": "live_browser", "source_url": "https://www.epicpass.com/Passes/epic-pass.aspx", "claim": "The product page exposed age quantities, total, optional auto-renew, Add to Cart, included coverage, credit, age verification, and mobile-versus-physical fulfillment rules."}
+  ],
+  "notes": "No quantity, auto-renewal checkbox, financing control, or Add to Cart control was activated. Credit and pass purchase must remain separate capability families."
+}

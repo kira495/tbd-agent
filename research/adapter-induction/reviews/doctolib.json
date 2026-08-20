@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:1de228f700ca9c097bc3e68df95d01d20329e4a5cb38a8e93c83676b157e99bd",
+  "input_observation_hash": "sha256:5e9869811b11e7226b36f9d9e2182e0bb6d97fba98bc4395e80e12c4056dbe02",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "not_applicable",
+    "financial_semantics": "unknowable",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "unknown_correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "material_omissions",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "unknowable",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Human verification was observed but not emitted as a CAPTCHA or human-verification gate; patient and medical consent requirements remain unknown."
+  ],
+  "new_primitives": [
+    "human_verification_gate"
+  ],
+  "review_notes": "The lifecycle is plausible, and unsupported autonomy is appropriate. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Add a generic human-verification gate and keep clinical claims behind patient-controlled consent."
+  ],
+  "target_id": "doctolib"
+}

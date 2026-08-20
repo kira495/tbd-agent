@@ -1,0 +1,40 @@
+{
+  "site_id": "eplus",
+  "final_url": "https://member.eplus.jp/register-member",
+  "page_title": "e+ ticket application and registration",
+  "live_status": "live_with_registration_access_denied",
+  "depth": "commit_ready",
+  "account_requirement": "required for application",
+  "account_entrypoint": "The live application flow exposes only a member login path plus a first-time-user guide after ticket quantity selection.",
+  "auth_methods": ["email_account", "member_login"],
+  "verification_methods": ["email_registration_path_observed", "remaining_registration_steps_blocked"],
+  "guest_checkout": "no guest application path observed",
+  "payment_methods": ["credit_card_immediate_charge", "FamilyMart", "7-Eleven", "Lawson_Ministop_DailyYamazaki", "Pay-easy_ATM", "online_banking"],
+  "pricing_behavior": "Event-specific base price plus an explicitly listed JPY 550 service fee; further delivery/payment fees remain possible and were not inferred.",
+  "inventory_hold": "No reliable hold before completion: the page says availability changes continuously and a displayed seat may not be secured.",
+  "irreversible_boundary": "application completion; credit card is charged at completion and completed applications cannot be changed or cancelled",
+  "human_gates": ["account_creation_or_login", "registration_access_denied_to_automated_session", "payment_authorization", "student_ID_at_entry_when_student_ticket", "parental_consent_for_minors"],
+  "automation_signals": ["structured event/application pages", "quantity is a native select", "five-minute next-step timeout", "Akamai edgesuite Access Denied observed immediately after opening email registration"],
+  "terms_signals": ["no changes or cancellation after purchase", "no refund for performer change", "resale and transfer prohibited", "one application allowed", "maximum four tickets", "original student ID may be required"],
+  "post_purchase": ["FamilyMart pickup", "7-Eleven pickup", "official resale service exists generally", "event cancellation/postponement information surface"],
+  "underlying_stack": ["eplus catalog", "atom.eplus.jp application engine", "member.eplus.jp account system", "Akamai access control"],
+  "autonomy_ceiling": "prepare_quantity_and_payment_choice; account_creation_blocked_in_observed_browser_session",
+  "preflight_opportunities": ["create_and_verify_eplus_account", "choose_delivery_method", "choose_payment_method", "record_minor_or_student_eligibility", "acknowledge_nonrefundable_policy", "set_quantity_limit", "prepare_within_five_minute_window"],
+  "required_brokers": ["account_broker", "email_verification_broker", "eligibility_profile", "payment_broker", "mandate_engine", "time_bounded_transaction_coordinator", "receipt_reconciler"],
+  "observed_facts": [
+    "The catalog supports first-come and lottery-style ticket offerings.",
+    "A live first-come application exposed event, date, seat types, quantity and payment/delivery methods before login.",
+    "The tested offer allowed at most four tickets and one application.",
+    "Credit-card payment occurs at application completion; convenience-store/ATM and online-banking methods have later deadlines.",
+    "The application warns that the next screen must be reached within five minutes.",
+    "The email-registration button produced an Akamai Access Denied page in the research browser."
+  ],
+  "inferences": ["Account warming is essential for scarce eplus inventory.", "A legacy browser adapter needs a timeout-aware durable coordinator but cannot rely on retrying registration when bot controls intervene.", "Eligibility and nonrefundability must be signed constraints, not soft preferences."],
+  "unknowns": ["full registration fields", "phone requirement", "email verification mechanics", "card 3DS behavior", "remaining fees", "session durability", "whether trusted normal-user browser context avoids registration denial"],
+  "notes": "Deep live trace from catalog to the application form and payment/delivery disclosure. No quantity was selected and no application was made. The registration path itself was tested only until the observed access-denied boundary.",
+  "evidence": [
+    {"stage": "catalog", "method": "live_browser", "source_url": "https://eplus.jp/sf/detail/4577540001", "claim": "Live event page distinguishes on-sale, sold-out and application windows and links to the application engine."},
+    {"stage": "application", "method": "live_browser", "source_url": "https://atom.eplus.jp/sys/main.jsp?prm=U=82:P2=457754:P5=0001:P3=0001:P21=001:P7=3:P6=001:P1=0003:P0=GGWC01:P55=//eplus.jp%2Fsf%2Fdetail%2F4577540001", "claim": "Application page exposes prices, service fee, payment and delivery choices, quantity caps, login requirement, five-minute timeout and no-cancellation rules."},
+    {"stage": "account_creation", "method": "live_browser", "source_url": "https://member.eplus.jp/register-member", "claim": "Registration begins with email but the observed email-registration action was blocked by Akamai Access Denied."}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "observation_version": "1.0",
+  "target_id": "turo",
+  "observed_at": "2026-08-17T14:14:00Z",
+  "requested_url": "https://turo.com/",
+  "final_url": "https://turo.com/",
+  "page_title": "Turo car rental marketplace | Car rentals, reimagined",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Rent a peer-listed car",
+  "region": "us_reference_rules",
+  "visible_text": [
+    "The live root produced a title but no stable transaction DOM in the browser session.",
+    "Turo is a peer vehicle marketplace in which vehicle-specific, host, location, trip, and regional requirements compose at booking.",
+    "Current US guidance says first-trip checkout requires name, unique email, SMS-capable phone, and an accepted payment method for trip and post-trip costs.",
+    "Eligibility varies by age and vehicle class; a physical license and identity verification may be required, and duplicate identity data can block booking.",
+    "Mandatory charges are shown before booking, but total can include dynamic trip fee, delivery, young-driver fee, taxes, optional or restricted protection, and a refundable security deposit.",
+    "The payment method can remain bound to post-trip incidental or damage liability.",
+    "Cancellation and refund outcomes depend on trip type, timing, trip length, protection, extras, and financing state."
+  ],
+  "visible_controls": [],
+  "visible_fields": ["location", "trip dates and times", "vehicle", "primary driver", "email", "SMS phone", "date of birth", "driver license", "identity photos", "payment method", "protection plan", "delivery", "deposit"],
+  "facts": [
+    {"kind": "access", "claim": "The root was script-dependent and did not expose a stable public transaction surface during inspection.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "party", "claim": "The host supplies the peer-listed vehicle while Turo operates eligibility, payment, protection, and claims machinery.", "confidence": "inferred", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "Age, vehicle class, license, identity verification, duplicate-account detection, region, and additional screening can gate booking.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "price", "claim": "Final total composes listed trip price with dynamic mandatory and optional charges, and may include a refundable security deposit.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "liability", "claim": "The booking can authorize post-trip incidental and damage charges to an eligible payment method, beyond the initial trip price.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Protection selection and booking create distinct financial obligations; protection can be optional, restricted, or unavailable depending on trip facts.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Cancellation refund and deposit release require post-booking reconciliation; the refund destination can be a third-party financer.", "confidence": "observed", "evidence_index": 4},
+    {"kind": "proof", "claim": "Proof must include host and vehicle, trip window, primary driver, total breakdown, protection state, deposit, cancellation terms, and confirmed booking state.", "confidence": "inferred", "evidence_index": 2}
+  ],
+  "unknowns": ["live search controls", "selected vehicle and host", "host acceptance versus instant booking", "region-specific eligibility", "identity verification result", "protection availability", "deposit amount", "delivery instructions", "payment authentication", "check-in photo flow", "post-trip claim state"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://turo.com/", "claim": "The browser reached the marketplace title but the page exposed no stable DOM for a safe search trace."},
+    {"stage": "eligibility", "method": "official_documentation", "source_url": "https://help.turo.com/en_us/booking-a-car-in-the-us-H1gxVVeE9", "claim": "Official US booking guidance defines age, license, first-trip identity, phone, email, payment, and post-trip requirements."},
+    {"stage": "pricing", "method": "official_documentation", "source_url": "https://help.turo.com/en_us/trip-costs-Syxm4NeNq", "claim": "Official pricing guidance defines mandatory-fee review, trip and protection costs, delivery, young-driver fee, taxes, and security deposits."},
+    {"stage": "protection", "method": "official_documentation", "source_url": "https://help.turo.com/en_us/understanding-insurance-and-your-physical-damage-contract-or-us-guests-BkXlH4xN9", "claim": "Official guidance distinguishes liability coverage, the physical-damage contract, personal insurance, and post-trip reimbursement exposure."},
+    {"stage": "servicing", "method": "official_documentation", "source_url": "https://help.turo.com/en_us/refund-timing-rkyN44gEc", "claim": "Official refund guidance defines time-, trip-, rate-, deposit-, and financing-dependent outcomes."}
+  ],
+  "notes": "No account, search, identity, vehicle, or payment interaction occurred. Turo is a high-value test of late-bound eligibility and residual liability."
+}

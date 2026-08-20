@@ -1,0 +1,47 @@
+{
+  "observation_version": "1.0",
+  "target_id": "walgreens_vaccine",
+  "observed_at": "2026-08-17T14:48:00Z",
+  "requested_url": "https://www.walgreens.com/topic/pharmacy/scheduler.jsp",
+  "final_url": "https://www.walgreens.com/topic/pharmacy/scheduler.jsp",
+  "page_title": "Walgreens",
+  "access_status": "partial",
+  "depth": "safe_boundary",
+  "intent": "Book a vaccination appointment",
+  "region": "united_states",
+  "visible_text": [
+    "The legacy scheduler URL loaded Walgreens navigation and a current Schedule vaccinations link but no stable embedded scheduler body.",
+    "The current scheduler asks for ZIP/city/state/address and whether the appointment is for an individual or a group of two to four.",
+    "Vaccine, number of patients, age, state, location, and time determine eligibility and slot inventory.",
+    "State, age, health, availability, and dose restrictions apply; younger patients require a parent or guardian under jurisdiction-specific thresholds.",
+    "Patient details, screening questions, insurance, identity, and signed informed consent are required before administration.",
+    "Scheduling itself is distinct from eligibility verification, timeslot hold, patient attachment, confirmation, consent, administration, record generation, insurance adjudication, and later doses.",
+    "Cost depends on vaccine, insurance, Medicare, copay, deductible, and service coverage and may not be final at appointment creation."
+  ],
+  "visible_controls": [
+    {"label": "Schedule vaccinations", "kind": "link", "href": "https://www.walgreens.com/findcare/schedule-vaccine", "observed_effect": "navigation"},
+    {"label": "Account Menu", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Vaccinations", "kind": "link", "href": "/topic/pharmacy/immunization-services-appointments.jsp", "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["location", "individual or group", "vaccine", "patient count", "date of birth", "age", "state", "time", "patient identity", "contact", "health screening", "insurance", "consent", "guardian"],
+  "facts": [
+    {"kind": "access", "claim": "The legacy route loaded the shell and scheduler link but not a stable transaction body before timeout.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Location, vaccine, patient count, age, state, and time resolve eligibility and inventory before a slot can be confirmed.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "principal_gate", "claim": "State, age, health, availability, guardian presence, patient identity, and insurance can gate scheduling or administration.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "hold", "claim": "Walgreens' published scheduler architecture explicitly separates eligibility, timeslots, hold, patient attach, and confirm phases.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "consent", "claim": "A patient or authorized person must complete screening and informed consent for administration; an appointment is not that consent.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "price", "claim": "Insurance coverage and patient cost remain contingent on vaccine, plan, copay, deductible, and final service.", "confidence": "observed", "evidence_index": 4},
+    {"kind": "proof", "claim": "Proof must separate confirmed appointment, patient attachment, consent, administered dose, vaccine record, billing, and next-dose plan.", "confidence": "inferred", "evidence_index": 3},
+    {"kind": "servicing", "claim": "Confirmation number supports reschedule or cancellation, while later records and dose series require separate servicing.", "confidence": "observed", "evidence_index": 5}
+  ],
+  "unknowns": ["selected vaccine", "patient eligibility", "live slot inventory", "account requirement", "exact patient fields", "screening answers", "guardian authority", "insurance eligibility", "out-of-pocket cost", "consent completion", "administration outcome", "next-dose requirement"],
+  "evidence": [
+    {"stage": "access", "method": "live_browser", "source_url": "https://www.walgreens.com/topic/pharmacy/scheduler.jsp", "claim": "The current site shell exposed the vaccine scheduling route but the legacy page body did not stabilize."},
+    {"stage": "entry", "method": "official_surface", "source_url": "https://www.walgreens.com/findcare/schedule-vaccine", "claim": "The current scheduler exposes required location and individual or group selection plus age and jurisdiction warnings."},
+    {"stage": "transaction_phases", "method": "official_documentation", "source_url": "https://developer.walgreens.com/sites/default/files/v1_Scheduling_API.html", "claim": "Walgreens' scheduler documentation separates eligibility, timeslots, hold, patient attach, and confirm."},
+    {"stage": "consent", "method": "official_documentation", "source_url": "https://www.walgreens.com/images/adaptive/si/pdf/GA_VAR_AccessFixed.pdf", "claim": "The official administration record defines patient data, screening, representative authority, consent, and financial responsibility."},
+    {"stage": "cost", "method": "official_documentation", "source_url": "https://www.walgreens.com/findcare/immunizations/faq?group=c", "claim": "Official FAQ states prices and insurance responsibility vary and patients should bring ID and insurance."},
+    {"stage": "servicing", "method": "official_documentation", "source_url": "https://www.walgreens.com/topic/help/pharmacyhelp/walgreens_health_services_help_main.jsp", "claim": "Official help defines scheduling inputs, patient entry, confirmation, and confirmation-number reschedule/cancel."}
+  ],
+  "notes": "No health answer, patient identity, location, or slot was entered. Consent must be captured from the patient or legally authorized representative at the proper phase."
+}

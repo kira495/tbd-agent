@@ -1,0 +1,431 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "document",
+      "profile",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability_id": "walgreens_vaccine.application_case.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "intent.location",
+        "provider_field": "location",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.individual_or_group",
+        "provider_field": "individual or group",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.vaccine",
+        "provider_field": "vaccine",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "health.patient_context",
+        "provider_field": "patient count",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.birth_date",
+        "provider_field": "date of birth",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.age",
+        "provider_field": "age",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.state",
+        "provider_field": "state",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "intent.time",
+        "provider_field": "time",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "health.patient_context",
+        "provider_field": "patient identity",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.contact",
+        "provider_field": "contact",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.health_screening",
+        "provider_field": "health screening",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.insurance",
+        "provider_field": "insurance",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.consent",
+        "provider_field": "consent",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.guardian",
+        "provider_field": "guardian",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "application_case",
+      "required_constraints": [],
+      "subject_type": "health"
+    },
+    "ir_digest": "sha256:93d18c32b036309d02df94e9f13d88f6dc63a1733fd8033616e11854806a7f34",
+    "promotion": {
+      "maximum_level": "prepared",
+      "reason": "Signed-out observation supports preparation but not safe dispatch or proof.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "Proof must separate confirmed appointment, patient attachment, consent, administered dose, vaccine record, billing, and next-dose plan."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.walgreens.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.walgreens.com/topic/pharmacy/scheduler.jsp",
+        "https://www.walgreens.com/topic/pharmacy/scheduler.jsp"
+      ],
+      "region": "united_states"
+    },
+    "servicing": [
+      "cancel",
+      "reschedule"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.63,
+        "signals": [
+          "title:Walgreens",
+          "url:https://www.walgreens.com/topic/pharmacy/scheduler.jsp"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [
+      {
+        "control_signal": "Schedule vaccinations",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_1"
+      },
+      {
+        "control_signal": "Account Menu",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_2"
+      },
+      {
+        "control_signal": "Vaccinations",
+        "effect_class": "navigation",
+        "execution": "read_only",
+        "transition_id": "control_3"
+      }
+    ],
+    "unknowns": [
+      "account requirement",
+      "administration outcome",
+      "binding event not established by observation",
+      "consent completion",
+      "exact patient fields",
+      "guardian authority",
+      "insurance eligibility",
+      "live slot inventory",
+      "next-dose requirement",
+      "out-of-pocket cost",
+      "patient eligibility",
+      "screening answers",
+      "selected vaccine"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:63d925a68071f201060d76aa4a70a0d5f4618434868314d30d9f9e15ed8269ed",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "walgreens_vaccine.application_case.web.v1",
+      "observed_at": "2026-08-17T14:48:00Z",
+      "operation": "application_case",
+      "provider": "Walgreens Vaccination",
+      "region": "united_states",
+      "source_url": "https://www.walgreens.com/topic/pharmacy/scheduler.jsp"
+    },
+    "commitment": {
+      "binding_event": "application submission",
+      "can_bind_offline": false,
+      "cancellation": "conditional",
+      "terms_instance_specific": false,
+      "timing": "immediate"
+    },
+    "confidence": {
+      "boundary": 0.24,
+      "financial": 0.56,
+      "intent": 0.63,
+      "overall": 0.49,
+      "proof": 0.52
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "base_price",
+        "insurance"
+      ],
+      "payment_timing": "upfront",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Book a vaccination appointment"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "application_case",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "pending",
+          "kind": "pending_external",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "attest",
+          "operation": "review_and_attest",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "agent",
+          "binding": "immediate",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "submit",
+          "operation": "submit_application",
+          "reversibility": "conditional",
+          "side_effect": true,
+          "to": "pending",
+          "user_presence": "principal_only"
+        },
+        {
+          "actor": "government",
+          "binding": "delayed",
+          "conditions": [],
+          "evidence": [],
+          "from": "pending",
+          "id": "decision",
+          "operation": "provider_decision",
+          "reversibility": "irreversible",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "none"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      },
+      {
+        "binding_authority": true,
+        "kind": "government",
+        "role": "decision_authority"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "Proof must separate confirmed appointment, patient attachment, consent, administered dose, vaccine record, billing, and next-dose plan."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "health.patient_context",
+        "required": true,
+        "sensitivity": "highly_sensitive",
+        "source": "profile_vault",
+        "verification": "clinical"
+      },
+      {
+        "claim": "identity.birth_date",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.location",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [
+        "cancel",
+        "reschedule"
+      ],
+      "status": "partial"
+    },
+    "subject": {
+      "description": "Book a vaccination appointment",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "health"
+    },
+    "unknowns": [
+      "account requirement",
+      "administration outcome",
+      "binding event not established by observation",
+      "consent completion",
+      "exact patient fields",
+      "guardian authority",
+      "insurance eligibility",
+      "live slot inventory",
+      "next-dose requirement",
+      "out-of-pocket cost",
+      "patient eligibility",
+      "screening answers",
+      "selected vaccine"
+    ]
+  },
+  "target_id": "walgreens_vaccine"
+}

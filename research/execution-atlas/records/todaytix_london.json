@@ -1,0 +1,42 @@
+{
+  "site_id": "todaytix_london",
+  "final_url": "https://www.todaytix.com/london/shows/313-wicked",
+  "page_title": "Wicked Tickets | London | TodayTix",
+  "live_status": "live_with_root_route_mismatch",
+  "depth": "flow",
+  "account_requirement": "signed-out show date time quantity and price selection observed; later requirement unknown",
+  "account_entrypoint": "Manage tickets and rewards surfaces exist, but no mandatory login appeared before Pick your seats.",
+  "auth_methods": ["account_surface_not_traced"],
+  "verification_methods": ["unknown"],
+  "guest_checkout": "unknown; signed-out preparation reaches the seat-entry action",
+  "payment_methods": ["unknown"],
+  "pricing_behavior": "Calendar exposes date-specific from-prices and a selected performance price per person; final seat price and fees remain unknown.",
+  "inventory_hold": "unknown; Pick your seats did not visibly advance in the observed DOM and no seat was chosen",
+  "irreversible_boundary": "purchase confirmation after seat selection; not crossed",
+  "human_gates": ["age_eligibility", "possible_account_or_contact_step", "payment_authorization", "app_required_for_Daily_Dozen_offer"],
+  "automation_signals": ["structured show and calendar controls", "quantity defaults to two", "root London URL rendered a not-found body while direct show URLs remained functional", "Pick your seats produced no visible transition in the observed session"],
+  "terms_signals": ["recommended age seven plus", "under-sixteen patrons must be accompanied and seated with an adult eighteen plus", "under-five patrons not admitted", "every patron needs a ticket", "production warnings and arrival guidance"],
+  "post_purchase": ["manage tickets surface", "Buyer Guarantee", "TodayTix Rewards"],
+  "underlying_stack": ["TodayTix responsive web show and calendar flow", "TodayTix mobile app for Daily Dozen"],
+  "autonomy_ceiling": "prepare_show_date_time_quantity_to_seat_entry",
+  "preflight_opportunities": ["show", "date_window", "performance_time", "quantity", "age_profile", "accessibility_needs", "maximum_from_price", "app_offer_acceptability", "arrival_constraints"],
+  "required_brokers": ["profile_and_eligibility", "channel_router_web_or_app", "account_broker_if_required_later", "payment_broker", "mandate_engine", "transaction_reconciler"],
+  "observed_facts": [
+    "The generic London root returned a not-found body but exposed navigation leading to valid direct show pages.",
+    "The Wicked page advertised tickets from GBP 25 and exposed a live dated calendar.",
+    "The quantity control defaulted to two before the user made a choice.",
+    "A selected live performance showed a from-price of GBP 33 each before seat selection.",
+    "The GBP 29.50 Daily Dozen offer is explicitly app-only.",
+    "Age and accompaniment rules are displayed before seat selection."
+  ],
+  "inferences": [
+    "Channel eligibility belongs in provider capabilities because an offer discoverable on web may only be executable in an app.",
+    "Adapters need route health checks and should not equate a failing regional landing page with a fully unavailable provider."
+  ],
+  "unknowns": ["seat map behavior", "inventory hold duration", "account requirement", "guest checkout", "final fees", "payment methods", "3DS behavior", "refund policy for this performance"],
+  "notes": "Live trace reached the Pick your seats action without choosing inventory. No account was created and no data was submitted.",
+  "evidence": [
+    {"stage": "regional_entry", "method": "live_browser", "source_url": "https://www.todaytix.com/london", "claim": "Regional root rendered a not-found body while navigation and direct show links remained available."},
+    {"stage": "configuration", "method": "live_browser", "source_url": "https://www.todaytix.com/london/shows/313-wicked", "claim": "Signed-out live show flow exposes eligibility rules, date-specific prices, time, a quantity default of two and a Pick your seats boundary."}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "observation_version": "1.0",
+  "target_id": "omio",
+  "observed_at": "2026-08-17T14:08:00Z",
+  "requested_url": "https://www.omio.com/",
+  "final_url": "https://www.omio.com/",
+  "page_title": "Search, compare & book trains, buses, flights & ferries - Omio",
+  "access_status": "live",
+  "depth": "safe_boundary",
+  "intent": "Book multimodal transport",
+  "region": "global_inr_locale",
+  "visible_text": [
+    "The root compares and books trains, buses, flights, and ferries across more than 2,000 travel partners.",
+    "The live search surface exposes a one-way date, optional return, one traveler, discount-card state, and INR currency context.",
+    "Omio distinguishes platform intermediation from the travel company that confirms and fulfills the reservation.",
+    "Applicable ticket price, service fee, booking rate, and carrier charges are disclosed before payment.",
+    "Cancellation is only self-service for a refundable fare or added Omio Flex, and the refund amount and fee are shown before cancellation confirmation.",
+    "A mobile ticket requires a registered, logged-in Omio account and is bound to the purchaser's account; other tickets may be emailed.",
+    "A payment may process before confirmation; the user must avoid duplicate booking while confirmation status is unresolved."
+  ],
+  "visible_controls": [
+    {"label": "Trains", "kind": "link", "href": "https://www.omio.com/trains", "observed_effect": "reversible_configuration"},
+    {"label": "Buses", "kind": "link", "href": "https://www.omio.com/buses", "observed_effect": "reversible_configuration"},
+    {"label": "Flights", "kind": "link", "href": "https://www.omio.com/flights", "observed_effect": "reversible_configuration"},
+    {"label": "Add return", "kind": "button", "href": null, "observed_effect": "reversible_configuration"},
+    {"label": "Search", "kind": "button", "href": null, "observed_effect": "navigation"},
+    {"label": "Your bookings", "kind": "link", "href": null, "observed_effect": "navigation"},
+    {"label": "Sign in", "kind": "button", "href": null, "observed_effect": "navigation"}
+  ],
+  "visible_fields": ["origin", "destination", "outbound date", "return date", "passengers", "discount card", "transport mode", "currency"],
+  "facts": [
+    {"kind": "party", "claim": "Omio intermediates among many transport companies; the selected carrier ultimately confirms and fulfills the travel.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "allocation", "claim": "Mode, route, date, passenger, and discount-card configuration must resolve before inventory and carrier fare rules are known.", "confidence": "observed", "evidence_index": 0},
+    {"kind": "price", "claim": "Final review can contain ticket price, Omio service fee or booking rate, and carrier charges; applicable fees are disclosed before payment.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "commitment", "claim": "Payment and carrier confirmation may not be atomic, so a pending-confirmation state must suppress retries.", "confidence": "observed", "evidence_index": 2},
+    {"kind": "servicing", "claim": "Cancellation capability is conditioned on fare refundability or Omio Flex and can exclude non-refundable platform fees.", "confidence": "observed", "evidence_index": 1},
+    {"kind": "fulfillment", "claim": "Ticket delivery can be account-bound mobile access or an emailed ticket depending on route and booking mode.", "confidence": "observed", "evidence_index": 3},
+    {"kind": "proof", "claim": "A charge alone is insufficient proof; confirmation status and a usable carrier ticket must both be reconciled.", "confidence": "observed", "evidence_index": 2}
+  ],
+  "unknowns": ["selected route and carrier", "fare restrictions", "seat reservation", "identity document requirements", "payment methods", "authentication", "confirmation latency", "ticket transferability for the selected service", "operator disruption handling"],
+  "evidence": [
+    {"stage": "search", "method": "live_browser", "source_url": "https://www.omio.com/", "claim": "The live root exposed multimodal search, one-way and return state, traveler count, discount-card state, INR context, and booking retrieval."},
+    {"stage": "price_and_servicing", "method": "official_documentation", "source_url": "https://help.omio.com/hc/en-us/articles/13705582843292-What-fees-are-included-in-my-booking", "claim": "Official help defines pre-payment price review and platform/carrier fee composition."},
+    {"stage": "confirmation", "method": "official_documentation", "source_url": "https://help.omio.com/hc/en-us/articles/115003454554-I-ve-received-a-booking-error-message-is-my-booking-valid", "claim": "Official help warns that a booking may process despite an error and should be reconciled before retry."},
+    {"stage": "fulfillment", "method": "official_documentation", "source_url": "https://help.omio.com/hc/en-us/articles/212127985-Do-you-sell-mobile-tickets", "claim": "Official help defines logged-in, account-bound mobile ticket fulfillment and email fallback."}
+  ],
+  "notes": "No route or date was entered and Search was not pressed. Carrier-specific rules must be late-bound after itinerary selection."
+}

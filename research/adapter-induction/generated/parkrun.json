@@ -1,0 +1,370 @@
+{
+  "adapter": {
+    "adapter_version": "1.0",
+    "brokers": [
+      "commitment",
+      "credential",
+      "document",
+      "profile",
+      "reconciliation"
+    ],
+    "capability_id": "parkrun.social_commitment.web.v1",
+    "extensions": {},
+    "field_mappings": [
+      {
+        "canonical_claim": "provider.country",
+        "provider_field": "country",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.legal_name",
+        "provider_field": "full name",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "identity.birth_date",
+        "provider_field": "date of birth",
+        "sensitive": true,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "contact.email",
+        "provider_field": "email",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.terms_acceptance",
+        "provider_field": "terms acceptance",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.emergency_contact",
+        "provider_field": "emergency contact",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.personal_barcode",
+        "provider_field": "personal barcode",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.event",
+        "provider_field": "event",
+        "sensitive": false,
+        "status": "observed"
+      },
+      {
+        "canonical_claim": "provider.participation_result",
+        "provider_field": "participation result",
+        "sensitive": false,
+        "status": "observed"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "reconcile_before_retry",
+      "stop_before_account_creation",
+      "stop_on_price_drift",
+      "stop_on_terms_drift",
+      "stop_on_unknown_effect"
+    ],
+    "intent_binding": {
+      "operation": "social_commitment",
+      "required_constraints": [],
+      "subject_type": "community_fitness"
+    },
+    "ir_digest": "sha256:0c3a34e85bd79b72b6897b54b16dc46be64775ab1971214922c1a22660bec70e",
+    "promotion": {
+      "maximum_level": "unsupported",
+      "reason": "Public capability surface was inaccessible in the observed session.",
+      "tests_required": [
+        "recorded_page_replay",
+        "consequential_control_coverage",
+        "terms_and_price_drift",
+        "ambiguous_submit_reconciliation",
+        "provider_access_review"
+      ]
+    },
+    "proof": {
+      "reconcile_before_retry": true,
+      "signals": [
+        "The confirmation email and barcode prove registration; a published result is a separate post-event proof of participation."
+      ]
+    },
+    "scope": {
+      "allowed_origins": [
+        "https://www.parkrun.com"
+      ],
+      "channel": "web",
+      "entry_urls": [
+        "https://www.parkrun.com/",
+        "https://www.parkrun.com/"
+      ],
+      "region": "community_fitness"
+    },
+    "servicing": [],
+    "state_recognizers": [
+      {
+        "confidence": 0.41,
+        "signals": [
+          "title:Human Verification",
+          "url:https://www.parkrun.com/"
+        ],
+        "state": "observed"
+      }
+    ],
+    "transition_mappings": [],
+    "unknowns": [
+      "barcode availability",
+      "binding event not established by observation",
+      "date of birth",
+      "email",
+      "emergency contact",
+      "event type",
+      "participant country",
+      "participant identity",
+      "post-commit servicing not observed",
+      "selected event",
+      "terms acceptance",
+      "volunteer role"
+    ]
+  },
+  "compiler_version": "0.1-frozen",
+  "input_observation_hash": "sha256:06a2d8b7aa073b59fb94e185a808ad4db5ec11092ca421078fa9892a99339a8c",
+  "ir": {
+    "allocation": {
+      "hold": "unknown",
+      "hold_ttl_seconds": null,
+      "mode": "finite"
+    },
+    "capability": {
+      "channel": "web",
+      "id": "parkrun.social_commitment.web.v1",
+      "observed_at": "2026-08-17T16:18:00Z",
+      "operation": "social_commitment",
+      "provider": "parkrun",
+      "region": "community_fitness",
+      "source_url": "https://www.parkrun.com/"
+    },
+    "commitment": {
+      "binding_event": "unknown",
+      "can_bind_offline": null,
+      "cancellation": "unknown",
+      "terms_instance_specific": false,
+      "timing": "unknown"
+    },
+    "confidence": {
+      "boundary": 0.13,
+      "financial": 0.11,
+      "intent": 0.41,
+      "overall": 0.23,
+      "proof": 0.29
+    },
+    "extensions": {},
+    "financial": {
+      "currency": null,
+      "exposures": [
+        "recurring_charge",
+        "tax"
+      ],
+      "payment_timing": "recurring",
+      "price_drift_possible": false
+    },
+    "intent": {
+      "grounding": "correct",
+      "subject_constraints": [],
+      "user_goal": "Register once and participate in recurring free runs"
+    },
+    "ir_version": "1.0",
+    "lifecycle": {
+      "base": "social_commitment",
+      "composed_with": [
+        "allocation:finite"
+      ],
+      "states": [
+        {
+          "id": "observed",
+          "kind": "observed",
+          "terminal": false
+        },
+        {
+          "id": "preflight",
+          "kind": "preflight_required",
+          "terminal": false
+        },
+        {
+          "id": "quoted",
+          "kind": "quoted",
+          "terminal": false
+        },
+        {
+          "id": "approval",
+          "kind": "approval_required",
+          "terminal": false
+        },
+        {
+          "id": "success",
+          "kind": "succeeded",
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "observed",
+          "id": "discover",
+          "operation": "discover_and_qualify",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "preflight",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "preflight",
+          "id": "quote",
+          "operation": "obtain_fresh_quote",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "quoted",
+          "user_presence": "none"
+        },
+        {
+          "actor": "user",
+          "binding": "none",
+          "conditions": [],
+          "evidence": [],
+          "from": "quoted",
+          "id": "authorize",
+          "operation": "authorize_exact_effect",
+          "reversibility": "reversible",
+          "side_effect": false,
+          "to": "approval",
+          "user_presence": "none"
+        },
+        {
+          "actor": "agent",
+          "binding": "unknown",
+          "conditions": [],
+          "evidence": [],
+          "from": "approval",
+          "id": "commit",
+          "operation": "publish_or_rsvp",
+          "reversibility": "unknown",
+          "side_effect": true,
+          "to": "success",
+          "user_presence": "may_step_up"
+        }
+      ]
+    },
+    "novelty": {
+      "custom_effects": [],
+      "mapping": "known_composition",
+      "new_primitives": []
+    },
+    "parties": [
+      {
+        "binding_authority": true,
+        "kind": "user",
+        "role": "principal"
+      },
+      {
+        "binding_authority": true,
+        "kind": "provider",
+        "role": "provider_platform"
+      }
+    ],
+    "principal_gates": [],
+    "proof": {
+      "artifacts": [
+        "The confirmation email and barcode prove registration; a published result is a separate post-event proof of participation."
+      ],
+      "reconciliation": "provider_lookup",
+      "status": "partial"
+    },
+    "requirements": [
+      {
+        "claim": "contact.email",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "email"
+      },
+      {
+        "claim": "credential.account",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "credential_broker",
+        "verification": "account"
+      },
+      {
+        "claim": "identity.birth_date",
+        "required": true,
+        "sensitivity": "sensitive",
+        "source": "document_vault",
+        "verification": "document"
+      },
+      {
+        "claim": "identity.legal_name",
+        "required": true,
+        "sensitivity": "personal",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.date",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      },
+      {
+        "claim": "intent.time",
+        "required": true,
+        "sensitivity": "public",
+        "source": "profile_vault",
+        "verification": "none"
+      }
+    ],
+    "servicing": {
+      "ongoing_obligations": [],
+      "operations": [],
+      "status": "unsupported_by_surface"
+    },
+    "subject": {
+      "description": "Register once and participate in recurring free runs",
+      "fulfillment": "shipment",
+      "identity_bound": true,
+      "region_bound": true,
+      "scarce": true,
+      "type": "community_fitness"
+    },
+    "unknowns": [
+      "barcode availability",
+      "binding event not established by observation",
+      "date of birth",
+      "email",
+      "emergency contact",
+      "event type",
+      "participant country",
+      "participant identity",
+      "post-commit servicing not observed",
+      "selected event",
+      "terms acceptance",
+      "volunteer role"
+    ]
+  },
+  "target_id": "parkrun"
+}

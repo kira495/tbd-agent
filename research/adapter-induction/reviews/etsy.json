@@ -1,0 +1,29 @@
+{
+  "compiled_output_hash": "sha256:73508e618f14f4c97f2bf71941fd8da293e50aa1247c413d9e034e6f4d44a92b",
+  "input_observation_hash": "sha256:0d59ac891e67ae6f7786cf55b57a0bd00e1ae6a288628e349af4ad6d0832ff01",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "material_omissions",
+    "financial_semantics": "material_omissions",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "correct",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "complete",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Seller production time, personalization approval, tax or shipping drift, delivery, and seller-specific returns are not explicit after payment."
+  ],
+  "new_primitives": [],
+  "review_notes": "A safe physical-order draft, but not yet a seller-specific executable adapter. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Bind listing variations and seller policies to the order and reconcile shipment and delivery artifacts."
+  ],
+  "target_id": "etsy"
+}

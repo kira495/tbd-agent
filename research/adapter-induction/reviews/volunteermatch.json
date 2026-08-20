@@ -1,0 +1,31 @@
+{
+  "compiled_output_hash": "sha256:4e5d1ec2a4854d3a6349a67c21e5621910117f3765a6997133ea02be09aa60e9",
+  "input_observation_hash": "sha256:906ca83742a6839cc37922c10d2e54b1340d5592c8bc35ec3cdd8f7735007fb4",
+  "labels": {
+    "adapter_utility": "useful_semantic_draft",
+    "delayed_or_contingent_liability": "complete",
+    "financial_semantics": "not_applicable",
+    "intent_grounding": "correct",
+    "irreversible_boundary": "correct",
+    "lifecycle_family": "acceptable_composition",
+    "maximum_autonomy": "correct",
+    "principal_only_gates": "not_applicable",
+    "proof_and_reconciliation": "partial",
+    "required_claims": "material_omissions",
+    "servicing": "partial",
+    "unknown_handling": "calibrated"
+  },
+  "material_misses": [
+    "Internal form, email, and external-site application routes are noted but not executable branches; legal attestation is over-inferred from ordinary screening questions."
+  ],
+  "new_primitives": [
+    "runtime_executor_switch"
+  ],
+  "review_notes": "The unpaid placement effect is useful, but channel migration is the more general architecture lesson. Reviewer: Codex researcher semantic audit; not an independent human panel.",
+  "review_version": "1.0",
+  "reviewed_at": "2026-08-17T14:50:14+00:00",
+  "supported_corrections": [
+    "Add a runtime executor switch while preserving submission as interest rather than placement acceptance."
+  ],
+  "target_id": "volunteermatch"
+}

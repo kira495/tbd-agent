@@ -1,0 +1,101 @@
+index	id	name	url	region	category	archetype	priority
+1	bookmyshow	BookMyShow	https://in.bookmyshow.com/	india	events	reserved_seat_ticket	golden
+2	platinumlist	Platinumlist	https://platinumlist.net/	uae	events	general_admission_ticket	standard
+3	eplus	eplus	https://eplus.jp/	japan	events	lottery_or_ticket	golden
+4	ticket_pia	Ticket Pia	https://t.pia.jp/	japan	events	lottery_or_ticket	standard
+5	lawson_ticket	Lawson Ticket	https://l-tike.com/	japan	events	lottery_or_ticket	standard
+6	ticketmaster_uk	Ticketmaster UK	https://www.ticketmaster.co.uk/	london	events	reserved_seat_ticket	golden
+7	axs_uk	AXS UK	https://www.axs.com/uk	london	events	reserved_seat_ticket	standard
+8	todaytix_london	TodayTix London	https://www.todaytix.com/london	london	events	reserved_seat_ticket	standard
+9	ticketmaster_us	Ticketmaster US	https://www.ticketmaster.com/	nyc	events	reserved_seat_ticket	golden
+10	eventbrite	Eventbrite	https://www.eventbrite.com/	global	events	event_registration	standard
+11	playo	Playo	https://playo.co/	india	sports_activity	court_or_session_booking	golden
+12	cultfit	Cult.fit	https://www.cult.fit/	india	sports_activity	class_membership_booking	standard
+13	ski_dubai	Ski Dubai	https://www.skidxb.com/	uae	sports_activity	activity_package_booking	golden
+14	dubai_sports_world	Dubai Sports World	https://www.dubaisportsworld.ae/	uae	sports_activity	facility_booking	standard
+15	lta_book_court	LTA Book a Court	https://www.lta.org.uk/play/book-a-tennis-court/	london	sports_activity	court_booking	golden
+16	royal_parks_tennis	Royal Parks Tennis	https://sportsandleisure.royalparks.org.uk/	london	sports_activity	court_booking	standard
+17	usta_tennislink	USTA TennisLink	https://tennislink.usta.com/	nyc	sports_activity	league_or_tournament_registration	standard
+18	chelsea_piers	Chelsea Piers	https://www.chelseapiers.com/	nyc	sports_activity	class_or_facility_booking	standard
+19	hanazono	Niseko Hanazono	https://hanazononiseko.com/	japan	sports_activity	snow_lesson_or_pass	golden
+20	rusutsu	Rusutsu Resort	https://rusutsu.com/	japan	sports_activity	snow_lesson_or_pass	standard
+21	irctc	IRCTC	https://www.irctc.co.in/nget/train-search	india	travel	rail_booking	golden
+22	makemytrip	MakeMyTrip	https://www.makemytrip.com/	india	travel	ota_trip_booking	standard
+23	emirates	Emirates	https://www.emirates.com/	uae	travel	airline_booking	golden
+24	etihad	Etihad	https://www.etihad.com/	uae	travel	airline_booking	standard
+25	jr_east	JR East	https://www.jreast.co.jp/e/	japan	travel	rail_booking	standard
+26	smartex	SmartEX	https://smart-ex.jp/en/	japan	travel	rail_booking	golden
+27	booking	Booking.com	https://www.booking.com/	global	travel	hotel_booking	golden
+28	airbnb	Airbnb	https://www.airbnb.com/	global	travel	marketplace_lodging_booking	standard
+29	trainline	Trainline	https://www.thetrainline.com/	london	travel	rail_booking	standard
+30	amtrak	Amtrak	https://www.amtrak.com/	nyc	travel	rail_booking	standard
+31	zomato	Zomato	https://www.zomato.com/	india	dining	restaurant_or_delivery	golden
+32	swiggy	Swiggy	https://www.swiggy.com/	india	dining	food_delivery	standard
+33	eat_app	Eat App	https://eatapp.co/	uae	dining	restaurant_reservation	standard
+34	opentable_uae	OpenTable UAE	https://www.opentable.ae/	uae	dining	restaurant_reservation	standard
+35	tabelog	Tabelog	https://tabelog.com/en/	japan	dining	restaurant_reservation	golden
+36	hotpepper	Hot Pepper Gourmet	https://www.hotpepper.jp/	japan	dining	restaurant_reservation	standard
+37	resy	Resy	https://resy.com/	nyc	dining	restaurant_reservation	golden
+38	opentable_uk	OpenTable UK	https://www.opentable.co.uk/	london	dining	restaurant_reservation	standard
+39	practo	Practo	https://www.practo.com/	india	health	medical_appointment	golden
+40	apollo247	Apollo 24|7	https://www.apollo247.com/	india	health	medical_appointment	standard
+41	aster_clinic	Aster Clinic	https://www.asterclinic.ae/	uae	health	medical_appointment	standard
+42	okadoc	Okadoc	https://www.okadoc.com/	uae	health	medical_appointment	golden
+43	epark_clinic	EPARK Clinic	https://fdoc.jp/	japan	health	medical_appointment	standard
+44	nhs_online_services	NHS Online Services	https://www.nhs.uk/nhs-services/gps/using-online-services/	london	health	public_health_appointment	standard
+45	zocdoc	Zocdoc	https://www.zocdoc.com/	nyc	health	medical_appointment	golden
+46	one_medical	One Medical	https://www.onemedical.com/	nyc	health	membership_medical_appointment	standard
+47	amazon_india	Amazon India	https://www.amazon.in/	india	retail	general_ecommerce	golden
+48	flipkart	Flipkart	https://www.flipkart.com/	india	retail	general_ecommerce	standard
+49	noon_uae	Noon UAE	https://www.noon.com/uae-en/	uae	retail	general_ecommerce	standard
+50	amazon_japan	Amazon Japan	https://www.amazon.co.jp/	japan	retail	general_ecommerce	standard
+51	rakuten	Rakuten	https://www.rakuten.co.jp/	japan	retail	marketplace_ecommerce	golden
+52	uniqlo_japan	Uniqlo Japan	https://www.uniqlo.com/jp/ja/	japan	retail	brand_ecommerce	standard
+53	john_lewis	John Lewis	https://www.johnlewis.com/	london	retail	general_ecommerce	standard
+54	argos	Argos	https://www.argos.co.uk/	london	retail	click_and_collect_retail	standard
+55	walmart	Walmart	https://www.walmart.com/	nyc	retail	general_ecommerce	golden
+56	best_buy	Best Buy	https://www.bestbuy.com/	nyc	retail	general_ecommerce	standard
+57	ebay	eBay	https://www.ebay.com/	global	collectibles	marketplace_fixed_or_auction	golden
+58	catawiki	Catawiki	https://www.catawiki.com/	global	collectibles	curated_auction	standard
+59	whatnot	Whatnot	https://www.whatnot.com/	global	collectibles	live_auction	standard
+60	propstore	Propstore	https://propstore.com/	london	collectibles	fixed_price_and_auction	golden
+61	heritage_auctions	Heritage Auctions	https://www.ha.com/	nyc	collectibles	auction	standard
+62	mandarake	Mandarake	https://earth.mandarake.co.jp/	japan	collectibles	collector_ecommerce	golden
+63	yahoo_auctions_japan	Yahoo Auctions Japan	https://auctions.yahoo.co.jp/	japan	collectibles	auction	standard
+64	mercari_japan	Mercari Japan	https://jp.mercari.com/	japan	collectibles	peer_marketplace	standard
+65	doraemon_store	Doraemon Future Department Store	https://mirai.dora-world.com/	japan	collectibles	fandom_ecommerce	golden
+66	comicconnect	ComicConnect	https://www.comicconnect.com/	nyc	collectibles	collector_auction	standard
+67	meetup	Meetup	https://www.meetup.com/	global	community	group_event_rsvp	golden
+68	timeleft	Timeleft	https://timeleft.com/	global	community	matched_social_booking	golden
+69	internations	InterNations	https://www.internations.org/	global	community	membership_event_rsvp	standard
+70	couchsurfing	Couchsurfing	https://www.couchsurfing.com/	global	community	membership_social_marketplace	standard
+71	tokyo_international_meetup	Tokyo International Friends	https://tokyointernationalmeetup.com/	japan	community	local_event_rsvp	standard
+72	london_walks	London Walks	https://www.walks.com/	london	community	guided_walk_booking	standard
+73	nyrr	New York Road Runners	https://www.nyrr.org/	nyc	community	race_and_group_registration	standard
+74	strava_clubs	Strava Clubs	https://www.strava.com/clubs	global	community	fitness_group_membership	standard
+75	vfs_global	VFS Global	https://www.vfsglobal.com/	global	government_admin	visa_appointment	golden
+76	bls_international	BLS International	https://www.blsinternational.com/	global	government_admin	visa_appointment	standard
+77	uae_icp	UAE ICP	https://icp.gov.ae/	uae	government_admin	residency_or_identity_service	golden
+78	gdrfa_dubai	GDRFA Dubai	https://www.gdrfad.gov.ae/	uae	government_admin	residency_or_visa_service	standard
+79	japan_evisa	Japan eVISA	https://www.evisa.mofa.go.jp/	japan	government_admin	visa_application	golden
+80	uk_passport	UK Passport	https://www.gov.uk/renew-adult-passport	london	government_admin	passport_application	standard
+81	ny_dmv	New York DMV	https://dmv.ny.gov/	nyc	government_admin	government_appointment	standard
+82	usps_passport	USPS Passport	https://www.usps.com/international/passports.htm	nyc	government_admin	passport_appointment	standard
+83	coursera	Coursera	https://www.coursera.org/	global	education	course_enrollment	golden
+84	udemy	Udemy	https://www.udemy.com/	global	education	course_purchase	standard
+85	masterclass	MasterClass	https://www.masterclass.com/	global	education	subscription_enrollment	standard
+86	general_assembly	General Assembly	https://generalassemb.ly/	nyc	education	course_application_or_purchase	standard
+87	skillshare	Skillshare	https://www.skillshare.com/	global	education	subscription_enrollment	standard
+88	edx	edX	https://www.edx.org/	global	education	course_enrollment	standard
+89	wework	WeWork	https://www.wework.com/	global	workspace	workspace_membership	golden
+90	regus	Regus	https://www.regus.com/	global	workspace	workspace_booking	standard
+91	cowrks	COWRKS	https://www.cowrks.com/	india	workspace	workspace_membership	standard
+92	servcorp_uae	Servcorp UAE	https://www.servcorp.ae/	uae	workspace	workspace_booking	standard
+93	peerspace	Peerspace	https://www.peerspace.com/	nyc	workspace	venue_marketplace_booking	golden
+94	liquidspace	LiquidSpace	https://liquidspace.com/	global	workspace	workspace_marketplace_booking	standard
+95	spotify	Spotify	https://www.spotify.com/	global	digital_subscription	subscription_enrollment	golden
+96	netflix	Netflix	https://www.netflix.com/	global	digital_subscription	subscription_enrollment	standard
+97	steam	Steam	https://store.steampowered.com/	global	digital_goods	digital_goods_purchase	golden
+98	playstation_store	PlayStation Store	https://store.playstation.com/	global	digital_goods	digital_goods_purchase	standard
+99	nintendo_store	Nintendo Store	https://www.nintendo.com/us/store/	global	digital_goods	digital_goods_purchase	standard
+100	crunchyroll	Crunchyroll	https://www.crunchyroll.com/	global	digital_subscription	subscription_enrollment	standard
