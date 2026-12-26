@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "playwright";
+const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "../../deploy/booking-api/node_modules/playwright";
 const browserChannel = process.env.WINDOW_BROWSER_CHANNEL;
 const { chromium } = require(playwrightPackage);
 const extensionPath = new URL("../", import.meta.url).pathname.replace(/\/$/, "");
@@ -46,8 +46,8 @@ try {
   }
   background.on("console", (message) => browserMessages.push(`worker:${message.type()}:${message.text()}`));
   background.on("pageerror", (error) => browserMessages.push(`worker-error:${error.message}`));
-  await product.locator("#execution-mode").selectOption("live");
-  await product.waitForFunction(() => document.querySelector("#execution-mode")?.value === "live", null, { timeout: 5000 });
+  await product.locator("#execution-mode").selectOption("live_extension");
+  await product.waitForFunction(() => document.querySelector("#execution-mode")?.value === "live_extension", null, { timeout: 5000 });
   try {
     await product.getByText(/Live bridge .* connected/).waitFor({ state: "visible", timeout: 15000 });
   } catch (error) {
@@ -61,7 +61,7 @@ try {
   );
 
   const bookingPagePromise = context.waitForEvent("page", { timeout: 15000 });
-  await product.getByRole("button", { name: "Start live autonomous preparation" }).click();
+  await product.getByRole("button", { name: "Start live extension preparation" }).click();
   const bookingPage = await bookingPagePromise;
   try {
     await product.getByText("Prepared safely", { exact: true }).waitFor({ state: "visible", timeout: 120000 });

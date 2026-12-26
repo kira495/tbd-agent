@@ -1,0 +1,52 @@
+{
+  "evidence_version": "1.0",
+  "generated_at": "2026-08-22T05:53:44.970Z",
+  "method": "Run the behavioral twins against isolated source copies, once unmodified and once per semantics-only mutation.",
+  "baseline": {
+    "tests": [
+      "extension/tests/worker-behavior.test.mjs",
+      "extension/tests/authorization-core.test.mjs"
+    ],
+    "exit_code": 0,
+    "passed": true
+  },
+  "mutations": [
+    {
+      "id": "effect-attempt-ceiling",
+      "invariant": "Checkout navigation and final submission each permit exactly one dispatch attempt.",
+      "source": "extension/background.js",
+      "tests": [
+        "extension/tests/worker-behavior.test.mjs"
+      ],
+      "mutation_applied": true,
+      "test_exit_code": 1,
+      "killed": true,
+      "failure_output_tail": "✔ legacy source pins have an explicit behavioral replacement (0.700042ms)\n✔ a synthetic third provider reaches prepared through the generic step table (31.459708ms)\n✔ the generic worker advances Calendly only through adjacent pack states and stops at details-ready (22.094208ms)\n✔ ping and recovery expose handles and receipts without raw profile values, then acknowledge once (11.852916ms)\n✖ checkout authorization is one-use and durably checkpointed before provider dispatch (33.861417ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  2 !== 1\n  \n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/effect-attempt-ceiling/extension/tests/worker-behavior.test.mjs:282:10)\n      at async Test.run (node:internal/test_runner/test:935:9)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 2,\n    expected: 1,\n    operator: 'strictEqual'\n  }\n\n✔ shadow extraction facts cannot change grant digests or enter authority material (29.78525ms)\n✔ shadow extraction fails open when the enabled loopback broker is down (17.719334ms)\n✔ a used checkout challenge remains unusable after worker restart (19.437625ms)\n✖ final reservation confirmation revalidates first, then checkpoints one attempt before submit (19.860208ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  2 !== 1\n  \n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/effect-attempt-ceiling/extension/tests/worker-behavior.test.mjs:424:10)\n      at async Test.run (node:internal/test_runner/test:935:9)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 2,\n    expected: 1,\n    operator: 'strictEqual'\n  }\n\n✔ tab loss after a hold-capable checkpoint becomes terminal unknown and rejects replay (16.919875ms)\n✔ recognition failure records a bounded envelope ring and attaches the last snapshot to evidence (17.35375ms)\n✔ an installed adapter release can clear only its exact reviewed replay attestation (9.881875ms)\nℹ tests 12\nℹ suites 0\nℹ pass 10\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 330.78975\n\n✖ failing tests:\n\ntest at extension/tests/worker-behavior.test.mjs:257:1\n✖ checkout authorization is one-use and durably checkpointed before provider dispatch (33.861417ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  2 !== 1\n  \n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/effect-attempt-ceiling/extension/tests/worker-behavior.test.mjs:282:10)\n      at async Test.run (node:internal/test_runner/test:935:9)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 2,\n    expected: 1,\n    operator: 'strictEqual'\n  }\n\ntest at extension/tests/worker-behavior.test.mjs:361:1\n✖ final reservation confirmation revalidates first, then checkpoints one attempt before submit (19.860208ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  2 !== 1\n  \n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/effect-attempt-ceiling/extension/tests/worker-behavior.test.mjs:424:10)\n      at async Test.run (node:internal/test_runner/test:935:9)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 2,\n    expected: 1,\n    operator: 'strictEqual'\n  }"
+    },
+    {
+      "id": "checkout-challenge-reuse",
+      "invariant": "A used checkout challenge is rejected.",
+      "source": "extension/lib/authorization-core.js",
+      "tests": [
+        "extension/tests/authorization-core.test.mjs"
+      ],
+      "mutation_applied": true,
+      "test_exit_code": 1,
+      "killed": true,
+      "failure_output_tail": "✔ binds an expiring checkout-navigation challenge to exact reviewed facts (1.489291ms)\n✔ rejects a currency outside the configured capability set (0.332125ms)\n✖ rejects price/rate drift, profile changes, expiry, reuse, and missing acceptance (0.697334ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/checkout-challenge-reuse/extension/tests/authorization-core.test.mjs:54:10)\n      at Test.runInAsyncScope (node:async_hooks:211:14)\n      at Test.run (node:internal/test_runner/test:934:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:633:18)\n      at Test.postRun (node:internal/test_runner/test:1045:19)\n      at Test.run (node:internal/test_runner/test:973:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual'\n  }\n\nℹ tests 3\nℹ suites 0\nℹ pass 2\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 100.418833\n\n✖ failing tests:\n\ntest at extension/tests/authorization-core.test.mjs:47:1\n✖ rejects price/rate drift, profile changes, expiry, reuse, and missing acceptance (0.697334ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/checkout-challenge-reuse/extension/tests/authorization-core.test.mjs:54:10)\n      at Test.runInAsyncScope (node:async_hooks:211:14)\n      at Test.run (node:internal/test_runner/test:934:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:633:18)\n      at Test.postRun (node:internal/test_runner/test:1045:19)\n      at Test.run (node:internal/test_runner/test:973:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual'\n  }"
+    },
+    {
+      "id": "checkout-checkpoint-order",
+      "invariant": "The durable checkout checkpoint precedes provider dispatch.",
+      "source": "extension/background.js",
+      "tests": [
+        "extension/tests/worker-behavior.test.mjs"
+      ],
+      "mutation_applied": true,
+      "test_exit_code": 1,
+      "killed": true,
+      "failure_output_tail": "✔ legacy source pins have an explicit behavioral replacement (0.697708ms)\n✔ a synthetic third provider reaches prepared through the generic step table (32.444083ms)\n✔ the generic worker advances Calendly only through adjacent pack states and stops at details-ready (24.557333ms)\n✔ ping and recovery expose handles and receipts without raw profile values, then acknowledge once (11.601291ms)\n✖ checkout authorization is one-use and durably checkpointed before provider dispatch (35.442792ms)\n  AssertionError [ERR_ASSERTION]: provider dispatch happened only after the durable checkpoint\n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/checkout-checkpoint-order/extension/tests/worker-behavior.test.mjs:281:10)\n      at async Test.run (node:internal/test_runner/test:935:9)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '=='\n  }\n\n✔ shadow extraction facts cannot change grant digests or enter authority material (28.503167ms)\n✔ shadow extraction fails open when the enabled loopback broker is down (16.387ms)\n✔ a used checkout challenge remains unusable after worker restart (20.025292ms)\n✔ final reservation confirmation revalidates first, then checkpoints one attempt before submit (19.017167ms)\n✔ tab loss after a hold-capable checkpoint becomes terminal unknown and rejects replay (16.575333ms)\n✔ recognition failure records a bounded envelope ring and attaches the last snapshot to evidence (18.749ms)\n✔ an installed adapter release can clear only its exact reviewed replay attestation (9.990208ms)\nℹ tests 12\nℹ suites 0\nℹ pass 11\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 332.7185\n\n✖ failing tests:\n\ntest at extension/tests/worker-behavior.test.mjs:257:1\n✖ checkout authorization is one-use and durably checkpointed before provider dispatch (35.442792ms)\n  AssertionError [ERR_ASSERTION]: provider dispatch happened only after the durable checkpoint\n      at TestContext.<anonymous> (file:///private/var/folders/19/bw58qtg93dnb_0nq98qjwg2m0000gn/T/tbd-safety-mutations-J7Qv6A/checkout-checkpoint-order/extension/tests/worker-behavior.test.mjs:281:10)\n      at async Test.run (node:internal/test_runner/test:935:9)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '=='\n  }"
+    }
+  ],
+  "all_mutations_killed": true
+}

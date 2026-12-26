@@ -1,0 +1,6 @@
+.gcloudignore.function
+Dockerfile
+openapi.yaml
+browser-session.mjs
+test/
+node_modules/

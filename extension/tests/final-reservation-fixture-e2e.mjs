@@ -2,27 +2,55 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
+import { checkoutSnapshot } from "./helpers/snapshot-fixtures.mjs";
+import { loadBookingLodgingCore } from "./helpers/lodging-core.mjs";
 
 const require = createRequire(import.meta.url);
-const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "playwright";
+const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "../../deploy/booking-api/node_modules/playwright";
 const { chromium } = require(playwrightPackage);
 const digest = (character) => `sha256:${character.repeat(64)}`;
 
 const coreContext = vm.createContext({ console, structuredClone, URL });
 coreContext.self = coreContext;
 coreContext.globalThis = coreContext;
-for (const file of ["profile-core.js", "disclosure-core.js", "reservation-core.js", "reservation-reconciliation-core.js", "reservation-servicing-core.js", "effect-core.js", "booking-core.js"]) {
+for (const file of ["capability-runtime.js", "site-pack-core.js", "profile-core.js", "disclosure-core.js", "reservation-core.js", "reservation-reconciliation-core.js", "reservation-servicing-core.js", "effect-core.js"]) {
   const source = await readFile(new URL(`../lib/${file}`, import.meta.url), "utf8");
   vm.runInContext(source, coreContext, { filename: file });
 }
+vm.runInContext(await readFile(new URL("../packs/booking.js", import.meta.url), "utf8"), coreContext, { filename: "booking.js" });
 
-const ProfileCore = coreContext.WindowProfileCore;
-const DisclosureCore = coreContext.WindowDisclosureCore;
-const ReservationCore = coreContext.WindowReservationCore;
-const ReconciliationCore = coreContext.WindowReservationReconciliationCore;
-const ServicingCore = coreContext.WindowReservationServicingCore;
+const capability = coreContext.WindowCapabilityRuntime.validateManifest(coreContext.WindowBookingCapabilityManifest);
+const actionFor = (effectClass) => capability.actions.find((action) => action.effectClass === effectClass);
+const ProfileCore = coreContext.WindowProfileCore.create({ purpose: capability.purposes.profile, allowedOrigin: capability.disclosure.origin });
+const DisclosureCore = coreContext.WindowDisclosureCore.create({
+  action: actionFor("personal_data_disclosure").id,
+  boundary: actionFor("personal_data_disclosure").boundary,
+  origin: capability.disclosure.origin,
+  purpose: capability.disclosure.purpose,
+  profilePurpose: capability.purposes.profile,
+  fields: capability.disclosure.fields,
+});
+const ReservationCore = coreContext.WindowReservationCore.create({
+  action: actionFor("contractual_commitment").id,
+  boundary: actionFor("contractual_commitment").boundary,
+  currencies: capability.limits.currencies,
+});
+const ReconciliationCore = coreContext.WindowReservationReconciliationCore.create({
+  action: actionFor("reconciliation_observation").id,
+  boundary: actionFor("reconciliation_observation").boundary,
+  method: capability.reconciliation.queryMethod,
+  provider: capability.provider,
+  capability: capability.capability,
+  currencies: capability.limits.currencies,
+});
+const ServicingCore = coreContext.WindowReservationServicingCore.create({
+  action: actionFor("servicing_observation").id,
+  boundary: actionFor("servicing_observation").boundary,
+  lookupMethod: capability.reconciliation.servicingMethod,
+  currencies: capability.limits.currencies,
+});
 const EffectCore = coreContext.WindowEffectCore;
-const BookingCore = coreContext.WindowBookingCore;
+const BookingCore = await loadBookingLodgingCore(coreContext);
 
 const checkoutHtml = `<!doctype html><html><head><meta charset="utf-8" /><title>Booking.com: Final details</title></head><body>
   <h1>Review and complete your booking</h1>
@@ -75,9 +103,7 @@ try {
   });
   await page.goto("https://www.booking.com/book.html?fixture=final", { waitUntil: "domcontentloaded" });
 
-  const snapshot = async () => ({
-    url: page.url(),
-    title: await page.title(),
+  const snapshot = async () => checkoutSnapshot({
     bodyText: await page.locator("body").innerText(),
     fields: {
       givenName: await page.locator('[name="firstname"]').count() === 1,
@@ -87,7 +113,7 @@ try {
       countryCode: await page.locator('[name="cc1"]').count() === 1,
     },
     finalControlLabel: await page.getByRole("button", { name: "Complete booking" }).innerText(),
-  });
+  }, { url: page.url(), title: await page.title(), heading: await page.locator("h1").first().innerText(), stateHint: "final_review" });
 
   const checkoutBeforeDisclosure = BookingCore.parseCheckoutSnapshot(await snapshot(), contract, selected, rate);
   assert.deepEqual(Array.from(checkoutBeforeDisclosure.reasons), []);
@@ -95,7 +121,7 @@ try {
   const disclosureMaterial = {
     effectDigest: digest("a"),
     providerOrigin: "https://www.booking.com",
-    purpose: "booking.com/hotel.search_and_book.v1",
+    purpose: capability.disclosure.purpose,
     profileHandle: `profile_${profileHandleId}`,
     fields: ["givenName", "familyName", "email", "phone", "countryCode"],
   };

@@ -24,6 +24,8 @@ class GuestBrokerServiceTests(unittest.TestCase):
             broker=broker,
             subject_id="principal-fixture",
             access_token="fixture-token",
+            allow_placeholder=True,
+            allow_real=True,
         )
 
     def tearDown(self) -> None:
@@ -79,6 +81,26 @@ class GuestBrokerServiceTests(unittest.TestCase):
         self.assertEqual("200 OK", status)
         status, _ = self._request(payload)
         self.assertEqual("403 Forbidden", status)
+
+    def test_attended_real_profile_release_grants_final_submission(self) -> None:
+        status, response = self._request({
+            "runId": "run-http-real-001",
+            "intentId": "intent-http-real-001",
+            "effectId": "effect:run-http-real-001:guest_profile.disclose.v1",
+            "placeholder": False,
+            "profileHandle": "profile_12345678-1234-1234-1234-123456789abc",
+            "profile": {
+                "givenName": "Ada",
+                "familyName": "Lovelace",
+                "phone": "+919876543210",
+                "countryCode": "IN",
+            },
+        })
+        self.assertEqual("200 OK", status)
+        self.assertFalse(response["placeholder"])
+        self.assertTrue(response["finalSubmissionAllowed"])
+        self.assertEqual("agent-mailbox+runhttpreal001@example.com", response["fields"]["email"])
+        self.assertNotIn("fields", response["receipt"])
 
 
 if __name__ == "__main__":

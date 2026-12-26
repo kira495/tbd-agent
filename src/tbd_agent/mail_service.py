@@ -144,12 +144,14 @@ def application_from_env(env: Mapping[str, str] | None = None) -> EmailBrokerApp
     if firestore_emulator or values.get("WINDOW_ENABLE_FIRESTORE", "") == "1":
         aliases = FirestoreEmailIdentityBroker(
             project_id=project_id,
+            database_id=values.get("WINDOW_FIRESTORE_DATABASE"),
             mailbox=values.get("WINDOW_AGENT_MAILBOX", ""),
             emulator_host=firestore_emulator or None,
             access_token=values.get("WINDOW_GOOGLE_ACCESS_TOKEN") or None,
         )
         evidence_store = FirestoreEvidenceStore(
             project_id=project_id,
+            database_id=values.get("WINDOW_FIRESTORE_DATABASE"),
             emulator_host=firestore_emulator or None,
             access_token=values.get("WINDOW_GOOGLE_ACCESS_TOKEN") or None,
         )

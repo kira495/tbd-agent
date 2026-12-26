@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "playwright";
+const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "../../deploy/booking-api/node_modules/playwright";
 const { chromium } = require(playwrightPackage);
 const extensionPath = new URL("../", import.meta.url).pathname.replace(/\/$/, "");
 const profilePath = await mkdtemp(join(tmpdir(), "window-profile-e2e-"));
@@ -27,7 +27,7 @@ try {
   let background = context.serviceWorkers()[0];
   if (!background) background = await context.waitForEvent("serviceworker", { timeout: 15000 });
 
-  await product.locator("#execution-mode").selectOption("live");
+  await product.locator("#execution-mode").selectOption("live_extension");
   await product.getByText(/Live bridge .* connected/).waitFor({ state: "visible", timeout: 15000 });
   const profilePagePromise = context.waitForEvent("page", { timeout: 15000 });
   await product.getByRole("button", { name: "Set session guest profile" }).click();

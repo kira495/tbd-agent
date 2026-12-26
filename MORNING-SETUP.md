@@ -1,6 +1,8 @@
-# Morning setup: real Google mailbox and attended Booking continuation
+# Real Google mailbox and attended Booking completion
 
-The checked-in safety state can arm the intercepted fixture, and it can recognize the live Booking guest-details page, but it cannot submit a real reservation. The live final control and payment resolution are structurally disabled. Keep them disabled while completing this checklist.
+The live capability can now complete one real, no-prepayment/pay-at-property reservation after separate checkout-navigation, real-profile-disclosure, and final-liability confirmations. Payment resolution remains structurally disabled. An uncertain final outcome is never retried.
+
+The deployed project currently has a Ready `window-email-broker`, enabled Gmail OAuth secret versions, and an enabled watch-renewal scheduler. Recheck those facts if the cloud project changes.
 
 ## 1. Choose the Google Cloud project and identities
 
@@ -92,16 +94,13 @@ PYTHONPATH=src python3 -m unittest tests.test_google_emulator_e2e -v
 
 Without both emulator variables, the test is intentionally skipped. This proof uses a fake mailbox, so it cannot validate the real OAuth token.
 
-## 7. Start the placeholder-only local disclosure broker for another attended arm rehearsal
+## 7. Start the real-profile local disclosure broker
 
-Generate an ephemeral token and keep the shell open:
+Keep the shell open while booking:
 
 ```bash
-export WINDOW_LOCAL_BROKER_TOKEN="$(openssl rand -hex 32)"
-export WINDOW_ALLOW_PLACEHOLDER_PROFILE=1
-export WINDOW_AGENT_MAILBOX="agent-mailbox@gmail.com"
-export PYTHONPATH=src
-python3 -m tbd_agent.guest_broker_service
+export GOOGLE_CLOUD_PROJECT="YOUR_GCP_PROJECT_ID"
+./scripts/start_live_booking_broker.sh
 ```
 
 Load `extension/` as an unpacked extension. In the extension service-worker console, set the same ephemeral token in session storage:
@@ -113,15 +112,18 @@ await chrome.storage.session.set({
 });
 ```
 
-This broker releases only `Window`, `Placeholder`, a synthetic phone/country, and a run-bound email alias after the exact disclosure review. It can reach `armed`, but its receipt sets `finalSubmissionAllowed: false`; placeholder claims can never authorize final submission.
+The launcher reads the configured agent mailbox from the deployed Cloud Run service, obtains a short-lived local Google access token, stores alias bindings in the same Firestore project used by the email service, and enables attended real-profile release. Raw guest values remain in memory plus extension session storage; receipts and Firestore contain only scoped metadata and digests.
 
-## 8. Switch to a real profile only in an attended follow-up change
+## 8. Complete the attended intent flow
 
-Do not enter real profile data into the current placeholder broker. The current service deliberately seeds an in-memory synthetic profile and the live adapter accepts only a placeholder receipt. A real-profile continuation requires a reviewed change that replaces the placeholder seed with a protected secret backend, changes the manifest action from `placeholderOnly`, updates the disclosure receipt checks, and adds a fresh real-profile fixture. Saving a profile in the extension alone does not grant disclosure authority.
+Enter the exact hotel intent in Window and select the live path. The flow pauses at three separately reviewed boundaries:
 
-Until that change is reviewed and tested, the safe morning stopping point is `armed`, never `Finish booking`.
+1. entering guest checkout, which may create a temporary inventory hold;
+2. releasing the exact real guest claims and run-bound agent email alias;
+3. submitting the final reservation once, after revalidating the exact property, room, dates, all-in INR amount, cancellation exposure, and pay-at-property timing.
 
-## 9. Final reservation and payment remain separate gates
+The final button is pressed only after step 3. Booking success requires a recognized provider confirmation reference. If proof is missing after dispatch, the receipt says `Do not retry`; inspect the provider page or relayed agent-mailbox confirmation.
 
-There is no supported configuration switch that enables Booking's final control. `reservation.submit` and `payment.resolve` remain disabled, payment data is never entered, and an unknown outcome never retries. Enabling either requires a new attended task with exact liability confirmation, real-profile release, authoritative reconciliation, and provider proof.
+## 9. Payment remains a separate disabled gate
 
+`hotel.reservation.submit.v1` is enabled only for the attended, one-use final confirmation described above. `payment.resolve` remains disabled, payment data is never entered, and the capability rejects any rate that does not prove no prepayment/pay at property.

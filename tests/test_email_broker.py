@@ -13,6 +13,8 @@ from tbd_agent.email_broker import (
     EmailIdentityBroker,
     FakeEvidenceStore,
     FakeMailboxTransport,
+    FirestoreEmailIdentityBroker,
+    FirestoreEvidenceStore,
     HeldReceipt,
     InboundMailPipeline,
     InboundStatus,
@@ -61,6 +63,21 @@ class EmailBrokerTests(unittest.TestCase):
                 "Total: INR 12,345\n"
             ),
         )
+
+    def test_firestore_backends_can_be_scoped_to_a_named_database(self) -> None:
+        aliases = FirestoreEmailIdentityBroker(
+            project_id="window-local",
+            database_id="window-booking",
+            mailbox="agent-mailbox@example.com",
+            emulator_host="127.0.0.1:9999",
+        )
+        evidence = FirestoreEvidenceStore(
+            project_id="window-local",
+            database_id="window-booking",
+            emulator_host="127.0.0.1:9999",
+        )
+        self.assertIn("/databases/window-booking/documents", aliases._documents)
+        self.assertEqual("window-booking", evidence.database_id)
 
     def test_alias_mint_bind_revoke_and_dot_fallback(self) -> None:
         binding = self._binding()

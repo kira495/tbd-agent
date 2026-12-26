@@ -7,7 +7,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from tbd_agent.browser_manifest import compile_browser_manifest
-from tbd_agent.models import AdapterKey, Binding, EffectTemplate, PromotionLevel, Reversibility
+from tbd_agent.models import ActionBinding, AdapterKey, Binding, CrossCheck, DomPredicate, EffectTemplate, ExtractionRule, PromotionLevel, Reversibility, StepSpec
 
 from tests.helpers import purchase_adapter
 
@@ -52,6 +52,9 @@ class BrowserManifestCompilerTests(unittest.TestCase):
         self.assertEqual("purchase_exact_item.v1", manifest["capability"])
         self.assertEqual("2.0.0", manifest["adapterVersion"])
         self.assertEqual(["https://shop.example"], manifest["allowedOrigins"])
+        self.assertEqual(["XXX"], manifest["limits"]["currencies"])
+        self.assertEqual("https://shop.example", manifest["disclosure"]["origin"])
+        self.assertEqual(manifest["purposes"]["guestDetails"], manifest["disclosure"]["purpose"])
         self.assertTrue(manifest["actions"][0]["enabled"])
         self.assertFalse(manifest["actions"][1]["enabled"])
         self.assertTrue(manifest["actions"][1]["requiresConfirmation"])
@@ -77,6 +80,22 @@ class BrowserManifestCompilerTests(unittest.TestCase):
         self.assertEqual(["https://appointments.example"], second["allowedOrigins"])
         self.assertEqual("book_appointment.v1", second["capability"])
         self.assertEqual("reserve_appointment", second["actions"][1]["effectClass"])
+
+    def test_projects_dom_predicates_extraction_steps_bindings_and_cross_checks(self) -> None:
+        adapter = purchase_adapter()
+        adapter = replace(
+            adapter,
+            state_recognizers=tuple(replace(item, predicates=(DomPredicate("selector_exists", selector="[data-ready]"),)) for item in adapter.state_recognizers),
+            extraction_rules=(ExtractionRule("ready", "amount", "[data-amount]", "text"),),
+            step_specs=(StepSpec("ready", "WINDOW_OBSERVE_STATE", "ready", "blocked", "read_only"),),
+            action_bindings=(ActionBinding("purchase.v1", "ready", "button[data-buy]", "buy_control", "button", ("resource", "amount")),),
+            cross_checks=(CrossCheck("resource", "identity", "ready", "resource", "intent.resource"), CrossCheck("amount", "money", "ready", "amount", "intent.amount")),
+        )
+        manifest = compile_browser_manifest(adapter, current_level=PromotionLevel.SUPERVISED)
+        self.assertEqual("selector_exists", manifest["stateRecognizers"][0]["predicates"][0]["kind"])
+        self.assertEqual("amount", manifest["extraction"][0]["field"])
+        self.assertEqual("ready", manifest["stepGraph"][0]["expectedState"])
+        self.assertEqual(["resource", "amount"], manifest["actionBindings"][0]["crossChecks"])
 
     def test_generated_commerce_and_scheduling_manifests_register_in_the_js_runtime(self) -> None:
         commerce = compile_browser_manifest(

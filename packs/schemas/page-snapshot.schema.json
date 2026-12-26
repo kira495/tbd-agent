@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://window.local/schemas/page-snapshot.schema.json",
+  "title": "Window page snapshot envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "capturedAt", "url", "title", "heading", "stateHint", "payload"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "enum": ["search", "property", "checkout", "reservation_result"] },
+    "capturedAt": { "type": "string", "minLength": 20, "maxLength": 40 },
+    "url": { "type": "string", "maxLength": 4096 },
+    "title": { "type": "string", "maxLength": 500 },
+    "heading": { "type": "string", "maxLength": 1000 },
+    "stateHint": { "type": ["string", "null"], "maxLength": 160 },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "bodyText": { "type": "string", "maxLength": 50000 },
+        "fields": {
+          "type": "object",
+          "additionalProperties": { "type": "boolean" }
+        },
+        "recognition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selectors", "matchedPredicates"],
+          "properties": {
+            "selectors": {
+              "type": "array", "maxItems": 1000, "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+            },
+            "matchedPredicates": {
+              "type": "array", "maxItems": 1000,
+              "items": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -10,7 +10,7 @@ if (process.env.WINDOW_LIVE_HOLD_AUTHORIZATION !== AUTHORIZATION) {
 }
 
 const require = createRequire(import.meta.url);
-const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "playwright";
+const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "../../deploy/booking-api/node_modules/playwright";
 const browserChannel = process.env.WINDOW_BROWSER_CHANNEL;
 const { chromium } = require(playwrightPackage);
 const extensionPath = new URL("../", import.meta.url).pathname.replace(/\/$/, "");
@@ -53,8 +53,8 @@ try {
   background.on("console", (message) => diagnostics.push(`worker:${message.type()}:${message.text()}`));
   background.on("pageerror", (error) => diagnostics.push(`worker-error:${error.message}`));
 
-  await product.locator("#execution-mode").selectOption("live");
-  await product.getByText(/Live bridge 0\.8\.0 connected/).waitFor({ state: "visible", timeout: 15000 });
+  await product.locator("#execution-mode").selectOption("live_extension");
+  await product.getByText(/Live bridge .* connected/).waitFor({ state: "visible", timeout: 15000 });
 
   const profilePagePromise = context.waitForEvent("page", { timeout: 15000 });
   await product.getByRole("button", { name: "Set session guest profile" }).click();
@@ -71,7 +71,7 @@ try {
     "Book me a hotel in Tokyo for 2 adults and 1 room, October 12 to 15, 2026, under ₹200,000 per night. Free cancellation, no prepayment, pay at the property. Choose the best match and complete it.",
   );
   const bookingPagePromise = context.waitForEvent("page", { timeout: 15000 });
-  await product.getByRole("button", { name: "Start live autonomous preparation" }).click();
+  await product.getByRole("button", { name: "Start live extension preparation" }).click();
   const bookingPage = await bookingPagePromise;
 
   try {

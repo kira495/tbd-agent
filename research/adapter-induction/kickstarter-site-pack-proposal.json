@@ -1,0 +1,21 @@
+{
+  "proposal_version": "1.0",
+  "source": "vertex_semantic_inducer_plus_reviewed_public_snapshot",
+  "source_observation": "research/adapter-induction/observations/kickstarter.json",
+  "source_adapter": "research/adapter-induction/generated/kickstarter.json",
+  "source_review": "research/adapter-induction/reviews/kickstarter.json",
+  "vertex_proposal": "research/adapter-induction/kickstarter-vertex-proposal.json",
+  "proposed_pack": "packs/kickstarter.com/project.observe.v1/pack.json",
+  "accepted_layers": ["semantic_unknowns", "read_only_scope", "project_discovery_state_anchor", "project_grid_extraction_anchor", "read_only_step_anchor"],
+  "review_decisions": [
+    "Constrained the capability to public project observation.",
+    "Recorded the live public discovery URL, title, and project-grid data-testid at 2026-08-21T21:31:03.511Z without interacting with any control.",
+    "The snapshot-envelope-backed Vertex proposal supplied one observed state, extraction, and read-only step using the exact captured project-grid selector; the semantic adapter remained quarantined at unsupported because it also proposed unreviewed effects.",
+    "The reviewed pack accepted only the exact state/selector and read-only step anchors that matched the separate browser capture; all unobserved actions remained absent or disabled.",
+    "Kept save, login, pledge, payment, future collection, and servicing outside executable scope.",
+    "Reduced promotion from the earlier draft maximum of supervised to observed.",
+    "Preserved conditional future collection as a disabled effect class rather than treating a pledge as an immediate purchase."
+  ],
+  "evidence_status": "live_public_read_only_snapshot_plus_recorded_fixture",
+  "live_effects_performed": false
+}

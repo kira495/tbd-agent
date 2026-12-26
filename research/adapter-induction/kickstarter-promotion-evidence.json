@@ -1,0 +1,385 @@
+{
+  "accepted_vertex_anchors": [
+    [
+      "project_discovery",
+      "[data-testid='project-grid']"
+    ]
+  ],
+  "adapter": {
+    "action_bindings": [],
+    "adapter_version": "1.0.0",
+    "allowed_origins": [
+      "https://www.kickstarter.com"
+    ],
+    "brokers": [
+      "credential",
+      "payment",
+      "commitment",
+      "reconciliation",
+      "servicing"
+    ],
+    "cross_checks": [],
+    "entry_urls": [
+      "https://www.kickstarter.com/discover/advanced?sort=magic&agg_fields=state%2Ccategory_id&state%5B%5D=live"
+    ],
+    "evidence": [
+      {
+        "captured_at": null,
+        "claim": "The live root exposed project discovery, creator, category, location, funding percentage, days remaining, save, and account controls.",
+        "content_digest": null,
+        "method": "live_browser",
+        "source_url": "https://www.kickstarter.com/"
+      },
+      {
+        "captured_at": null,
+        "claim": "Official help defines account, tiers, add-ons, shipping, risk acknowledgement, confirmation, and deadline collection.",
+        "content_digest": null,
+        "method": "official_documentation",
+        "source_url": "https://help.kickstarter.com/hc/en-us/articles/115005066393-How-do-I-pledge"
+      },
+      {
+        "captured_at": null,
+        "claim": "Official help enumerates asynchronous pledge collection states and retry window.",
+        "content_digest": null,
+        "method": "official_documentation",
+        "source_url": "https://help.kickstarter.com/hc/en-us/articles/115005139073-What-happens-when-there-is-a-problem-with-one-of-my-backer-s-pledges"
+      },
+      {
+        "captured_at": null,
+        "claim": "Official help states backing is not buying, rewards are not guaranteed, and delivery dates are estimates.",
+        "content_digest": null,
+        "method": "official_documentation",
+        "source_url": "https://help.kickstarter.com/hc/en-us/articles/115005126914-What-if-something-goes-wrong-after-a-project-is-successfully-funded"
+      }
+    ],
+    "extraction_rules": [
+      {
+        "authority_source": "deterministic",
+        "field": "project_summaries",
+        "multiple": true,
+        "pattern_ref": null,
+        "primitive": null,
+        "selector": "[data-testid='project-grid']",
+        "source": "text",
+        "state": "project_discovery"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "stop_on_unknown_effect",
+      "stop_before_login",
+      "stop_before_save",
+      "stop_before_pledge",
+      "stop_before_payment",
+      "reconcile_before_retry"
+    ],
+    "initial_state": "project_discovery",
+    "ir_digest": "sha256:d084a03a071a48584ec4ee228bc09c07ca440c84e327ec3437777648a118d18b",
+    "key": {
+      "capability": "project.observe.v1",
+      "channel": "web",
+      "policy_version": "pack-1.0",
+      "provider": "kickstarter.com",
+      "region": "global"
+    },
+    "operation": "observe_public_state",
+    "proof_signals": [
+      "project_summaries"
+    ],
+    "requested_maximum_level": "observed",
+    "required_constraints": [
+      "accountAccess",
+      "financialCommitment",
+      "readOnly"
+    ],
+    "servicing": [
+      "pledge_status",
+      "collection_status",
+      "reward_fulfillment"
+    ],
+    "state_recognizers": [
+      {
+        "confidence": 0.75,
+        "predicates": [
+          {
+            "field": null,
+            "kind": "title_matches",
+            "pattern_ref": "provider_title",
+            "selector": null
+          },
+          {
+            "field": null,
+            "kind": "url_path",
+            "pattern_ref": "discovery_path",
+            "selector": null
+          },
+          {
+            "field": null,
+            "kind": "selector_exists",
+            "pattern_ref": null,
+            "selector": "[data-testid='project-grid']"
+          }
+        ],
+        "signals": [
+          "project_discovery:title_matches:0",
+          "project_discovery:url_path:1",
+          "project_discovery:selector_exists:2"
+        ],
+        "state": "project_discovery"
+      }
+    ],
+    "states": [
+      {
+        "id": "project_discovery",
+        "kind": "observed",
+        "terminal": false
+      },
+      {
+        "id": "project_discovery_observed",
+        "kind": "observed",
+        "terminal": true
+      }
+    ],
+    "step_specs": [
+      {
+        "boundary": "read_only",
+        "command": "WINDOW_OBSERVE_STATE",
+        "expected_state": "project_discovery",
+        "live_boundary": null,
+        "on_unrecognized": "blocked",
+        "stage": "project_discovery",
+        "success_stage": null
+      }
+    ],
+    "subject_type": "crowdfunding",
+    "transitions": [
+      {
+        "actor": "agent",
+        "binding": "none",
+        "conditions": [],
+        "effect": {
+          "authority_fields": [],
+          "effect_type": "observe_public_state",
+          "parameters": {
+            "provider": "kickstarter.com",
+            "resource": "project_discovery"
+          },
+          "possible_principal_gates": [],
+          "principal_gates": [],
+          "proof_requirements": [
+            "observation_evidence"
+          ],
+          "provider_idempotency": false,
+          "reconciliation_method": null
+        },
+        "evidence_indices": [
+          0
+        ],
+        "from_state": "project_discovery",
+        "id": "observe_project_discovery",
+        "reversibility": "read_only",
+        "side_effect": false,
+        "to_state": "project_discovery_observed"
+      }
+    ],
+    "unknowns": [
+      "project selection",
+      "reward inventory",
+      "shipping",
+      "future collection",
+      "creator fulfillment"
+    ]
+  },
+  "adapter_replay": {
+    "adapter_digest": "sha256:1f8c062d8bb6917a3590e8093d63640831e2b9667088ccbad908607f4fb2f4f0",
+    "adapter_ref": "kickstarter.com/project.observe.v1/global/web/pack-1.0",
+    "results": [
+      {
+        "blocked_reason": null,
+        "effect_type": "observe_public_state",
+        "fixture": "public-project-discovery",
+        "passed": true,
+        "recognized_state": "project_discovery",
+        "snapshot_digest": "sha256:95593d028cfdcbf15216b6b721348e1f905821c7989f1223156ef7e406e4320f",
+        "transition_id": "observe_project_discovery"
+      }
+    ]
+  },
+  "authority": "observed_read_only_no_consequential_runtime_authority",
+  "browser_manifest": {
+    "actionBindings": [],
+    "actions": [
+      {
+        "boundary": "read_only",
+        "effectClass": "observation",
+        "enabled": true,
+        "id": "capability.observe.v1",
+        "requiresConfirmation": false,
+        "transitionId": null
+      },
+      {
+        "boundary": "read_only",
+        "effectClass": "observe_public_state",
+        "enabled": true,
+        "id": "observe_project_discovery.v1",
+        "principalGate": false,
+        "proofRequirements": [
+          "observation_evidence"
+        ],
+        "reconciliation": null,
+        "requiresConfirmation": false,
+        "transitionId": "observe_project_discovery"
+      }
+    ],
+    "adapterDigest": "sha256:1f8c062d8bb6917a3590e8093d63640831e2b9667088ccbad908607f4fb2f4f0",
+    "adapterRef": "kickstarter.com/project.observe.v1/global/web/pack-1.0",
+    "adapterVersion": "1.0.0",
+    "allowedOrigins": [
+      "https://www.kickstarter.com"
+    ],
+    "brokers": [
+      "credential",
+      "payment",
+      "commitment",
+      "reconciliation",
+      "servicing"
+    ],
+    "capability": "project.observe.v1",
+    "channel": "web",
+    "crossChecks": [],
+    "disclosure": {
+      "fields": [
+        "subjectHandle"
+      ],
+      "origin": "https://www.kickstarter.com",
+      "purpose": "www.kickstarter.com/project.observe.v1/disclosure"
+    },
+    "entryUrls": [
+      "https://www.kickstarter.com/discover/advanced?sort=magic&agg_fields=state%2Ccategory_id&state%5B%5D=live"
+    ],
+    "extraction": [
+      {
+        "authoritySource": "deterministic",
+        "field": "project_summaries",
+        "multiple": true,
+        "patternRef": null,
+        "primitive": null,
+        "selector": "[data-testid='project-grid']",
+        "source": "text",
+        "state": "project_discovery"
+      }
+    ],
+    "guards": [
+      "provider_permission_required",
+      "stop_on_unknown_effect",
+      "stop_before_login",
+      "stop_before_save",
+      "stop_before_pledge",
+      "stop_before_payment",
+      "reconcile_before_retry"
+    ],
+    "irDigest": "sha256:d084a03a071a48584ec4ee228bc09c07ca440c84e327ec3437777648a118d18b",
+    "limits": {
+      "currencies": [
+        "XXX"
+      ],
+      "maxSearchPages": 3
+    },
+    "manifestDigest": "sha256:fbe680f92aa17a9386f448c4f4e1d4eed6766b2c24adfdc7fbefa7d95f4ffa5f",
+    "policyVersion": "pack-1.0",
+    "promotionLevel": "observed",
+    "proof": {
+      "success": [
+        "project_summaries"
+      ]
+    },
+    "provider": "www.kickstarter.com",
+    "purposes": {
+      "guestDetails": "www.kickstarter.com/project.observe.v1/disclosure",
+      "profile": "www.kickstarter.com/project.observe.v1"
+    },
+    "region": "global",
+    "requiredConstraints": [
+      "accountAccess",
+      "financialCommitment",
+      "readOnly"
+    ],
+    "runtimeFragments": {
+      "project_discovery": {
+        "interpreter": "generic",
+        "signals": [
+          "project_discovery:title_matches:0",
+          "project_discovery:url_path:1",
+          "project_discovery:selector_exists:2"
+        ]
+      }
+    },
+    "servicing": [
+      "pledge_status",
+      "collection_status",
+      "reward_fulfillment"
+    ],
+    "stateRecognizers": [
+      {
+        "confidence": 0.75,
+        "predicates": [
+          {
+            "field": null,
+            "kind": "title_matches",
+            "patternRef": "provider_title",
+            "selector": null
+          },
+          {
+            "field": null,
+            "kind": "url_path",
+            "patternRef": "discovery_path",
+            "selector": null
+          },
+          {
+            "field": null,
+            "kind": "selector_exists",
+            "patternRef": null,
+            "selector": "[data-testid='project-grid']"
+          }
+        ],
+        "state": "project_discovery"
+      }
+    ],
+    "stepGraph": [
+      {
+        "boundary": "read_only",
+        "command": "WINDOW_OBSERVE_STATE",
+        "expectedState": "project_discovery",
+        "onUnrecognized": "blocked",
+        "stage": "project_discovery"
+      }
+    ],
+    "unknowns": [
+      "project selection",
+      "reward inventory",
+      "shipping",
+      "future collection",
+      "creator fulfillment"
+    ]
+  },
+  "evidence_version": "1.0",
+  "registry": {
+    "current_level": "observed",
+    "maximum_level": "observed",
+    "status": "verified"
+  },
+  "source_fixtures": "packs/kickstarter.com/project.observe.v1/fixtures/recorded.json",
+  "source_observation": "research/adapter-induction/observations/kickstarter.json",
+  "source_pack": "packs/kickstarter.com/project.observe.v1/pack.json",
+  "source_vertex_proposal": "research/adapter-induction/kickstarter-vertex-proposal.json",
+  "static_verification": {
+    "accepted": true,
+    "adapter_digest": "sha256:1f8c062d8bb6917a3590e8093d63640831e2b9667088ccbad908607f4fb2f4f0",
+    "adapter_ref": "kickstarter.com/project.observe.v1/global/web/pack-1.0",
+    "findings": [],
+    "maximum_level": "observed",
+    "report_digest": "sha256:423143dc2b6a96ca1c13196e27ea4a36b656bf80de5daf56e24d5fee4f223bf2",
+    "verified_at": "2026-08-22T05:54:40.419795Z",
+    "verifier_version": "1.0"
+  }
+}

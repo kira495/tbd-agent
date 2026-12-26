@@ -68,6 +68,8 @@ def compile_browser_manifest(
         raise ValueError("at least one allowed origin is required")
     provider = origins[0].removeprefix("https://")
     capability = _versioned_identifier(adapter.key.capability, fallback="capability")
+    profile_purpose = f"{provider}/{capability}"
+    disclosure_purpose = f"{profile_purpose}/disclosure"
     side_effects_enabled = (
         PROMOTION_ORDER[current_level] >= PROMOTION_ORDER[PromotionLevel.BOUNDED_AUTONOMOUS]
         and not adapter.unknowns
@@ -131,11 +133,107 @@ def compile_browser_manifest(
         "channel": adapter.key.channel,
         "promotionLevel": current_level.value,
         "allowedOrigins": list(origins),
+        "purposes": {
+            "profile": profile_purpose,
+            "guestDetails": disclosure_purpose,
+        },
+        "disclosure": {
+            "origin": origins[0],
+            "purpose": disclosure_purpose,
+            "fields": ["subjectHandle"],
+        },
         "entryUrls": list(adapter.entry_urls),
         "requiredConstraints": list(adapter.required_constraints),
         "guards": list(adapter.guards),
         "brokers": list(adapter.brokers),
-        "limits": {"maxSearchPages": max_observation_pages},
+        # XXX is the ISO 4217 no-currency sentinel. An induced pack must replace
+        # it with reviewed currencies before a currency-bound core can dispatch.
+        "limits": {"maxSearchPages": max_observation_pages, "currencies": ["XXX"]},
+        "stateRecognizers": [
+            {
+                "state": recognizer.state,
+                "predicates": [
+                    {
+                        "kind": predicate.kind,
+                        "selector": predicate.selector,
+                        "patternRef": predicate.pattern_ref,
+                        "field": predicate.field,
+                    }
+                    for predicate in recognizer.predicates
+                ] or [{"kind": "text_matches", "pattern": re.escape(signal)} for signal in recognizer.signals],
+                "confidence": recognizer.confidence,
+            }
+            for recognizer in adapter.state_recognizers
+        ],
+        "extraction": [
+            {
+                "state": rule.state,
+                "field": rule.field,
+                "selector": rule.selector,
+                "source": rule.source,
+                "patternRef": rule.pattern_ref,
+                "primitive": rule.primitive,
+                "multiple": rule.multiple,
+                "authoritySource": rule.authority_source,
+            }
+            for rule in adapter.extraction_rules
+        ],
+        "stepGraph": (
+            [
+                {
+                    "stage": step.stage,
+                    "command": step.command,
+                    "expectedState": step.expected_state,
+                    "onUnrecognized": step.on_unrecognized,
+                    "boundary": step.boundary,
+                    **({"successStage": step.success_stage} if step.success_stage else {}),
+                    **({"liveBoundary": step.live_boundary} if step.live_boundary else {}),
+                }
+                for step in adapter.step_specs
+            ]
+            if adapter.step_specs
+            else [
+                {
+                    "stage": state.id,
+                    "command": "WINDOW_OBSERVE_STATE",
+                    "expectedState": state.id,
+                    "onUnrecognized": "blocked",
+                    "boundary": "read_only",
+                }
+                for state in adapter.states
+                if not state.terminal
+            ]
+        ),
+        "actionBindings": [
+            {
+                "actionId": binding.action_id,
+                "state": binding.state,
+                "control": {
+                    "selector": binding.control_selector,
+                    "labelPatternRef": binding.label_pattern_ref,
+                    "elementType": binding.element_type,
+                },
+                "crossChecks": list(binding.cross_checks),
+            }
+            for binding in adapter.action_bindings
+        ],
+        "crossChecks": [
+            {
+                "id": check.id,
+                "kind": check.kind,
+                "state": check.state,
+                "fact": check.fact,
+                "contractField": check.contract_field,
+            }
+            for check in adapter.cross_checks
+        ],
+        "runtimeFragments": {
+            recognizer.state: {
+                "interpreter": "generic",
+                "signals": list(recognizer.signals),
+            }
+            for recognizer in adapter.state_recognizers
+        },
         "actions": actions,
         "proof": {"success": list(adapter.proof_signals)},
         "servicing": list(adapter.servicing),

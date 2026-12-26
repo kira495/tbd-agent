@@ -36,6 +36,21 @@
     {"kind": "proof", "claim": "Proof must distinguish confirmed pledge, campaign outcome, successful collection, reward survey, creator fulfillment, and delivered reward.", "confidence": "inferred", "evidence_index": 2}
   ],
   "unknowns": ["selected project", "creator risk", "reward tier and inventory", "add-ons", "shipping cost and destination", "pledge schedule", "payment and 3-D Secure", "campaign outcome", "collection result", "survey fields", "creator delivery", "refund availability"],
+  "snapshot_envelopes": [
+    {
+      "schemaVersion": "1.0",
+      "kind": "search",
+      "capturedAt": "2026-08-21T21:31:03.511Z",
+      "url": "https://www.kickstarter.com/discover/advanced?sort=magic&agg_fields=state%2Ccategory_id&state%5B%5D=live",
+      "title": "Discover projects — Kickstarter",
+      "heading": "Explore live creative projects",
+      "stateHint": "project_discovery",
+      "payload": {
+        "bodyText": "Discover live projects",
+        "selectors": ["[data-testid='project-grid']"]
+      }
+    }
+  ],
   "evidence": [
     {"stage": "discovery", "method": "live_browser", "source_url": "https://www.kickstarter.com/", "claim": "The live root exposed project discovery, creator, category, location, funding percentage, days remaining, save, and account controls."},
     {"stage": "pledge", "method": "official_documentation", "source_url": "https://help.kickstarter.com/hc/en-us/articles/115005066393-How-do-I-pledge", "claim": "Official help defines account, tiers, add-ons, shipping, risk acknowledgement, confirmation, and deadline collection."},

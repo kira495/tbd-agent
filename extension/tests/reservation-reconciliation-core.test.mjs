@@ -8,10 +8,17 @@ const context = vm.createContext({ console });
 context.self = context;
 context.globalThis = context;
 vm.runInContext(source, context);
-const Core = context.WindowReservationReconciliationCore;
+const Core = context.WindowReservationReconciliationCore.create({
+  action: "reservation.reconcile.v1",
+  boundary: "exact_effect_lookup",
+  method: "reference_lookup",
+  provider: "provider.example",
+  capability: "task.execute.v1",
+  currencies: ["INR"],
+});
 const digest = (character) => `sha256:${character.repeat(64)}`;
 const input = {
-  logicalEffectId: "effect:reservation-1", requestDigest: digest("a"), provider: "booking.com", capability: "hotel.search_and_book.v1",
+  logicalEffectId: "effect:reservation-1", requestDigest: digest("a"), provider: "provider.example", capability: "task.execute.v1",
   accountHandle: "account_12345678-1234-1234-1234-123456789abc", propertyId: "property-1", rateId: "rate-1",
   checkIn: "2026-10-12", checkOut: "2026-10-15", currency: "INR", totalPrice: 150000,
   submittedAt: "2026-08-20T20:00:00.000Z", nonCommitNotBefore: "2026-08-20T20:05:00.000Z",

@@ -8,7 +8,12 @@ const context = vm.createContext({ console });
 context.self = context;
 context.globalThis = context;
 vm.runInContext(source, context);
-const Core = context.WindowReservationServicingCore;
+const Core = context.WindowReservationServicingCore.create({
+  action: "reservation.service.observe.v1",
+  boundary: "exact_reservation_status",
+  lookupMethod: "reference_lookup",
+  currencies: ["INR"],
+});
 const digest = (character) => `sha256:${character.repeat(64)}`;
 const input = {
   logicalEffectId: "effect:reservation-1", reservationProofDigest: digest("a"), termsDigest: digest("b"), providerReference: "BDC-123",

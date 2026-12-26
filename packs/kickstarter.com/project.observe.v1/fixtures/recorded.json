@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "provider": "kickstarter.com",
+  "capability": "project.observe.v1",
+  "contract": {"kind": "project_observation", "provider": "kickstarter.com", "capability": "project.observe.v1", "projectId": "unselected"},
+  "fixtures": [
+    {
+      "name": "public-project-discovery",
+      "expected_state": "project_discovery",
+      "expected_transition": "observe_project_discovery",
+      "matched_predicates": ["project_discovery:title_matches:0", "project_discovery:url_path:1", "project_discovery:selector_exists:2"],
+      "expect_actionable": true,
+      "surface": {
+        "url": "https://www.kickstarter.com/discover/advanced?sort=magic&agg_fields=state%2Ccategory_id&state%5B%5D=live",
+        "title": "Discover projects — Kickstarter",
+        "text": "Discover live projects",
+        "selectors": ["[data-testid='project-grid']"],
+        "values": {"[data-testid='project-grid']": ["Kenner Wars Pulse 9 days left • 435% funded Roam SodaTop™: Make Sparkling Water Anywhere, Anytime Roam 6 days left • 3423% funded Collectorium: Trade. Display. Protect. Matthew and Mark McLachlan 13 days left • 1734% funded Fated By Starlight: Romantasy Trilogy Set January Bell 14 days left • 120% funded 'The Wildered Lands' the second book by Adam Oehlers Adam Oehlers 19 days left • 91% funded Almost funded Harry Bush: His Art and His Life Den Bell 42 days left • 307% funded Magnagothica: Maleghast - STL & physical resin miniatures Taiga Miniatures 17 days left • 1562% funded Revenant - Transform Bison Wares 40 days left • 113% funded KOLCHAK 50TH ANNIVERSARY GRAPHIC NOVEL — EDITOR'S EDITION James Aquilone 19 days left • 15509% funded Tenchi Galaxy Anime Pilot Armiger Entertainment 16 days left • 187% funded The Portal Cinema - San Francisco The Portal Cinema 28 days left • 178% funded Record Jerry Goldsmith's Thriller Volume 3 \"The Cheaters\" Leigh Phillips 21 hours left • 265% funded"]}
+      },
+      "snapshot": {
+        "schemaVersion": "1.0",
+        "kind": "search",
+        "capturedAt": "2026-08-21T21:31:03.511Z",
+        "url": "https://www.kickstarter.com/discover/advanced?sort=magic&agg_fields=state%2Ccategory_id&state%5B%5D=live",
+        "title": "Discover projects — Kickstarter",
+        "heading": "Explore live creative projects",
+        "stateHint": "project_discovery",
+        "payload": {"bodyText": "Discover live projects; recorded project-grid content is stored in the sanitized extraction surface."}
+      },
+      "expected_facts": {"project_summaries": ["Kenner Wars Pulse 9 days left • 435% funded Roam SodaTop™: Make Sparkling Water Anywhere, Anytime Roam 6 days left • 3423% funded Collectorium: Trade. Display. Protect. Matthew and Mark McLachlan 13 days left • 1734% funded Fated By Starlight: Romantasy Trilogy Set January Bell 14 days left • 120% funded 'The Wildered Lands' the second book by Adam Oehlers Adam Oehlers 19 days left • 91% funded Almost funded Harry Bush: His Art and His Life Den Bell 42 days left • 307% funded Magnagothica: Maleghast - STL & physical resin miniatures Taiga Miniatures 17 days left • 1562% funded Revenant - Transform Bison Wares 40 days left • 113% funded KOLCHAK 50TH ANNIVERSARY GRAPHIC NOVEL — EDITOR'S EDITION James Aquilone 19 days left • 15509% funded Tenchi Galaxy Anime Pilot Armiger Entertainment 16 days left • 187% funded The Portal Cinema - San Francisco The Portal Cinema 28 days left • 178% funded Record Jerry Goldsmith's Thriller Volume 3 \"The Cheaters\" Leigh Phillips 21 hours left • 265% funded"]}
+    }
+  ]
+}

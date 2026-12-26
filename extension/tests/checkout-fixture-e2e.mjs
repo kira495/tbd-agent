@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 
 const require = createRequire(import.meta.url);
-const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "playwright";
+const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "../../deploy/booking-api/node_modules/playwright";
 const browserChannel = process.env.WINDOW_BROWSER_CHANNEL;
 const browserExecutable = process.env.WINDOW_BROWSER_EXECUTABLE;
 const { chromium } = require(playwrightPackage);
@@ -66,7 +66,7 @@ const finalReviewHtml = `<!doctype html><html><head><meta charset="utf-8" /><tit
   <p>Free cancellation until October 10, 2026. Cancel after that and a fee of INR 75,000 applies.</p>
   <p>No prepayment needed. Pay at the property.</p>
   <form id="final-reservation"><button type="submit">Complete booking</button></form>
-  <script>window.__finalSubmitCount = 0; document.querySelector('#final-reservation').addEventListener('submit', (event) => { event.preventDefault(); window.__finalSubmitCount += 1; });</script>
+  <script>window.__finalSubmitCount = 0; document.querySelector('#final-reservation').addEventListener('submit', (event) => { event.preventDefault(); window.__finalSubmitCount += 1; document.title = 'Booking.com: Confirmation'; document.body.innerHTML = '<h1>Your booking is confirmed</h1><h2>Window Fixture Hotel</h2><p>October 12 to October 15, 2026</p><p>Total price INR 150,000</p><strong data-testid="confirmation-number">Booking reference: BDC-LIVE-FIXTURE-001</strong>'; });</script>
 </body></html>`;
 
 const driftCheckoutHtml = `<!doctype html><html><head><meta charset="utf-8" /><title>Changed checkout</title></head><body><h1>Provider checkout changed</h1><p>Total will be calculated later.</p><input name="firstname" /><button type="submit">Continue</button></body></html>`;
@@ -78,7 +78,7 @@ try {
       ...process.env,
       PYTHONPATH: "src",
       WINDOW_LOCAL_BROKER_TOKEN: brokerToken,
-      WINDOW_ALLOW_PLACEHOLDER_PROFILE: "1",
+      WINDOW_ALLOW_REAL_PROFILE: "1",
       WINDOW_AGENT_MAILBOX: "agent-mailbox@example.com",
       WINDOW_LOCAL_BROKER_STATE_DIR: join(profilePath, "broker-state"),
     },
@@ -135,7 +135,7 @@ try {
   }), { brokerToken });
   background.on("console", (message) => messages.push(`worker:${message.type()}:${message.text()}`));
   background.on("pageerror", (error) => messages.push(`worker-error:${error.message}`));
-  await product.locator("#execution-mode").selectOption("live");
+  await product.locator("#execution-mode").selectOption("live_extension");
   await product.getByText(/Live bridge .* connected/).waitFor({ state: "visible", timeout: 15000 });
 
   const profilePagePromise = context.waitForEvent("page", { timeout: 15000 });
@@ -151,7 +151,7 @@ try {
 
   await product.getByLabel("Your standing intent").fill("Book me a 4-star hotel in Tokyo near Shinjuku for 2 adults and 1 room, October 12 to 15, 2026, under ₹60,000 per night. Free cancellation, no prepayment, pay at the property, breakfast included, guest rating above 8.5. Choose the best match and complete it.");
   const bookingPagePromise = context.waitForEvent("page", { timeout: 15000 });
-  await product.getByRole("button", { name: "Start live autonomous preparation" }).click();
+  await product.getByRole("button", { name: "Start live extension preparation" }).click();
   const bookingPage = await bookingPagePromise;
   try {
     await product.getByText("Prepared safely", { exact: true }).waitFor({ state: "visible", timeout: 30000 });
@@ -200,23 +200,37 @@ try {
     assert.equal(await bookingPage.getByRole("button", { name: "Next: Final details" }).count(), 1);
     const receipt = await product.locator(".receipt").innerText();
     assert.match(receipt, /(?:Reservation|Provider) reference\s+Not created/i);
-    assert.match(receipt, /Actual charge\s+₹0/i);
+    assert.match(receipt, /Immediate charge\s+₹0/i);
     assert.match(receipt, /guest-details|guest form|not pressed/i);
-    await product.getByLabel(/I authorize this exact one-use synthetic placeholder disclosure/).check();
-    await product.getByRole("button", { name: "Authorize placeholder disclosure and arm" }).click();
+    await product.getByLabel(/I authorize this exact one-use real guest disclosure/).check();
+    await product.getByRole("button", { name: "Authorize real guest disclosure and arm" }).click();
     await product.getByText("Armed · not submitted", { exact: true }).waitFor({ state: "visible", timeout: 30000 });
     assert.equal(await bookingPage.getByRole("button", { name: "Complete booking" }).count(), 1);
     assert.equal(await bookingPage.evaluate(() => window.__finalSubmitCount), 0);
-    const storage = await background.evaluate(async () => chrome.storage.session.get(["windowGuestProfile", "windowJobs"]));
-    const job = storage.windowJobs.find((item) => item.stage === "armed");
+    let storage = await background.evaluate(async () => chrome.storage.session.get(["windowGuestProfile", "windowJobs"]));
+    let job = storage.windowJobs.find((item) => item.stage === "armed");
     assert.equal(job.checkoutEffect.phase, "succeeded");
     assert.equal(job.checkoutEffect.dispatchAttempts, 1);
     assert.equal(storage.windowGuestProfile.usesRemaining, 1);
-    assert.equal(job.disclosureReceipt.placeholder, true);
+    assert.equal(job.disclosureReceipt.placeholder, false);
+    assert.equal(job.disclosureFinalSubmissionAllowed, true);
     assert.equal("fields" in job.disclosureReceipt, false);
     assert.equal(job.disclosureReceipt.items.length, 5);
     assert.match(job.disclosureReceipt.items.find((item) => item.field_name === "email").source, /email_alias:plus/);
-    output = { status: "armed", exactConfirmationConsumed: true, potentialHoldWasFixtureOnly: true, placeholderProfileDisclosed: true, purposeBoundItems: 5, emailAliasScheme: "plus", finalControlRecognized: true, finalControlPressed: false, reservationSubmitted: false, chargedAmount: 0, dispatchAttempts: 1, interceptedProviderRequests, realProviderRequests: 0 };
+    await product.getByRole("button", { name: "Review final reservation terms" }).click();
+    const finalConsent = product.getByLabel(/I authorize one exact final reservation submission/);
+    await finalConsent.waitFor({ state: "visible", timeout: 10000 });
+    await finalConsent.check();
+    await product.getByRole("button", { name: "Confirm and book once" }).click();
+    await product.getByText("Booked · verified", { exact: true }).waitFor({ state: "visible", timeout: 30000 });
+    assert.equal(await bookingPage.evaluate(() => window.__finalSubmitCount), 1);
+    storage = await background.evaluate(async () => chrome.storage.session.get(["windowGuestProfile", "windowJobs"]));
+    job = storage.windowJobs.find((item) => item.stage === "succeeded");
+    assert.equal(job.reservationEffect.phase, "succeeded");
+    assert.equal(job.reservationEffect.dispatchAttempts, 1);
+    assert.equal(job.reservationEffect.providerReference, "BDC-LIVE-FIXTURE-001");
+    assert.equal(storage.windowGuestProfile, undefined);
+    output = { status: "succeeded", exactCheckoutConfirmationConsumed: true, exactFinalConfirmationConsumed: true, potentialHoldWasFixtureOnly: true, realProfileDisclosed: true, purposeBoundItems: 5, emailAliasScheme: "plus", finalControlRecognized: true, finalControlPressed: true, reservationSubmitted: true, providerReference: job.reservationEffect.providerReference, chargedAmount: 0, committedAmount: 150000, checkoutDispatchAttempts: 1, finalDispatchAttempts: 1, interceptedProviderRequests, realProviderRequests: 0 };
   }
   assert.doesNotMatch(await product.locator("body").innerText(), /ada@example\.com|9876543210/);
   assert.ok(interceptedProviderRequests >= 3, "Search, property, and checkout must all be served by the intercepted provider fixture.");

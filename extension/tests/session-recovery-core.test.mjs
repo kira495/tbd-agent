@@ -3,12 +3,17 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
-const source = await readFile(new URL("../lib/session-recovery-core.js", import.meta.url), "utf8");
+const [lifecycleSource, source] = await Promise.all([
+  readFile(new URL("../lib/run-lifecycle-core.js", import.meta.url), "utf8"),
+  readFile(new URL("../lib/session-recovery-core.js", import.meta.url), "utf8"),
+]);
 const context = vm.createContext({ console });
 context.self = context;
 context.globalThis = context;
+vm.runInContext(lifecycleSource, context);
 vm.runInContext(source, context);
 const Core = context.WindowSessionRecoveryCore;
+const Lifecycle = context.WindowRunLifecycleCore;
 const now = Date.parse("2026-08-20T20:00:00.000Z");
 
 function job(overrides = {}) {
@@ -16,6 +21,30 @@ function job(overrides = {}) {
     runId: "live-1", uiTabId: 7, stage: "search", startedAt: "2026-08-20T19:55:00.000Z", events: [], candidates: [],
     contract: { id: "intent-1", provider: "provider.example", capability: "task.execute.v1" },
     ...overrides,
+  };
+}
+
+function receiptShape(persisted, { status, selected, explanation }) {
+  const effect = persisted.reservationEffect || persisted.checkoutEffect;
+  return {
+    runId: persisted.runId,
+    intentId: persisted.contract.id,
+    status,
+    provider: persisted.contract.provider,
+    mode: "live",
+    selected,
+    chargedAmount: 0,
+    providerReference: persisted.reservationEffect?.providerReference || null,
+    grantDigest: persisted.reservationGrantDigest || persisted.checkoutGrantDigest || persisted.grantDigest || null,
+    liveBoundary: Lifecycle.liveBoundary(persisted.stage),
+    logicalEffectId: effect?.logicalEffectId || null,
+    effectStatus: effect?.phase || null,
+    dispatchAttempts: effect?.dispatchAttempts || 0,
+    outcomeEvidence: persisted.reservationOutcomeEvidence || persisted.outcomeEvidence || null,
+    finalSubmissionAllowed: persisted.disclosureReceipt?.placeholder === false && persisted.disclosureFinalSubmissionAllowed === true,
+    committedAmount: persisted.stage === "succeeded" ? persisted.selectedRate?.totalPrice || 0 : 0,
+    proof: Array.from(persisted.proof || []),
+    explanation,
   };
 }
 
@@ -44,7 +73,7 @@ test("hydrates provider-neutral state and acknowledges a terminal run exactly", 
     checkoutEffect: { logicalEffectId: "effect:live-1", phase: "unknown", dispatchAttempts: 1 },
     outcomeEvidence: { providerPath: "https://secure.booking.com/book.html", reasons: ["guest-details page title is not recognized"] },
   });
-  const recovered = Core.snapshot(terminal);
+  const recovered = Core.snapshot(terminal, receiptShape);
   assert.equal(recovered.activeRunState, "complete");
   assert.equal(recovered.activeRun.receipt.status, "unknown_live");
   assert.equal(recovered.activeRun.receipt.dispatchAttempts, 1);
@@ -63,7 +92,7 @@ test("recovers the final-control-recognized armed state without granting submiss
     proof: ["Final reservation control recognized but not pressed"],
     disclosureReceipt: { placeholder: true, receipt_digest: "sha256:fixture" },
   });
-  const recovered = Core.snapshot(armed);
+  const recovered = Core.snapshot(armed, receiptShape);
   assert.equal(recovered.activeRunState, "complete");
   assert.equal(recovered.activeRun.receipt.liveBoundary, "armed");
   assert.equal(recovered.activeRun.receipt.status, "prepared_live");

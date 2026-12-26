@@ -4,11 +4,14 @@ import test from "node:test";
 import vm from "node:vm";
 
 const source = await readFile(new URL("../lib/profile-core.js", import.meta.url), "utf8");
-const context = vm.createContext({ console });
+const context = vm.createContext({ console, URL });
 context.self = context;
 context.globalThis = context;
 vm.runInContext(source, context);
-const Core = context.WindowProfileCore;
+const Core = context.WindowProfileCore.create({
+  purpose: "provider.example/task.execute.v1",
+  allowedOrigin: "https://provider.example",
+});
 
 test("creates a one-use purpose- and origin-bound session profile", () => {
   const now = Date.parse("2026-08-21T12:00:00Z");
@@ -19,8 +22,8 @@ test("creates a one-use purpose- and origin-bound session profile", () => {
     phone: "+91 98765 43210",
     countryCode: "in",
   }, now, "12345678-1234-1234-1234-123456789abc");
-  assert.equal(record.purpose, "booking.com/hotel.search_and_book.v1");
-  assert.equal(record.allowedOrigin, "https://www.booking.com");
+  assert.equal(record.purpose, "provider.example/task.execute.v1");
+  assert.equal(record.allowedOrigin, "https://provider.example");
   assert.equal(record.usesRemaining, 1);
   assert.equal(record.profile.email, "ada@example.com");
   assert.equal(record.profile.phone, "+919876543210");

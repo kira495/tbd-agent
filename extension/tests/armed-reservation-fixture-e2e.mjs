@@ -6,9 +6,11 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
+import { checkoutSnapshot } from "./helpers/snapshot-fixtures.mjs";
+import { loadBookingLodgingCore } from "./helpers/lodging-core.mjs";
 
 const require = createRequire(import.meta.url);
-const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "playwright";
+const playwrightPackage = process.env.WINDOW_PLAYWRIGHT_PACKAGE || "../../deploy/booking-api/node_modules/playwright";
 const { chromium } = require(playwrightPackage);
 const browserChannel = process.env.WINDOW_BROWSER_CHANNEL;
 const browserExecutable = process.env.WINDOW_BROWSER_EXECUTABLE;
@@ -21,10 +23,10 @@ let browser;
 const context = vm.createContext({ console, structuredClone, URL });
 context.self = context;
 context.globalThis = context;
-for (const file of ["booking-core.js", "effect-core.js"]) {
+for (const file of ["effect-core.js"]) {
   vm.runInContext(await readFile(new URL(`../lib/${file}`, import.meta.url), "utf8"), context, { filename: file });
 }
-const BookingCore = context.WindowBookingCore;
+const BookingCore = await loadBookingLodgingCore(context);
 const EffectCore = context.WindowEffectCore;
 const sha = (character) => `sha256:${character.repeat(64)}`;
 
@@ -66,8 +68,8 @@ function snapshot(page, stateHint = null) {
     page.title(),
     page.locator("h1").first().innerText(),
     page.locator("body").innerText(),
-  ]).then(async ([title, heading, bodyText]) => ({
-    url: page.url(), title, heading, bodyText, stateHint,
+  ]).then(async ([title, heading, bodyText]) => checkoutSnapshot({
+    bodyText,
     fields: {
       givenName: await page.locator('[name="firstname"]').count() === 1,
       familyName: await page.locator('[name="lastname"]').count() === 1,
@@ -77,7 +79,7 @@ function snapshot(page, stateHint = null) {
     },
     continuationControlLabel: await page.getByRole("button", { name: "Next: Final details" }).innerText().catch(() => ""),
     finalControlLabel: await page.getByRole("button", { name: "Complete booking" }).innerText().catch(() => ""),
-  }));
+  }, { url: page.url(), title, heading, stateHint }));
 }
 
 try {

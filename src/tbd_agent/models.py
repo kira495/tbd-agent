@@ -120,6 +120,7 @@ class SiteObservation:
     facts: tuple[ObservationFact, ...] = ()
     unknowns: tuple[str, ...] = ()
     evidence: tuple[EvidenceRef, ...] = ()
+    snapshot_envelopes: tuple[Mapping[str, Any], ...] = ()
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "SiteObservation":
@@ -159,6 +160,9 @@ class SiteObservation:
             facts=facts,
             unknowns=tuple(str(x) for x in data.get("unknowns", ())),
             evidence=evidence,
+            snapshot_envelopes=tuple(
+                dict(item) for item in data.get("snapshot_envelopes", ()) if isinstance(item, Mapping)
+            ),
         )
 
     @property
@@ -209,6 +213,57 @@ class StateRecognizer:
     state: str
     signals: tuple[str, ...]
     confidence: float
+    predicates: tuple["DomPredicate", ...] = ()
+
+
+@dataclass(frozen=True)
+class DomPredicate:
+    kind: str
+    selector: str | None = None
+    pattern_ref: str | None = None
+    field: str | None = None
+
+
+@dataclass(frozen=True)
+class ExtractionRule:
+    state: str
+    field: str
+    selector: str
+    source: str
+    pattern_ref: str | None = None
+    primitive: str | None = None
+    multiple: bool = False
+    authority_source: str = "deterministic"
+
+
+@dataclass(frozen=True)
+class StepSpec:
+    stage: str
+    command: str
+    expected_state: str
+    on_unrecognized: str
+    boundary: str
+    success_stage: str | None = None
+    live_boundary: str | None = None
+
+
+@dataclass(frozen=True)
+class ActionBinding:
+    action_id: str
+    state: str
+    control_selector: str
+    label_pattern_ref: str
+    element_type: str
+    cross_checks: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class CrossCheck:
+    id: str
+    kind: str
+    state: str
+    fact: str
+    contract_field: str
 
 
 @dataclass(frozen=True)
@@ -273,6 +328,10 @@ class AdapterDraft:
     requested_maximum_level: PromotionLevel
     unknowns: tuple[str, ...]
     evidence: tuple[EvidenceRef, ...]
+    extraction_rules: tuple[ExtractionRule, ...] = ()
+    step_specs: tuple[StepSpec, ...] = ()
+    action_bindings: tuple[ActionBinding, ...] = ()
+    cross_checks: tuple[CrossCheck, ...] = ()
 
     @property
     def adapter_digest(self) -> str:
@@ -357,7 +416,12 @@ def adapter_from_dict(data: Mapping[str, Any]) -> AdapterDraft:
         initial_state=str(data["initial_state"]),
         states=tuple(StateSpec(**item) for item in data["states"]),
         state_recognizers=tuple(
-            StateRecognizer(state=item["state"], signals=tuple(item["signals"]), confidence=float(item["confidence"]))
+            StateRecognizer(
+                state=item["state"],
+                signals=tuple(item["signals"]),
+                confidence=float(item["confidence"]),
+                predicates=tuple(DomPredicate(**predicate) for predicate in item.get("predicates", ())),
+            )
             for item in data.get("state_recognizers", ())
         ),
         transitions=tuple(transition_from_dict(item) for item in data["transitions"]),
@@ -368,4 +432,18 @@ def adapter_from_dict(data: Mapping[str, Any]) -> AdapterDraft:
         requested_maximum_level=PromotionLevel(data["requested_maximum_level"]),
         unknowns=tuple(data.get("unknowns", ())),
         evidence=tuple(EvidenceRef(**item) for item in data.get("evidence", ())),
+        extraction_rules=tuple(ExtractionRule(**item) for item in data.get("extraction_rules", ())),
+        step_specs=tuple(StepSpec(**item) for item in data.get("step_specs", ())),
+        action_bindings=tuple(
+            ActionBinding(
+                action_id=item["action_id"],
+                state=item["state"],
+                control_selector=item["control_selector"],
+                label_pattern_ref=item["label_pattern_ref"],
+                element_type=item["element_type"],
+                cross_checks=tuple(item.get("cross_checks", ())),
+            )
+            for item in data.get("action_bindings", ())
+        ),
+        cross_checks=tuple(CrossCheck(**item) for item in data.get("cross_checks", ())),
     )

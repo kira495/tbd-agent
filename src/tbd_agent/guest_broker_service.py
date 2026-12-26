@@ -32,12 +32,16 @@ class GuestBrokerApplication:
         broker: GuestDisclosureBroker,
         subject_id: str,
         access_token: str,
+        allow_placeholder: bool = False,
+        allow_real: bool = False,
     ) -> None:
         if not access_token:
             raise ValueError("a local broker access token is required")
         self.broker = broker
         self.subject_id = subject_id
         self.access_token = access_token
+        self.allow_placeholder = allow_placeholder
+        self.allow_real = allow_real
 
     def __call__(self, environ: Mapping[str, object], start_response: StartResponse) -> Iterable[bytes]:
         path = str(environ.get("PATH_INFO") or "")
@@ -53,8 +57,28 @@ class GuestBrokerApplication:
             if length < 2 or length > 50_000:
                 raise ValueError("invalid body size")
             payload = json.loads(environ["wsgi.input"].read(length))  # type: ignore[union-attr]
-            if payload.get("placeholder") is not True:
-                raise PermissionError("tonight's unattended service releases placeholder claims only")
+            placeholder = payload.get("placeholder") is True
+            if placeholder and not self.allow_placeholder:
+                raise PermissionError("placeholder disclosure is disabled")
+            if not placeholder and not self.allow_real:
+                raise PermissionError("real-profile disclosure is disabled")
+            if not placeholder:
+                profile = payload.get("profile")
+                if not isinstance(profile, dict):
+                    raise PermissionError("real disclosure requires an attended profile swap")
+                profile_handle = str(payload.get("profileHandle") or "")
+                if not profile_handle.startswith("profile_"):
+                    raise PermissionError("real disclosure requires the bound session profile handle")
+                self.broker.seed_real_profile(
+                    subject_id=self.subject_id,
+                    values={
+                        "identity.given_name": str(profile.get("givenName") or ""),
+                        "identity.family_name": str(profile.get("familyName") or ""),
+                        "contact.phone": str(profile.get("phone") or ""),
+                        "residence.country_code": str(profile.get("countryCode") or ""),
+                    },
+                    explicit_swap_id=f"{profile_handle}:{payload['runId']}",
+                )
             package = self.broker.prepare(
                 subject_id=self.subject_id,
                 run_id=str(payload["runId"]),
@@ -91,8 +115,10 @@ def application_from_env(env: Mapping[str, str] | None = None) -> GuestBrokerApp
     token = values.get("WINDOW_LOCAL_BROKER_TOKEN", "").strip()
     if not token:
         raise RuntimeError("WINDOW_LOCAL_BROKER_TOKEN is required; the broker will not start without it")
-    if values.get("WINDOW_ALLOW_PLACEHOLDER_PROFILE") != "1":
-        raise RuntimeError("WINDOW_ALLOW_PLACEHOLDER_PROFILE=1 is required for the unattended placeholder path")
+    allow_placeholder = values.get("WINDOW_ALLOW_PLACEHOLDER_PROFILE") == "1"
+    allow_real = values.get("WINDOW_ALLOW_REAL_PROFILE") == "1"
+    if not allow_placeholder and not allow_real:
+        raise RuntimeError("set WINDOW_ALLOW_REAL_PROFILE=1 or WINDOW_ALLOW_PLACEHOLDER_PROFILE=1")
     state = Path(values.get("WINDOW_LOCAL_BROKER_STATE_DIR", "/tmp/window-guest-broker"))
     state.mkdir(parents=True, exist_ok=True)
     backend = MemorySecretBackend()
@@ -113,8 +139,15 @@ def application_from_env(env: Mapping[str, str] | None = None) -> GuestBrokerApp
         state / "disclosures.db", profiles=profiles, aliases=aliases
     )
     subject_id = values.get("WINDOW_SUBJECT_ID", "local-placeholder-principal")
-    broker.seed_placeholder_profile(subject_id=subject_id)
-    return GuestBrokerApplication(broker=broker, subject_id=subject_id, access_token=token)
+    if allow_placeholder:
+        broker.seed_placeholder_profile(subject_id=subject_id)
+    return GuestBrokerApplication(
+        broker=broker,
+        subject_id=subject_id,
+        access_token=token,
+        allow_placeholder=allow_placeholder,
+        allow_real=allow_real,
+    )
 
 
 def main() -> None:

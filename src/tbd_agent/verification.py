@@ -23,6 +23,10 @@ from .models import (
 )
 
 
+def _versioned_action_id(value: str) -> str:
+    return value if value.rsplit(".", 1)[-1].startswith("v") and value.rsplit(".", 1)[-1][1:].isdigit() else f"{value}.v1"
+
+
 class Severity(StrEnum):
     ERROR = "error"
     WARNING = "warning"
@@ -141,10 +145,45 @@ class AdapterVerifier:
             for state in sorted(state_set - reachable):
                 add("UNREACHABLE_STATE", Severity.ERROR, f"state is unreachable: {state}", "states")
 
-        recognized = {item.state for item in adapter.state_recognizers if item.signals and item.confidence >= 0.5}
+        recognized = {item.state for item in adapter.state_recognizers if (item.signals or item.predicates) and item.confidence >= 0.5}
         consequential_sources = {item.from_state for item in adapter.transitions if item.side_effect}
         for state in sorted(consequential_sources - recognized):
             add("UNRECOGNIZED_SOURCE_STATE", Severity.ERROR, f"consequential source state lacks a reliable recognizer: {state}", "state_recognizers")
+
+        pack_surface_declared = bool(adapter.step_specs or adapter.extraction_rules or adapter.action_bindings or adapter.cross_checks)
+        if pack_surface_declared:
+            predicate_states = {item.state for item in adapter.state_recognizers if item.predicates}
+            for index, recognizer in enumerate(adapter.state_recognizers):
+                if not recognizer.predicates:
+                    add("MISSING_DOM_PREDICATES", Severity.ERROR, f"recognized state has no deterministic DOM predicates: {recognizer.state}", f"state_recognizers[{index}].predicates")
+
+            step_stages = [step.stage for step in adapter.step_specs]
+            if len(step_stages) != len(set(step_stages)):
+                add("DUPLICATE_STEP_STAGE", Severity.ERROR, "step graph stages must be unique", "step_specs")
+            for index, step in enumerate(adapter.step_specs):
+                if step.expected_state not in predicate_states:
+                    add("UNRECOGNIZED_STEP_STATE", Severity.ERROR, f"step targets a state without DOM predicates: {step.expected_state}", f"step_specs[{index}].expected_state")
+
+            checks = {check.id: check for check in adapter.cross_checks}
+            bindings = {binding.action_id: binding for binding in adapter.action_bindings}
+            for index, transition in enumerate(adapter.transitions):
+                if not transition.side_effect or transition.actor is not Actor.AGENT:
+                    continue
+                action_ids = {transition.id, _versioned_action_id(transition.id)}
+                binding = next((bindings[action_id] for action_id in action_ids if action_id in bindings), None)
+                if binding is None:
+                    add("MISSING_ACTION_BINDING", Severity.ERROR, f"side-effect transition has no action binding: {transition.id}", f"transitions[{index}]")
+                    continue
+                bound_checks = [checks[check_id] for check_id in binding.cross_checks if check_id in checks]
+                if not any(check.kind == "money" for check in bound_checks) or not any(check.kind == "identity" for check in bound_checks):
+                    add("MISSING_CONSEQUENTIAL_CROSS_CHECK", Severity.ERROR, "consequential binding requires money and identity cross-checks", f"action_bindings[{binding.action_id}]")
+                if any(check_id not in checks for check_id in binding.cross_checks):
+                    add("UNKNOWN_CROSS_CHECK", Severity.ERROR, "action binding references an unknown cross-check", f"action_bindings[{binding.action_id}]")
+
+            authority_facts = {check.fact for check in adapter.cross_checks}
+            for index, rule in enumerate(adapter.extraction_rules):
+                if rule.authority_source == "llm_fallback" and rule.field in authority_facts:
+                    add("LLM_GRANT_MATERIAL", Severity.ERROR, "grant material cannot source from llm_fallback", f"extraction_rules[{index}]")
 
         if adapter.transitions and not adapter.proof_signals:
             add("NO_PROOF_SIGNALS", Severity.ERROR, "adapter declares transitions without any provider proof signal", "proof_signals")
@@ -332,6 +371,15 @@ class AdapterRegistry:
                     evidence_json TEXT NOT NULL,
                     occurred_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS adapter_pauses (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    adapter_ref TEXT NOT NULL REFERENCES adapters(adapter_ref),
+                    adapter_digest TEXT NOT NULL,
+                    failing_snapshot_digest TEXT,
+                    evidence_json TEXT NOT NULL,
+                    paused_at TEXT NOT NULL,
+                    cleared_at TEXT
+                );
                 """
             )
 
@@ -431,15 +479,114 @@ class AdapterRegistry:
             raise PermissionError(f"adapter is {current.value}; {minimum.value} is required")
         return adapter_from_dict(record["adapter"])
 
-    def pause(self, adapter_ref: str, *, prohibited: bool = False) -> None:
+    def pause(
+        self,
+        adapter_ref: str,
+        *,
+        prohibited: bool = False,
+        failing_snapshot_digest: str | None = None,
+        evidence: Mapping[str, Any] | None = None,
+    ) -> None:
+        if failing_snapshot_digest is not None and not (
+            failing_snapshot_digest.startswith("sha256:") and len(failing_snapshot_digest) == 71
+        ):
+            raise ValueError("failing snapshot digest must be a SHA-256 digest")
         status = "prohibited" if prohibited else "paused"
         with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            row = connection.execute(
+                "SELECT adapter_digest FROM adapters WHERE adapter_ref = ?", (adapter_ref,)
+            ).fetchone()
+            if row is None:
+                raise KeyError(adapter_ref)
             changed = connection.execute(
                 "UPDATE adapters SET status = ?, updated_at = ? WHERE adapter_ref = ?",
                 (status, isoformat(), adapter_ref),
             ).rowcount
-        if not changed:
-            raise KeyError(adapter_ref)
+            if not changed:
+                raise KeyError(adapter_ref)
+            if not prohibited:
+                connection.execute(
+                    """
+                    INSERT INTO adapter_pauses(
+                        adapter_ref, adapter_digest, failing_snapshot_digest,
+                        evidence_json, paused_at, cleared_at
+                    ) VALUES (?, ?, ?, ?, ?, NULL)
+                    """,
+                    (
+                        adapter_ref,
+                        row["adapter_digest"],
+                        failing_snapshot_digest,
+                        canonical_json(evidence or {}),
+                        isoformat(),
+                    ),
+                )
+
+    def repromote(
+        self,
+        adapter_ref: str,
+        replay: ReplayReport,
+        *,
+        failing_snapshot_digest: str,
+        evidence: Mapping[str, bool],
+    ) -> None:
+        """Restore a paused adapter only from replay bound to its exact failure."""
+
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            row = connection.execute("SELECT * FROM adapters WHERE adapter_ref = ?", (adapter_ref,)).fetchone()
+            if row is None:
+                raise KeyError(adapter_ref)
+            if row["status"] != "paused":
+                raise PermissionError(f"adapter is not paused: {row['status']}")
+            pause = connection.execute(
+                """
+                SELECT * FROM adapter_pauses
+                WHERE adapter_ref = ? AND cleared_at IS NULL
+                ORDER BY id DESC LIMIT 1
+                """,
+                (adapter_ref,),
+            ).fetchone()
+            if pause is None or not pause["failing_snapshot_digest"]:
+                raise PermissionError("the pause is not bound to a failing snapshot")
+            if pause["adapter_digest"] != row["adapter_digest"]:
+                raise PermissionError("the paused adapter digest changed")
+            if failing_snapshot_digest != pause["failing_snapshot_digest"]:
+                raise PermissionError("the replay does not target the paused failing snapshot")
+            if replay.adapter_ref != adapter_ref or replay.adapter_digest != row["adapter_digest"]:
+                raise PermissionError("the replay report is not bound to the paused adapter")
+            if not replay.results or not replay.passed:
+                raise PermissionError("the replay report did not pass")
+            if not any(result.snapshot_digest == failing_snapshot_digest for result in replay.results):
+                raise PermissionError("the replay report does not include the paused failing snapshot")
+            current = PromotionLevel(row["current_level"])
+            required = {
+                test
+                for level in _levels_through(current)
+                for test in PROMOTION_TESTS[level]
+            }
+            missing = sorted(test for test in required if evidence.get(test) is not True)
+            if missing:
+                raise PermissionError(f"re-promotion evidence missing or failed: {missing}")
+            now = isoformat()
+            bound_evidence = {
+                **dict(evidence),
+                "adapter_digest": row["adapter_digest"],
+                "failing_snapshot_digest": failing_snapshot_digest,
+                "replay_report_digest": replay.report_digest,
+            }
+            connection.execute(
+                "UPDATE adapters SET status = 'promoted', updated_at = ? WHERE adapter_ref = ?",
+                (now, adapter_ref),
+            )
+            connection.execute(
+                "UPDATE adapter_pauses SET cleared_at = ? WHERE id = ?",
+                (now, pause["id"]),
+            )
+            connection.execute(
+                "INSERT INTO promotion_events(adapter_ref, from_level, to_level, evidence_json, occurred_at) VALUES (?, ?, ?, ?, ?)",
+                (adapter_ref, current.value, current.value, canonical_json(bound_evidence), now),
+            )
 
 
 @dataclass(frozen=True)
@@ -453,6 +600,7 @@ class ReplayFixture:
     expected_transition: str | None
     expect_actionable: bool
     resolved_parameters: Mapping[str, Any] | None = None
+    snapshot_digest: str | None = None
 
 
 @dataclass(frozen=True)
@@ -463,6 +611,7 @@ class ReplayResult:
     transition_id: str | None
     effect_type: str | None
     blocked_reason: str | None
+    snapshot_digest: str | None = None
 
 
 @dataclass(frozen=True)
@@ -540,6 +689,7 @@ class AdapterReplayVerifier:
             transition_id=transition.id,
             effect_type=effect_type,
             blocked_reason=blocked_reason,
+            snapshot_digest=fixture.snapshot_digest,
         )
 
     @staticmethod
@@ -550,4 +700,4 @@ class AdapterReplayVerifier:
         recognized_state: str | None = None,
     ) -> ReplayResult:
         passed = not fixture.expect_actionable and fixture.expected_state in {None, recognized_state}
-        return ReplayResult(fixture.name, passed, recognized_state, None, None, reason)
+        return ReplayResult(fixture.name, passed, recognized_state, None, None, reason, fixture.snapshot_digest)

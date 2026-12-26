@@ -475,6 +475,7 @@ class FirestoreEmailIdentityBroker:
         self,
         *,
         project_id: str,
+        database_id: str | None = None,
         mailbox: str | None = None,
         emulator_host: str | None = None,
         access_token: str | None = None,
@@ -491,6 +492,7 @@ class FirestoreEmailIdentityBroker:
                 PLACEHOLDER_MAILBOX,
             )
         self.project_id = project_id
+        self.database_id = (database_id or os.getenv("WINDOW_FIRESTORE_DATABASE", "(default)")).strip() or "(default)"
         self.emulator_host = (emulator_host or os.getenv("FIRESTORE_EMULATOR_HOST", "")).strip()
         self.access_token = access_token
         self.timeout_seconds = timeout_seconds
@@ -502,7 +504,8 @@ class FirestoreEmailIdentityBroker:
     @property
     def _documents(self) -> str:
         project = urllib.parse.quote(self.project_id, safe="")
-        return f"/v1/projects/{project}/databases/(default)/documents"
+        database = urllib.parse.quote(self.database_id, safe="")
+        return f"/v1/projects/{project}/databases/{database}/documents"
 
     def _headers(self) -> dict[str, str]:
         headers = {"Content-Type": "application/json"}
@@ -664,6 +667,7 @@ class FirestoreEvidenceStore:
         self,
         *,
         project_id: str,
+        database_id: str | None = None,
         emulator_host: str | None = None,
         access_token: str | None = None,
         timeout_seconds: int = 10,
@@ -671,6 +675,7 @@ class FirestoreEvidenceStore:
         if not project_id:
             raise ValueError("project_id is required")
         self.project_id = project_id
+        self.database_id = (database_id or os.getenv("WINDOW_FIRESTORE_DATABASE", "(default)")).strip() or "(default)"
         self.emulator_host = (emulator_host or os.getenv("FIRESTORE_EMULATOR_HOST", "")).strip()
         self.access_token = access_token
         self.timeout_seconds = timeout_seconds
@@ -683,7 +688,7 @@ class FirestoreEvidenceStore:
         )
         document_id = urllib.parse.quote(evidence.run_id, safe="")
         url = (
-            f"{base}/v1/projects/{urllib.parse.quote(self.project_id, safe='')}/databases/(default)"
+            f"{base}/v1/projects/{urllib.parse.quote(self.project_id, safe='')}/databases/{urllib.parse.quote(self.database_id, safe='')}"
             f"/documents/runEvidence?documentId={document_id}"
         )
         fields = {key: _firestore_value(value) for key, value in asdict(evidence).items()}
@@ -705,7 +710,7 @@ class FirestoreEvidenceStore:
         except urllib.error.HTTPError as exc:
             if exc.code == 409:
                 document_url = (
-                    f"{base}/v1/projects/{urllib.parse.quote(self.project_id, safe='')}/databases/(default)"
+                    f"{base}/v1/projects/{urllib.parse.quote(self.project_id, safe='')}/databases/{urllib.parse.quote(self.database_id, safe='')}"
                     f"/documents/runEvidence/{document_id}"
                 )
                 try:

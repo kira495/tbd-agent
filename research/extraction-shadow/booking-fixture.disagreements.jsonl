@@ -1,0 +1,1 @@
+{"recordedAt":"2026-08-22T12:00:00.000Z","runId":"fixture-booking-shadow-001","vertical":"lodging","state":"property_rates","model":"gemini-2.5-flash-lite","disagreements":[{"field":"totalPrice","deterministic":150000,"shadow":151000}],"authority":"advisory_only","runOutcomeChanged":false}

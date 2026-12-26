@@ -16,3 +16,17 @@ research/intent-atlas/raw/
 outputs/
 test-results/
 
+# Local OAuth material must never enter source control.
+/refreshtoken
+
+# Dependencies and build output
+node_modules/
+*.egg-info/
+.venv/
+dist/
+.wrangler/
+.vinext/
+.next/
+
+# Local hosting metadata
+.openai/

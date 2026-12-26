@@ -8,7 +8,11 @@ const context = vm.createContext({ console });
 context.self = context;
 context.globalThis = context;
 vm.runInContext(source, context);
-const Core = context.WindowReservationCore;
+const Core = context.WindowReservationCore.create({
+  action: "reservation.submit.v1",
+  boundary: "single_final_submit",
+  currencies: ["INR"],
+});
 const digest = (character) => `sha256:${character.repeat(64)}`;
 const input = {
   logicalEffectId: "effect:reservation-1", intentDigest: digest("a"), checkoutProofDigest: digest("b"), profileDisclosureDigest: digest("c"), termsDigest: digest("d"),
@@ -19,7 +23,7 @@ const input = {
 
 test("binds final reservation authority to checkout proof, disclosure, terms, liability, and reconciliation", () => {
   const challenge = Core.createChallenge(input, digest("e"), "nonce-1", 0);
-  assert.equal(challenge.action, "hotel.reservation.submit.v1");
+  assert.equal(challenge.action, "reservation.submit.v1");
   assert.equal(challenge.boundary, "single_final_submit");
   assert.equal(challenge.summary.totalPrice, 165005);
   assert.equal(challenge.summary.cancellationLiability, 82503);

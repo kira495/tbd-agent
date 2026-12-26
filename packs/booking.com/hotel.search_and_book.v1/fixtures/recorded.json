@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.0",
+  "provider": "booking.com",
+  "capability": "hotel.search_and_book.v1",
+  "contract": {
+    "provider": "booking.com",
+    "capability": "hotel.search_and_book.v1",
+    "ready": true,
+    "validationErrors": [],
+    "destination": "Tokyo",
+    "area": "Shinjuku",
+    "checkIn": "2026-10-12",
+    "checkOut": "2026-10-15",
+    "nights": 3,
+    "adults": 2,
+    "rooms": 1,
+    "currency": "INR",
+    "maxNightly": 60000,
+    "maxTotal": 180000,
+    "minStars": 4,
+    "minRating": 8.5,
+    "requireBreakfast": true,
+    "requireFreeCancellation": true,
+    "requirePayAtProperty": true,
+    "authority": "complete_best_match"
+  },
+  "selected": {
+    "id": "property-1",
+    "name": "Window Fixture Hotel"
+  },
+  "rate": {
+    "rateId": "rate-1",
+    "roomName": "Deluxe King Room",
+    "totalPrice": 150000
+  },
+  "fixtures": [
+    {
+      "name": "search-card",
+      "expected_state": "search_results",
+      "matched_predicates": [
+        "search_results:selector_exists:0",
+        "search_results:url_path:1"
+      ],
+      "surface": {
+        "url": "https://www.booking.com/searchresults.html",
+        "title": "Tokyo properties",
+        "text": "Breakfast included Free cancellation No prepayment Shinjuku 9.1 1,200 reviews",
+        "selectors": ["[data-testid='property-card']"],
+        "values": {}
+      },
+      "snapshot": {
+        "schemaVersion": "1.0",
+        "kind": "search",
+        "capturedAt": "2026-08-22T00:00:00.000Z",
+        "url": "https://www.booking.com/searchresults.html",
+        "title": "Tokyo properties",
+        "heading": "Fixture heading",
+        "stateHint": "search_results",
+        "payload": {
+          "text": "Breakfast included Free cancellation No prepayment Shinjuku 9.1 1,200 reviews",
+          "title": "Window Fixture Hotel",
+          "href": "https://www.booking.com/hotel/jp/window-fixture.html",
+          "starLabel": "4 out of 5",
+          "reviewText": "9.1 1,200 reviews",
+          "address": "Shinjuku, Tokyo",
+          "priceText": "Current price Rs. 145,000",
+          "taxText": "+ Rs. 5,000 taxes and fees",
+          "roomText": "Deluxe King Room"
+        }
+      },
+      "expected_facts": {
+        "id": "hotel-jp-window-fixture-html",
+        "name": "Window Fixture Hotel",
+        "area": "Shinjuku, Tokyo",
+        "stars": 4,
+        "rating": 9.1,
+        "reviewCount": 1200,
+        "nightlyPrice": 50000,
+        "totalPrice": 150000,
+        "breakfastIncluded": true,
+        "freeCancellation": true,
+        "paymentTiming": "pay_at_property",
+        "room": "Deluxe King Room",
+        "score": 92.1,
+        "eligible": true,
+        "rejectionReasons": [],
+        "sourceUrl": "https://www.booking.com/hotel/jp/window-fixture.html",
+        "priceComplete": true,
+        "observedPriceText": "Current price Rs. 145,000 + Rs. 5,000 taxes and fees",
+        "memberPriceRequired": false
+      },
+      "expect_actionable": true
+    },
+    {
+      "name": "property-rate",
+      "expected_state": "property_rates",
+      "matched_predicates": [
+        "property_rates:selector_exists:0",
+        "property_rates:url_path:1"
+      ],
+      "surface": {
+        "url": "https://www.booking.com/hotel/jp/window-fixture.html",
+        "title": "Window Fixture Hotel",
+        "text": "Deluxe King Room Rs. 150,000 Breakfast included Free cancellation No prepayment needed Includes taxes and fees",
+        "selectors": ["[data-testid='select-room-trigger']"],
+        "values": {}
+      },
+      "snapshot": {
+        "schemaVersion": "1.0",
+        "kind": "property",
+        "capturedAt": "2026-08-22T00:00:00.000Z",
+        "url": "https://www.booking.com/hotel/jp/window-fixture.html",
+        "title": "Window Fixture Hotel",
+        "heading": "Fixture heading",
+        "stateHint": "property_rates",
+        "payload": {
+          "rateId": "rate-1",
+          "roomName": "Deluxe King Room",
+          "optionText": "1 room · Rs. 150,000",
+          "policyText": "Breakfast included\nFree cancellation\nNo prepayment needed\nIncludes taxes and fees"
+        }
+      },
+      "expected_facts": {
+        "rateId": "rate-1",
+        "roomName": "Deluxe King Room",
+        "totalPrice": 150000,
+        "nightlyPrice": 50000,
+        "maxGuests": 0,
+        "breakfastIncluded": true,
+        "freeCancellation": true,
+        "paymentTiming": "pay_at_property",
+        "priceComplete": true,
+        "policyText": "Breakfast included Free cancellation No prepayment needed Includes taxes and fees",
+        "eligible": true,
+        "rejectionReasons": []
+      },
+      "expect_actionable": true
+    },
+    {
+      "name": "guest-details",
+      "expected_state": "guest_details",
+      "matched_predicates": [
+        "guest_details:url_path:0",
+        "guest_details:title_matches:1",
+        "guest_details:field_present:2"
+      ],
+      "surface": {
+        "url": "https://www.booking.com/book.html",
+        "title": "Your details",
+        "text": "Enter your details Window Fixture Hotel Deluxe King Room INR 150000",
+        "selectors": ["input[name='firstname'], input[autocomplete='given-name']"],
+        "values": {}
+      },
+      "snapshot": {
+        "schemaVersion": "1.0",
+        "kind": "checkout",
+        "capturedAt": "2026-08-22T00:00:00.000Z",
+        "url": "https://www.booking.com/book.html",
+        "title": "Your details",
+        "heading": "Enter your details",
+        "stateHint": "guest_details",
+        "payload": {
+          "bodyText": "Window Fixture Hotel Total price INR 150,000 Free cancellation until October 10. No prepayment needed. Pay at the property.",
+          "fields": {
+            "givenName": true,
+            "familyName": true,
+            "email": true,
+            "phone": true,
+            "countryCode": true
+          },
+          "continuationControlLabel": "Next: Final details",
+          "finalControlLabel": ""
+        }
+      },
+      "expected_facts": {
+        "recognized": true,
+        "state": "guest_details",
+        "url": "https://www.booking.com/book.html",
+        "exactTotalVisible": true,
+        "requiredFieldsPresent": true,
+        "continuationControlLabel": "Next: Final details",
+        "cancellationPolicyText": "Window Fixture Hotel Total price INR 150,000 Free cancellation until October 10.",
+        "cancellationCutoff": "October 10",
+        "maximumCancellationLiability": 150000,
+        "reasons": [],
+        "evidence": {
+          "providerPath": "https://www.booking.com/book.html",
+          "state": "guest_details",
+          "titleRecognized": true,
+          "fieldsPresent": [
+            "givenName",
+            "familyName",
+            "email",
+            "phone",
+            "countryCode"
+          ],
+          "requiredFieldsPresent": true,
+          "exactTotalVisible": true,
+          "propertyIdentityVisible": true,
+          "freeCancellationVisible": true,
+          "cancellationLiabilityVisible": true,
+          "payAtPropertyVisible": true,
+          "continuationControlPresent": true,
+          "finalControlPresent": false,
+          "reasons": []
+        }
+      },
+      "expect_actionable": true
+    },
+    {
+      "name": "final-review",
+      "expected_state": "final_review",
+      "matched_predicates": [
+        "final_review:url_path:0",
+        "final_review:title_matches:1",
+        "final_review:selector_exists:2"
+      ],
+      "surface": {
+        "url": "https://www.booking.com/book.html?stage=final",
+        "title": "Final details",
+        "text": "Review your booking Window Fixture Hotel Deluxe King Room INR 150000 Free cancellation until 10 October 2026 Pay at property Complete booking",
+        "selectors": ["button[type='submit'], input[type='submit']"],
+        "values": {}
+      },
+      "snapshot": {
+        "schemaVersion": "1.0",
+        "kind": "checkout",
+        "capturedAt": "2026-08-22T00:00:00.000Z",
+        "url": "https://www.booking.com/book.html?stage=final",
+        "title": "Final details",
+        "heading": "Review your booking",
+        "stateHint": "final_review",
+        "payload": {
+          "bodyText": "Window Fixture Hotel Total price INR 150,000 Free cancellation until October 10. No prepayment needed. Pay at the property.",
+          "fields": {
+            "givenName": true,
+            "familyName": true,
+            "email": true,
+            "phone": true,
+            "countryCode": true
+          },
+          "continuationControlLabel": "",
+          "finalControlLabel": "Complete booking"
+        }
+      },
+      "expected_facts": {
+        "recognized": true,
+        "state": "final_review",
+        "url": "https://www.booking.com/book.html",
+        "exactTotalVisible": true,
+        "requiredFieldsPresent": true,
+        "finalControlLabel": "Complete booking",
+        "cancellationPolicyText": "Window Fixture Hotel Total price INR 150,000 Free cancellation until October 10.",
+        "cancellationCutoff": "October 10",
+        "maximumCancellationLiability": 150000,
+        "reasons": [],
+        "evidence": {
+          "providerPath": "https://www.booking.com/book.html",
+          "state": "final_review",
+          "titleRecognized": true,
+          "fieldsPresent": [],
+          "requiredFieldsPresent": true,
+          "exactTotalVisible": true,
+          "propertyIdentityVisible": true,
+          "freeCancellationVisible": true,
+          "cancellationLiabilityVisible": true,
+          "payAtPropertyVisible": true,
+          "continuationControlPresent": false,
+          "finalControlPresent": true,
+          "reasons": []
+        }
+      },
+      "expect_actionable": true
+    },
+    {
+      "name": "reservation-result",
+      "expected_state": "reservation_result",
+      "matched_predicates": [
+        "reservation_result:text_matches:0",
+        "reservation_result:selector_exists:1"
+      ],
+      "surface": {
+        "url": "https://www.booking.com/confirmation.html",
+        "title": "Booking confirmed",
+        "text": "Your booking is confirmed. Confirmation number: BDC-LIVE-FIXTURE-001",
+        "selectors": ["[data-testid*='confirmation' i], [data-testid*='booking-number' i], [data-testid*='reservation-number' i]"],
+        "values": {}
+      },
+      "snapshot": {
+        "schemaVersion": "1.0",
+        "kind": "reservation_result",
+        "capturedAt": "2026-08-22T00:00:00.000Z",
+        "url": "https://www.booking.com/confirmation.html",
+        "title": "Booking confirmed",
+        "heading": "Reservation is confirmed",
+        "stateHint": "reservation_result",
+        "payload": {
+          "bodyText": "Your booking is confirmed Window Fixture Hotel INR 150,000",
+          "providerReference": "BDC-FIXTURE-001"
+        }
+      },
+      "expected_facts": {
+        "recognized": true,
+        "providerPath": "https://www.booking.com/confirmation.html",
+        "providerReference": "BDC-FIXTURE-001",
+        "exactTotalVisible": true,
+        "propertyIdentityVisible": true,
+        "reasons": []
+      },
+      "expect_actionable": true
+    }
+  ]
+}

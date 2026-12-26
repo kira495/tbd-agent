@@ -1,0 +1,99 @@
+{
+  "pack_version": "1.0",
+  "provider": "kickstarter.com",
+  "capability": "project.observe.v1",
+  "vertical": "crowdfunding",
+  "vertical_config": {
+    "checkout_path": "/projects/",
+    "required_fields": ["projectId"],
+    "patterns": {"projectTitle": "project|campaign", "commitmentControl": "back this project|pledge"}
+  },
+  "adapter_version": "1.0.0",
+  "promotion": {
+    "level": "observed",
+    "reason": "The public discovery surface and one replay fixture are observed; account, pledge, payment, and collection effects remain disabled.",
+    "tests_required": ["pack_validation", "recorded_page_replay", "consequential_control_review"]
+  },
+  "scope": {
+    "allowed_origins": ["https://kickstarter.com", "https://*.kickstarter.com"],
+    "entry_urls": ["https://www.kickstarter.com/discover/advanced?sort=magic&agg_fields=state%2Ccategory_id&state%5B%5D=live"],
+    "region": "global",
+    "channel": "web"
+  },
+  "purposes": {
+    "profile": "kickstarter.com/project.observe.v1",
+    "guest_details": "kickstarter.com/project.observe.v1/principal"
+  },
+  "limits": {"max_search_pages": 1, "max_rooms": 1, "max_nights": 1, "currencies": ["USD"]},
+  "url_templates": [
+    {
+      "id": "discover",
+      "base_url": "https://www.kickstarter.com/discover/advanced",
+      "parameters": [
+        {"query": "sort", "source": "constant", "constant": "magic"},
+        {"query": "agg_fields", "source": "constant", "constant": "state,category_id"},
+        {"query": "state[]", "source": "constant", "constant": "live"}
+      ],
+      "filter_parameter": null,
+      "filter_rules": []
+    }
+  ],
+  "state_recognizers": [
+    {
+      "state": "project_discovery",
+      "snapshot_kind": "search",
+      "predicates": [
+        {"kind": "title_matches", "pattern_ref": "provider_title"},
+        {"kind": "url_path", "pattern_ref": "discovery_path"},
+        {"kind": "selector_exists", "selector": "[data-testid='project-grid']"}
+      ],
+      "confidence": 0.75,
+      "llm_fallback": "annotate"
+    }
+  ],
+  "pattern_library": {
+    "provider_title": "Kickstarter|Discover projects",
+    "discovery_path": "^/(?:discover(?:/advanced)?/?)?$",
+    "project_control": "view project|learn more",
+    "pledge_control": "back this project|pledge"
+  },
+  "extraction": [
+    {
+      "state": "project_discovery",
+      "field": "project_summaries",
+      "selector": "[data-testid='project-grid']",
+      "source": "text",
+      "pattern_ref": null,
+      "primitive": null,
+      "multiple": true,
+      "authority_source": "deterministic"
+    }
+  ],
+  "step_graph": [
+    {"stage": "project_discovery", "command": "WINDOW_OBSERVE_STATE", "expected_state": "project_discovery", "on_unrecognized": "blocked", "boundary": "read_only"}
+  ],
+  "actions": [
+    {"id": "project.discovery.observe.v1", "effect_class": "observation", "boundary": "read_only", "enabled": true, "requires_confirmation": false},
+    {"id": "project.pledge.submit.v1", "effect_class": "conditional_future_collection", "boundary": "conditional_financial_commitment", "enabled": false, "requires_confirmation": true}
+  ],
+  "action_bindings": [],
+  "cross_checks": [],
+  "disclosure": {
+    "origin": "https://www.kickstarter.com",
+    "purpose": "kickstarter.com/project.observe.v1/principal",
+    "fields": ["account"]
+  },
+  "receipt": {
+    "live_boundaries": ["project_discovery_observed"],
+    "outcome_evidence_fields": ["providerPath", "state", "reasons", "facts"],
+    "success_proof": ["project_summaries"]
+  },
+  "blocked_page_patterns": ["verify you are human", "access denied", "log in to continue"],
+  "guards": ["provider_permission_required", "stop_on_unknown_effect", "stop_before_login", "stop_before_save", "stop_before_pledge", "stop_before_payment", "reconcile_before_retry"],
+  "brokers": ["credential", "payment", "commitment", "reconciliation", "servicing"],
+  "proof": {"observation": ["project_summaries"], "consequential": []},
+  "servicing": ["pledge_status", "collection_status", "reward_fulfillment"],
+  "unknowns": ["project selection", "reward inventory", "shipping", "future collection", "creator fulfillment"],
+  "reconciliation": {"method": "pledge_reference_lookup", "query_method": "pledge_reference_lookup", "servicing_method": "pledge_reference_lookup"},
+  "hard_constraints": {"readOnly": true, "accountAccess": false, "financialCommitment": false}
+}

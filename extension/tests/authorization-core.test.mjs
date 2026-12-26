@@ -8,7 +8,11 @@ const context = vm.createContext({ console });
 context.self = context;
 context.globalThis = context;
 vm.runInContext(source, context);
-const Core = context.WindowAuthorizationCore;
+const Core = context.WindowAuthorizationCore.create({
+  action: "provider.example/checkout.enter.v1",
+  boundary: "checkout_navigation_only",
+  currencies: ["INR"],
+});
 
 const input = {
   intentDigest: `sha256:${"1".repeat(64)}`,
@@ -29,11 +33,15 @@ const input = {
 test("binds an expiring checkout-navigation challenge to exact reviewed facts", () => {
   const digest = `sha256:${"a".repeat(64)}`;
   const challenge = Core.createChallenge(input, digest, "nonce-1", 1000);
-  assert.equal(challenge.action, "booking.com/guest_checkout.enter.v1");
+  assert.equal(challenge.action, "provider.example/checkout.enter.v1");
   assert.equal(challenge.boundary, "checkout_navigation_only");
   assert.equal(challenge.summary.totalPrice, 165005);
   assert.equal(challenge.profileHandle, "profile_1234");
   assert.equal(Core.validateResponse(challenge, { accepted: true, digest, nonce: "nonce-1" }, digest, "profile_1234", 2000).valid, true);
+});
+
+test("rejects a currency outside the configured capability set", () => {
+  assert.throws(() => Core.material({ ...input, currency: "USD" }), /allowed|currencies/i);
 });
 
 test("rejects price/rate drift, profile changes, expiry, reuse, and missing acceptance", () => {

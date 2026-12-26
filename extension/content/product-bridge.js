@@ -33,7 +33,7 @@
       return;
     }
 
-    if (["WINDOW_CHECKOUT_CHALLENGE_REQUEST", "WINDOW_CHECKOUT_AUTHORIZE", "WINDOW_PLACEHOLDER_DISCLOSURE_AUTHORIZE"].includes(message.type)) {
+    if (["WINDOW_CHECKOUT_CHALLENGE_REQUEST", "WINDOW_CHECKOUT_AUTHORIZE", "WINDOW_PLACEHOLDER_DISCLOSURE_AUTHORIZE", "WINDOW_REAL_DISCLOSURE_AUTHORIZE", "WINDOW_RESERVATION_CHALLENGE_REQUEST", "WINDOW_RESERVATION_AUTHORIZE"].includes(message.type)) {
       chrome.runtime.sendMessage({ type: message.type, payload: message.payload }, (response) => {
         if (chrome.runtime.lastError || !response?.accepted) {
           emit("WINDOW_LIVE_ERROR", { runId: message.payload?.runId, message: chrome.runtime.lastError?.message || response?.error || "The exact live-boundary authorization was rejected." });

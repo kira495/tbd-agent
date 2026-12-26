@@ -1,0 +1,70 @@
+swagger: "2.0"
+info:
+  title: Window hosted booking API
+  description: Token-protected API for owner-scoped hosted hotel booking sessions.
+  version: "1.0.0"
+schemes:
+  - https
+produces:
+  - application/json
+consumes:
+  - application/json
+x-google-backend:
+  address: https://YOUR-BOOKING-API-URL.a.run.app
+  jwt_audience: https://YOUR-BOOKING-API-URL.a.run.app
+  path_translation: APPEND_PATH_TO_ADDRESS
+  deadline: 30.0
+paths:
+  /healthz:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Healthy booking API
+  /v1/runs:
+    post:
+      operationId: createRun
+      responses:
+        "202":
+          description: Hosted booking session accepted
+  /v1/runs/{runId}:
+    get:
+      operationId: getRun
+      parameters:
+        - in: path
+          name: runId
+          required: true
+          type: string
+      responses:
+        "200":
+          description: Current owner-scoped booking session
+  /v1/runs/{runId}/stop:
+    post:
+      operationId: stopRun
+      parameters:
+        - in: path
+          name: runId
+          required: true
+          type: string
+      responses:
+        "200":
+          description: Hosted booking session stopped
+  /v1/runs/{runId}/confirmations/{kind}:
+    post:
+      operationId: confirmRun
+      parameters:
+        - in: path
+          name: runId
+          required: true
+          type: string
+        - in: path
+          name: kind
+          required: true
+          type: string
+          enum:
+            - checkout
+            - disclosure
+            - reservation
+      responses:
+        "200":
+          description: Exact one-use confirmation accepted

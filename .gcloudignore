@@ -1,0 +1,16 @@
+*
+!pyproject.toml
+!src/
+!src/**
+!deploy/
+!deploy/**
+!extension/
+!extension/**
+!packs/
+!packs/runtime/**
+deploy/**/node_modules/
+**/__pycache__/
+**/__pycache__/**
+**/*.pyc
+**/*.pyo
+**/.DS_Store

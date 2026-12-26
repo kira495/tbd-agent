@@ -1,14 +1,18 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
+import {
+  checkoutSnapshot,
+  propertySnapshot,
+  reservationResultSnapshot,
+  searchSnapshot,
+} from "./helpers/snapshot-fixtures.mjs";
+import { loadBookingLodgingCore } from "./helpers/lodging-core.mjs";
 
-const source = await readFile(new URL("../lib/booking-core.js", import.meta.url), "utf8");
 const context = vm.createContext({ URL, TextEncoder, console });
 context.self = context;
 context.globalThis = context;
-vm.runInContext(source, context);
-const Core = context.WindowBookingCore;
+const Core = await loadBookingLodgingCore(context);
 
 const contract = {
   id: "int_live_test",
@@ -44,6 +48,25 @@ test("builds a bounded Booking search URL", () => {
   assert.match(url.searchParams.get("nflt"), /mealplan=1/);
   assert.match(url.searchParams.get("nflt"), /class=4/);
   assert.match(url.searchParams.get("nflt"), /di=3054/);
+});
+
+test("preserves an explicit USD budget through search and price proof", () => {
+  const usdContract = { ...contract, currency: "USD", maxNightly: 50, maxTotal: 50, area: null, minStars: 3, minRating: 0, requireBreakfast: false };
+  const url = new URL(Core.buildSearchUrl(usdContract));
+  assert.equal(url.searchParams.get("selected_currency"), "USD");
+  const candidate = Core.parseSearchCardSnapshot({
+    text: "Free cancellation No prepayment Pay at the property 900 reviews",
+    title: "Riga Central Hotel",
+    href: "https://www.booking.com/hotel/lv/riga-central.html",
+    starLabel: "3 out of 5",
+    reviewText: "Scored 8.4 900 reviews",
+    address: "Riga, Latvia",
+    priceText: "US$ 42",
+    taxText: "Includes taxes and fees",
+    roomText: "Double Room",
+  }, usdContract);
+  assert.equal(candidate.totalPrice, 42);
+  assert.equal(candidate.eligible, true);
 });
 
 test("accepts only a fully proven all-in live candidate", () => {
@@ -83,7 +106,7 @@ test("fails closed on unknown taxes, member pricing, and bad origins", () => {
   assert.equal(memberPrice.eligible, false);
   assert.match(memberPrice.rejectionReasons.join(" "), /sign-in entitlement/);
   assert.equal(badOrigin.eligible, false);
-  assert.match(badOrigin.rejectionReasons.join(" "), /permitted Booking.com origin/);
+  assert.match(badOrigin.rejectionReasons.join(" "), /permitted provider origin/);
 });
 
 test("parses current Booking Rs. localization and quarantines incomplete search totals for property revalidation", () => {
@@ -247,4 +270,80 @@ test("recognizes the later final review only with exact liability, payment timin
   assert.equal(checkout.recognized, true);
   assert.equal(checkout.state, "final_review");
   assert.equal(checkout.evidence.finalControlPresent, true);
+  assert.match(checkout.cancellationPolicyText, /Free cancellation until October 10/i);
+  assert.equal(checkout.cancellationCutoff, "October 10");
+  assert.equal(checkout.maximumCancellationLiability, 165005);
+});
+
+test("accepts reservation success only with exact Booking proof", () => {
+  const result = Core.parseReservationResultSnapshot({
+    url: "https://secure.booking.com/confirmation.html?token=redacted",
+    title: "Booking.com confirmation",
+    heading: "Your booking is confirmed",
+    bodyText: "Hyatt Regency Tokyo Total price INR 165,005",
+    providerReference: "BDC-TEST-001",
+  }, contract, { name: "Hyatt Regency Tokyo" }, { totalPrice: 165005 });
+  assert.equal(result.recognized, true);
+  assert.equal(result.providerPath, "https://secure.booking.com/confirmation.html");
+  assert.equal(result.providerReference, "BDC-TEST-001");
+
+  const drift = Core.parseReservationResultSnapshot({
+    url: "https://secure.booking.com/confirmation.html",
+    title: "Confirmation",
+    heading: "Your booking is confirmed",
+    bodyText: "Different Hotel Total price INR 170,000",
+    providerReference: "BDC-TEST-002",
+  }, contract, { name: "Hyatt Regency Tokyo" }, { totalPrice: 165005 });
+  assert.equal(drift.recognized, false);
+  assert.match(drift.reasons.join(" "), /property|amount/i);
+});
+
+test("snapshot envelopes preserve parser facts byte-for-byte", () => {
+  const search = {
+    text: "Fixture Hotel Breakfast included Free cancellation No prepayment Pay at the property 900 reviews",
+    title: "Fixture Hotel",
+    href: "https://www.booking.com/hotel/jp/fixture.html",
+    starLabel: "4 out of 5",
+    reviewText: "Scored 9.1 900 reviews",
+    address: "Shinjuku Area",
+    priceText: "INR 150,000",
+    taxText: "Includes taxes and fees",
+    roomText: "Deluxe Room",
+  };
+  assert.equal(
+    JSON.stringify(Core.parseSearchCardSnapshot(search, contract)),
+    JSON.stringify(Core.parseSearchCardSnapshot(searchSnapshot(search), contract)),
+  );
+
+  const property = {
+    rateId: "fixture-rate",
+    roomName: "Deluxe Room",
+    optionText: "1 (INR 150,000)",
+    policyText: "Max. people: 2 Includes taxes and fees Breakfast included Free cancellation No prepayment Pay at the property",
+  };
+  const rate = Core.parseRateSnapshot(property, contract);
+  assert.equal(JSON.stringify(rate), JSON.stringify(Core.parseRateSnapshot(propertySnapshot(property), contract)));
+
+  const selected = { id: "fixture", name: "Fixture Hotel" };
+  const checkout = {
+    bodyText: "Fixture Hotel Total price INR 150,000 Free cancellation until October 10, 2026. No prepayment. Pay at the property.",
+    fields: { givenName: true, familyName: true, email: true, phone: true, countryCode: true },
+    continuationControlLabel: "Next: Final details",
+    finalControlLabel: "",
+  };
+  const checkoutMetadata = { url: "https://www.booking.com/book.html", title: "Your details", heading: "Your details", stateHint: "guest_details" };
+  assert.equal(
+    JSON.stringify(Core.parseCheckoutSnapshot({ ...checkout, ...checkoutMetadata }, contract, selected, rate)),
+    JSON.stringify(Core.parseCheckoutSnapshot(checkoutSnapshot(checkout, checkoutMetadata), contract, selected, rate)),
+  );
+
+  const reservation = {
+    bodyText: "Your booking is confirmed Fixture Hotel Total price INR 150,000",
+    providerReference: "BOOKING-123",
+  };
+  const reservationMetadata = { url: "https://www.booking.com/confirmation", title: "Booking confirmation", heading: "Your booking is confirmed" };
+  assert.equal(
+    JSON.stringify(Core.parseReservationResultSnapshot({ ...reservation, ...reservationMetadata }, contract, selected, rate)),
+    JSON.stringify(Core.parseReservationResultSnapshot(reservationResultSnapshot(reservation, reservationMetadata), contract, selected, rate)),
+  );
 });

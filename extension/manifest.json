@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Window Live Execution Bridge",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "Runs verified provider-capability modules for the Window autonomous agent.",
   "permissions": ["tabs", "storage"],
   "host_permissions": [
     "https://*.booking.com/*",
+    "https://*.calendly.com/*",
     "https://window-autonomous-agent.rahulbishnoi3636.chatgpt.site/*",
     "http://localhost/*",
     "http://127.0.0.1/*"
@@ -26,7 +27,12 @@
     },
     {
       "matches": ["https://*.booking.com/*"],
-      "js": ["lib/booking-core.js", "providers/booking-content.js"],
+      "js": ["lib/page-snapshot-core.js", "lib/site-pack-core.js", "content/site-runtime.js", "packs/booking.js", "lib/verticals/lodging-core.js", "content/lodging-runtime.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.calendly.com/*"],
+      "js": ["lib/page-snapshot-core.js", "lib/site-pack-core.js", "content/site-runtime.js", "packs/calendly.js"],
       "run_at": "document_idle"
     }
   ],
